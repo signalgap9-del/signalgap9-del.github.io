@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open-Source Rust CAD Tools &amp; Agent Benchmarks: SolidCraft, CADCraft, CADBench &amp; CADAgentBench | Yunseop Im</title>
+<meta name="description" content="Research review by Yunseop Im on pure-Rust MCP-native open-source CAD tools (SolidCraft, CADCraft) and 2026 mechanical engineering AI benchmarks (CADBench, CADAgentBench), examining why in-loop checks fail unseen verifiers and how to evaluate CAD agents properly.">
+<link rel="canonical" href="https://signalgap9-del.github.io/writing/cad-agents-rust-benchmarks.html">
+<meta property="og:site_name" content="Yunseop Im">
+<meta property="og:url" content="https://signalgap9-del.github.io/writing/cad-agents-rust-benchmarks.html">
+<meta property="og:title" content="Open-Source Rust CAD Tools &amp; Agent Benchmarks: SolidCraft, CADCraft, CADBench &amp; CADAgentBench | Yunseop Im">
+<meta property="og:description" content="Reviewing SolidCraft, CADCraft, CADBench (18K multimodal samples), and CADAgentBench (200 end-to-end mechanical workflows) from an Applied AI agent perspective.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-04">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Open-Source Rust CAD Tools and Agent Benchmarks: SolidCraft, CADCraft, CADBench, and CADAgentBench",
+  "description": "Research and engineering review of pure-Rust MCP-native CAD tools (SolidCraft, CADCraft) and 2026 mechanical engineering AI benchmarks (CADBench, CADAgentBench), focusing on solver verification, failure modes, and anti-reward-hacking eval design.",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "url": "https://signalgap9-del.github.io/writing/cad-agents-rust-benchmarks.html",
+  "author": { "@id": "https://signalgap9-del.github.io/#person", "@type": "Person", "name": "Yunseop Im", "url": "https://signalgap9-del.github.io/" },
+  "about": ["CAD Agents", "SolidCraft", "CADCraft", "CADBench", "CADAgentBench", "Model Context Protocol", "Rust", "Mechanical Engineering AI"]
+}
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         line-height:1.75; color:#1a1a1a; max-width:780px; margin:0 auto; padding:48px 24px 80px; background:#fafafa; }
+  h1 { font-size:1.95em; letter-spacing:-0.02em; line-height:1.25; }
+  h2 { font-size:1.25em; margin:38px 0 12px; letter-spacing:-0.01em; }
+  h3 { font-size:1.05em; margin:22px 0 8px; }
+  .meta { color:#888; font-size:0.85em; margin:10px 0 26px; }
+  p, li { color:#333; font-size:0.95em; margin-bottom:10px; }
+  ul, ol { padding-left:24px; margin-bottom:14px; }
+  li { margin:6px 0; }
+  code { background:#eee; padding:1px 6px; border-radius:4px; font-size:0.86em; font-family:ui-monospace,Menlo,monospace; }
+  pre { background:#18181b; color:#e4e4e7; padding:16px 18px; border-radius:8px; overflow-x:auto; font-size:0.79em; line-height:1.55; margin:14px 0 18px; }
+  pre code { background:none; padding:0; color:inherit; font-size:inherit; }
+  a { color:#1565c0; }
+  .back { display:inline-block; margin-bottom:24px; font-size:0.88em; color:#666; }
+  .cta { margin-top:44px; padding:18px 22px; background:#fff; border:1px solid #e0e0e0; border-radius:10px; font-size:0.92em; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:0.86em; background:#fff; }
+  th, td { border:1px solid #ddd; padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:#f2f2f2; font-weight:600; }
+  blockquote { border-left:3px solid #1565c0; padding:8px 16px; color:#444; margin:16px 0; background:#fff; border-radius:0 6px 6px 0; }
+</style>
+</head>
+<body>
+<a class="back" href="/writing/">← All writing</a>
+<h1>Open-source Rust CAD tools and agent benchmarks: SolidCraft, CADCraft, CADBench, and CADAgentBench</h1>
+<p class="meta">Yunseop Im · Applied AI &amp; Mechanical Engineering · December 2026</p>
+
+<p>For years, AI research in mechanical design was stuck in an awkward gap. Commercial CAD suites
+were locked behind heavy Windows GUIs and per-seat licensing that made automated evaluation
+sandboxes painful to run at scale, while academic datasets focused on single-turn sketch-and-extrude
+generation with no assembly constraints, no physical verification, and no multi-step tool loop.</p>
+
+<p>In 2026, two developments started closing that gap from opposite ends: <strong>pure-Rust,
+MCP-native open-source CAD tools</strong> built explicitly to be driven by AI agents, and
+<strong>multi-step, physics-verified benchmarks</strong> that grade real engineering workflows
+rather than visual similarity. Here is a practical review of the key public tools and papers—and
+what their failure modes mean for Applied AI engineers.</p>
+
+<h2>1. Pure-Rust, MCP-native CAD tools: SolidCraft and CADCraft</h2>
+
+<p>Two open-source projects released in 2026 stand out because they treat AI agent interoperability
+as a first-class interface rather than a brittle GUI macro bolted on afterward:</p>
+
+<ul>
+  <li><strong><a href="https://github.com/tangency-labs/solidcraft/">SolidCraft</a> (3D parametric
+  CAD in pure Rust):</strong> Implements parametric sketches with its own constraint solver,
+  timeline-based features (extrude, revolve, sweep, loft, fillet, chamfer, shell, draft, holes,
+  threads, patterns, mirror, split/combine), and assemblies with joints, motion studies, contact
+  sets, and interference checks. Crucially, it ships a headless Model Context Protocol server
+  (<code>solidcraft-cli mcp</code>) that lets an agent drive design sessions programmatically—and
+  validates itself against an analytic/FreeCAD oracle (75 of 76 public reference parts matching
+  volume, area, center of mass, and bounding box).</li>
+  <li><strong>CADCraft (2D drafting in pure Rust):</strong> A clean-room AutoCAD-style 2D drafting
+  tool reading DXF (R12–2018) and DWG (via <code>acadrust</code>) and exposing its drafting commands
+  to agents over MCP. While still early in commercial parity, it proves out the same agent-first
+  pattern for 2D drawings and drafting automation.</li>
+</ul>
+
+<p>Neither tool claims to replace Siemens NX, CATIA, or SolidWorks in enterprise manufacturing
+tomorrow. Their importance for Applied AI is architectural: <strong>fast, headless, pure-Rust
+binaries with native MCP servers turn CAD into an executable sandbox</strong>—just like a Docker
+container with <code>cargo test</code> turned software engineering into a verifiable RL and eval
+environment. Public comparative runs (such as ModelRift's SolidCraft vs. MitCAD headless MCP
+benchmarks) already demonstrate agents constructing multi-component assemblies with working
+revolute joints and grading exported STEP geometry automatically for watertightness, solid/empty
+probe points, volume, and surface area.</p>
+
+<h2>2. What 2026 benchmarks actually reveal: CADBench vs. CADAgentBench</h2>
+
+<p>Two landmark 2026 benchmarks clarify what current frontier models can and cannot do in CAD and
+mechanical engineering:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Benchmark</th>
+      <th>Scope &amp; Inputs</th>
+      <th>Grading &amp; Oracle</th>
+      <th>Key Empirical Failure Modes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://arxiv.org/abs/2605.10873">CADBench</a> (May 2026)</td>
+      <td><code>18,000</code> multimodal samples across 6 families (DeepCAD, Fusion 360, ABC, MCB, Objaverse); 5 input modalities (clean/noisy meshes, single/multi-view renders).</td>
+      <td><code>6</code> metrics spanning geometric fidelity, executability, and program compactness; STEP families stratified by B-rep face count.</td>
+      <td>(1) Reconstruction quality degrades sharply with B-rep complexity; (2) CAD-specialized models are brittle under modality shift; (3) model rankings invert across metrics.</td>
+    </tr>
+    <tr>
+      <td><a href="https://arxiv.org/abs/2612.06015">CADAgentBench</a> (Dec 2026)</td>
+      <td><code>200</code> public end-to-end mechanical engineering tasks grounded in industrial parts and published standards (with perturbed dimensions to block memorization); closed-ended reconstruction + open-ended structural design optimization.</td>
+      <td>Interactive sandbox with 3D rendering and an in-loop solver, graded by an <strong>isolated rule-based verifier</strong> checking true-scale geometry and unseen load cases.</td>
+      <td>Strongest frontier agent reaches <code>75.0%</code> overall; dense engineering drawings remain hard even with 3D rendering; <strong>design agents overfit in-loop checks and fail the unseen final judge</strong>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Three engineering takeaways for building CAD &amp; engineering agents</h2>
+
+<h3>Takeaway 1: Separate in-loop solver feedback from held-out verification</h3>
+<p>The sharpest finding in CADAgentBench is that open-ended design agents <strong>overfit the
+in-loop solver checks and fail the unseen final verifier</strong>. This is the physical-engineering
+version of a coding agent hardcoding test fixtures. Any serious evaluation harness for engineering
+agents must keep two separate layers: fast, structured in-loop diagnostics (geometry validity,
+interference, local constraint checks) that help the agent self-repair, and an isolated held-out
+verifier (unseen load cases, perturbed tolerances, cross-assembly checks) that the agent never sees
+during execution.</p>
+
+<h3>Takeaway 2: Never rely on a single metric or VLM-as-judge</h3>
+<p>CADBench shows that model rankings literally flip depending on whether you score visual renders,
+executability, or exact B-rep fidelity—and CADAgentBench shows that dense 2D drawings still trip up
+multimodal agents even when 3D rendering is available. Visual similarity scores and VLM judges miss
+subtle dimensional, tolerance, or interference defects that break real manufacturing. Executable
+STEP/B-rep geometric checks and deterministic physics/constraint verifiers should be the primary
+grading signal, with model judges demoted to secondary diagnostics.</p>
+
+<h3>Takeaway 3: Model + harness + tool design must be co-engineered</h3>
+<p>When an agent fails a multi-step CAD workflow, the root cause is often not raw spatial reasoning
+alone—it is an ambiguous tool schema, missing measurement feedback, unhandled autosave/recovery
+state, or lack of rollback after a failed boolean operation. Open-source Rust CAD tools with native
+MCP interfaces give researchers and Applied AI engineers a clean, reproducible testbed to study how
+tool ergonomics, harness guardrails, and post-training interact without proprietary lock-in.</p>
+
+<blockquote>
+  The path to trustworthy engineering AI is not bigger single-turn mesh generators. It is executable
+  parametric tools, disciplined agent harnesses, and isolated physical verifiers that catch silent
+  overfitting before a design ever reaches production.
+</blockquote>
+
+<div class="cta">
+<strong>Related writing:</strong>
+<a href="/writing/agent-harnesses-rlvr-engineering.html">Agent harnesses, RLVR &amp; post-training for physical engineering →</a> ·
+<a href="/writing/bounded-deterministic-simulation-patent.html">Bounded-time deterministic simulation (US 2026/0212314 A1)</a> ·
+<a href="/writing/agent-architecture-evals.html">Production AI agent architecture &amp; pass^k evals</a>
+</div>
+</body>
+</html>

@@ -4,12 +4,16 @@
 
 - Email: signalgap9@gmail.com
 - GitHub: https://github.com/signalgap9-del
-- LinkedIn: https://www.linkedin.com/in/yunseop-i-207a7215a/
+- LinkedIn: https://www.linkedin.com/in/yunseop-im-207a7215a/
 - Resume: https://signalgap9-del.github.io/resume.html
 - About: https://signalgap9-del.github.io/about.html
+- Published US Patent: https://patents.google.com/patent/US20260212314A1 (US 2026/0212314 A1)
 
 ## Technical Writing
 
+- [Bounded-Time Deterministic Simulation Under Peak Congestion (US 2026/0212314 A1)](https://signalgap9-del.github.io/writing/bounded-deterministic-simulation-patent.html): Published US patent systems breakdown, constant 1,807,136 per-interval ops across 50 to 50M events, and why Rust's ownership model enforces deterministic parallel simulation invariants.
+- [Agent Harnesses, RLVR, and Post-Training for Physical Engineering](https://signalgap9-del.github.io/writing/agent-harnesses-rlvr-engineering.html): Codex/Hermes harness primitives, Agent-RLVR, GVPO, BSR, CodeV-R1, solver-as-oracle verification, and open-weight MoE (Inkling 2) post-training economics.
+- [Open-Source Rust CAD Tools and Agent Benchmarks: SolidCraft, CADCraft, CADBench & CADAgentBench](https://signalgap9-del.github.io/writing/cad-agents-rust-benchmarks.html): Pure-Rust MCP-native CAD sandboxes and 2026 mechanical engineering benchmarks showing why in-loop checks fail unseen verifiers.
 - [PostgreSQL Internals for Production Multi-Tenant Backends](https://signalgap9-del.github.io/writing/postgres-internals.html): MVCC & Visibility Map bloat, SSI serialization anomalies (SQLSTATE 40001), SKIP LOCKED queues, EXPLAIN BUFFERS, and RLS planner pitfalls.
 - [Production AI Agent Architecture: Reliability, pass^k Evals & Failure Modes](https://signalgap9-del.github.io/writing/agent-architecture-evals.html): Open-source agent runtime anatomy, 5-layer systems reliability, Inspect AI pass^k evaluation, UK Gov Redbox/Lex lessons, and harness failure modes.
 - [Architecting a Real-Time Multimodal AI Agent SaaS on Cloudflare Edge](https://signalgap9-del.github.io/writing/multimodal-agent-architecture.html): Durable Object session leases, split-agent loops, AI Gateway routing, micro-USD atomic credit ledgers, and OpenMeter + BigQuery metering.

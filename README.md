@@ -30,7 +30,7 @@ open-source stack underneath. Posts link to the code they describe.
 **Yunseop Im** — software engineer, Georgia Tech MSCS (in progress)
 
 - GitHub: [github.com/signalgap9-del](https://github.com/signalgap9-del)
-- LinkedIn: [linkedin.com/in/yunseop-i-207a7215a](https://linkedin.com/in/yunseop-i-207a7215a)
+- LinkedIn: [linkedin.com/in/yunseop-im-207a7215a](https://linkedin.com/in/yunseop-im-207a7215a)
 - Writing: [signalgap9-del.github.io/writing](https://signalgap9-del.github.io/writing/)
 - Resume: [signalgap9-del.github.io/resume.html](https://signalgap9-del.github.io/resume.html)
 
