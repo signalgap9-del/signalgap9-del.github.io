@@ -1,6 +1,6 @@
 # Yunseop Im
 
-> Full-stack and backend software engineer building production AI agents, hybrid RAG/GraphRAG pipelines, on-prem LLM serving (SGLang, vLLM) on customer GPUs, and multi-tenant SaaS backends. M.S. Computer Science (AI) at Georgia Tech. Open to relocation across the Netherlands (Dutch Zoekjaar visa holder, no sponsorship required, HSM-eligible), EU, UK, and US.
+> Applied AI engineer building production agent harnesses that operate 2D/3D CAD and PLM software directly (MCP tool use, guardrails, checkpoint/rollback), Python solver verification loops with iterative self-repair, post-training pipelines (dataset construction, SFT/LoRA on open-weight MoE models), and golden-dataset regression evals, served on-premise on customer NVIDIA Blackwell GPUs (SGLang, vLLM). B.S. Mechanical Engineering; M.S. Computer Science (AI) at Georgia Tech. Open to relocation across the Netherlands (Dutch Zoekjaar visa holder, no sponsorship required, HSM-eligible), EU, UK, and US.
 
 - Email: signalgap9@gmail.com
 - GitHub: https://github.com/signalgap9-del
@@ -27,6 +27,7 @@
 
 ## Case Studies & Open Source
 
+- [awesome-applied-ai-agents](https://github.com/signalgap9-del/awesome-applied-ai-agents) — curated map of the applied AI agent engineering stack: harnesses, MCP, post-training, RL/RLVR, evals, serving, retrieval, Python/Rust infrastructure
 - [Real-Time Multimodal AI Agent SaaS](https://signalgap9-del.github.io/projects/ai-copilot-saas.html)
 - [devin-harness (MIT)](https://signalgap9-del.github.io/projects/devin-harness.html) — https://github.com/signalgap9-del/devin-harness
 - [production-starter (MIT)](https://signalgap9-del.github.io/projects/production-starter.html) — https://github.com/signalgap9-del/production-starter
