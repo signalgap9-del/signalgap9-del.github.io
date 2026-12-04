@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bounded-Time Deterministic Simulation (US 2026/0212314 A1): Structure-Bounded Execution &amp; Rust | Yunseop Im</title>
+<meta name="description" content="Systems breakdown of published US Patent Application US 2026/0212314 A1 by Yunseop Im: why discrete-event freight simulators miss deadlines under peak congestion, how structure-bounded deterministic execution holds operations constant across 50 to 50M events, and why Rust maps cleanly onto these invariants.">
+<link rel="canonical" href="https://signalgap9-del.github.io/writing/bounded-deterministic-simulation-patent.html">
+<meta property="og:site_name" content="Yunseop Im">
+<meta property="og:url" content="https://signalgap9-del.github.io/writing/bounded-deterministic-simulation-patent.html">
+<meta property="og:title" content="Bounded-Time Deterministic Simulation (US 2026/0212314 A1): Structure-Bounded Execution &amp; Rust | Yunseop Im">
+<meta property="og:description" content="How structure-bounded execution keeps per-interval compute constant across 50 to 50M events (CV 0.03179) and why Rust's ownership model enforces deterministic parallel simulation invariants at compile time.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-04">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Bounded-Time Deterministic Simulation Under Peak Congestion (US 2026/0212314 A1): Structure-Bounded Execution and Why Rust Fits",
+  "description": "Systems analysis of US Patent Application US 2026/0212314 A1: decoupling simulation compute from event volume, deterministic parallel partition merges, and why Rust's ownership and zero-GC semantics fit bounded-deadline simulation engines.",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "url": "https://signalgap9-del.github.io/writing/bounded-deterministic-simulation-patent.html",
+  "author": { "@id": "https://signalgap9-del.github.io/#person", "@type": "Person", "name": "Yunseop Im", "url": "https://signalgap9-del.github.io/" },
+  "citation": "https://patents.google.com/patent/US20260212314A1",
+  "about": ["Deterministic Simulation", "Rust", "Systems Engineering", "Freight Logistics", "US20260212314A1", "Bounded Latency"]
+}
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         line-height:1.75; color:#1a1a1a; max-width:780px; margin:0 auto; padding:48px 24px 80px; background:#fafafa; }
+  h1 { font-size:1.95em; letter-spacing:-0.02em; line-height:1.25; }
+  h2 { font-size:1.25em; margin:38px 0 12px; letter-spacing:-0.01em; }
+  h3 { font-size:1.05em; margin:22px 0 8px; }
+  .meta { color:#888; font-size:0.85em; margin:10px 0 26px; }
+  p, li { color:#333; font-size:0.95em; margin-bottom:10px; }
+  ul, ol { padding-left:24px; margin-bottom:14px; }
+  li { margin:6px 0; }
+  code { background:#eee; padding:1px 6px; border-radius:4px; font-size:0.86em; font-family:ui-monospace,Menlo,monospace; }
+  pre { background:#18181b; color:#e4e4e7; padding:16px 18px; border-radius:8px; overflow-x:auto; font-size:0.79em; line-height:1.55; margin:14px 0 18px; }
+  pre code { background:none; padding:0; color:inherit; font-size:inherit; }
+  a { color:#1565c0; }
+  .back { display:inline-block; margin-bottom:24px; font-size:0.88em; color:#666; }
+  .cta { margin-top:44px; padding:18px 22px; background:#fff; border:1px solid #e0e0e0; border-radius:10px; font-size:0.92em; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:0.86em; background:#fff; }
+  th, td { border:1px solid #ddd; padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:#f2f2f2; font-weight:600; }
+  blockquote { border-left:3px solid #1565c0; padding:8px 16px; color:#444; margin:16px 0; background:#fff; border-radius:0 6px 6px 0; }
+</style>
+</head>
+<body>
+<a class="back" href="/writing/">← All writing</a>
+<h1>Bounded-time deterministic simulation under peak congestion (US 2026/0212314 A1): structure-bounded execution and why Rust fits</h1>
+<p class="meta">Yunseop Im · December 2026 · Published Patent: <a href="https://patents.google.com/patent/US20260212314A1">US 2026/0212314 A1 ↗</a></p>
+
+<p>Most operational simulators fail at the exact moment operators need them most. In port-to-inland
+freight networks, normal traffic is easy to simulate: an event-driven discrete-event engine drains a
+priority queue of arrivals, gate checks, rail transfers, and drayage handoffs well ahead of the
+planning horizon. Then a hurricane, labor strike, or vessel bunching hits. Container arrival events
+spike by orders of magnitude, the event queue explodes, memory pressure spikes, and forecast latency
+blows past the operational decision window. A congestion forecast that finishes ten minutes after
+gate slots close is useless.</p>
+
+<p>That failure mode is why I designed and filed
+<a href="https://patents.google.com/patent/US20260212314A1">US Patent Application US 2026/0212314 A1</a>
+(<em>"Port-to-inland freight operations support system with bounded forecast timing during peak
+congestion"</em>). Everything discussed in this post is drawn directly from the published patent
+disclosure. Below is the systems motivation behind the architecture, the published scaling behavior,
+and why <strong>Rust</strong> is an unusually strong fit for implementing engines with these
+execution invariants.</p>
+
+<h2>1. Why event-driven complexity breaks under congestion</h2>
+
+<p>Classic discrete-event simulation scales as <code>O(E log E)</code> or worse with the number of
+pending events <code>E</code>. In a quiet period, <code>E</code> is tiny and latency looks great
+in benchmarks. During a supply-chain shock, <code>E</code> can jump by <code>10^4x</code> to
+<code>10^6x</code> on the exact same physical port-to-inland graph. Meanwhile, the underlying
+infrastructure graph (berths, yards, rail ramps, highway corridors, inland depots) has a fixed,
+known topology.</p>
+
+<p>The core architectural shift in US 2026/0212314 A1 is replacing <strong>event-bounded</strong>
+execution with <strong>structure-bounded</strong> execution:</p>
+
+<ul>
+  <li><strong>Load-independent per-interval compute:</strong> Work per simulation interval is
+  bounded by the topology of the partitioned network graph rather than the cardinality of incoming
+  shipment events. Events are aggregated into bounded state representations before stepping.</li>
+  <li><strong>Forward-only immutable snapshots:</strong> Each time step reads from an immutable
+  snapshot of interval <code>t</code> and writes exclusively to the next interval state
+  <code>t + 1</code>, eliminating read/write lock contention across worker threads.</li>
+  <li><strong>Bounded graph partitioning with exclusive write authority:</strong> The network graph
+  is partitioned using breadth-first-search (BFS) partition size caps so every worker owns a
+  disjoint subset of nodes with exclusive write authority and zero shared mutable state.</li>
+  <li><strong>Deterministic merge and verifiable reproducibility:</strong> Cross-partition updates
+  merge in deterministic partition-ID order, and chained cryptographic digests (SHA-256) verify
+  bit-identical reproducibility across runs and worker schedules.</li>
+  <li><strong>Explicit deadline management:</strong> Because per-step work is bounded by graph
+  structure instead of event bursts, a deadline manager can enforce strict wall-clock delivery
+  bounds rather than hoping the event queue drains in time.</li>
+</ul>
+
+<h2>2. What the published measurements show</h2>
+
+<p>In the published specification (<code>[0074]</code> to <code>[0076]</code>), the architecture was
+measured across six orders of magnitude of event load on a large port-to-inland topology
+(<code>599,081</code> nodes):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Property (Published in US 2026/0212314 A1)</th>
+      <th>Measured Behavior</th>
+      <th>Why It Matters for Production Systems</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Event load sweep</td>
+      <td><code>50</code> to <code>50,000,000</code> events</td>
+      <td>Covers calm baseline through extreme port-congestion surges.</td>
+    </tr>
+    <tr>
+      <td>Per-interval operations</td>
+      <td>Fixed at <code>1,807,136</code> operations</td>
+      <td>Decouples runtime from event volume; eliminates congestion-induced latency blowup.</td>
+    </tr>
+    <tr>
+      <td>Runtime stability (CV)</td>
+      <td><code>0.03179</code> coefficient of variation</td>
+      <td>Predictable execution variance enables hard operational deadlines.</td>
+    </tr>
+    <tr>
+      <td>Parallel determinism</td>
+      <td>Deterministic partition-ID merge + digest chain</td>
+      <td>Re-running an incident replay produces identical state regardless of thread scheduling.</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>
+  Predictable tail latency is not an optimization you bolt onto an event-driven simulator after the
+  fact. It requires making work proportional to fixed graph structure and making shared mutable
+  state impossible by construction.
+</blockquote>
+
+<h2>3. Why Rust is the right language for structure-bounded engines</h2>
+
+<p>You can prototype a partitioned simulator in Python or Java, and Python is still the right glue
+layer for data ingestion, ML models, and orchestration. But once your core requirement is
+<strong>bounded wall-clock latency + zero shared mutable state + bit-level determinism</strong>,
+managed runtimes fight you on every axis. Rust's type system maps almost one-to-one onto the
+architectural invariants above:</p>
+
+<ol>
+  <li><strong>Exclusive write authority becomes a compile-time proof:</strong> The hardest bug in
+  parallel graph simulation is an accidental cross-partition write that introduces a data race and
+  breaks reproducibility. In Rust, passing <code>&amp;Snapshot</code> (shared immutable read access
+  to interval <code>t</code>) alongside disjoint <code>&amp;mut PartitionState</code> slices (via
+  <code>split_at_mut</code> or Rayon's parallel mutable iterators) makes shared mutable state a
+  compile error rather than a runtime discipline problem.</li>
+  <li><strong>Zero garbage-collection pauses inside deadline budgets:</strong> Under peak load,
+  stop-the-world GC pauses in JVM/Go runtimes inject tail-latency spikes right when a deadline
+  manager has milliseconds of headroom. Pre-allocated contiguous arenas (<code>Vec&lt;NodeState&gt;</code>
+  indexed by dense integer IDs) keep memory footprint bounded and cache-line friendly without GC
+  jitter.</li>
+  <li><strong>Deterministic merge without lock overhead:</strong> Because workers produce isolated
+  boundary delta buffers owned by partition ID, the merge phase simply iterates in ascending
+  <code>partition_id</code> order over owned buffers, avoiding atomic contention and non-deterministic
+  floating-point accumulation order.</li>
+  <li><strong>Clean Python interop via PyO3:</strong> In real deployments, the simulation kernel does
+  not live in isolation; it sits behind FastAPI services, ML demand forecasts, or AI agent tool
+  calls. Wrapping a Rust simulation core in PyO3 gives Python callers deterministic millisecond-scale
+  rollouts while keeping the orchestration layer ergonomic.</li>
+</ol>
+
+<pre><code>// Conceptual sketch: compile-time enforcement of snapshot-read / partition-write isolation
+fn step_interval(
+    prev: &amp;NetworkSnapshot,                 // immutable forward-only read view (interval t)
+    partitions: &amp;mut [PartitionState],      // disjoint exclusive write authority (interval t+1)
+    boundary_out: &amp;mut [Vec&lt;BoundaryDelta&gt;],// per-partition owned outbound deltas
+) {
+    partitions
+        .par_iter_mut()
+        .zip(boundary_out.par_iter_mut())
+        .enumerate()
+        .for_each(|(pid, (part, out))| {
+            out.clear();
+            part.advance_bounded(prev, pid, out);
+        });
+
+    // Deterministic merge strictly in ascending partition_id order
+    for pid in 0..boundary_out.len() {
+        apply_boundary_deltas(partitions, &amp;boundary_out[pid]);
+    }
+}</code></pre>
+
+<h2>4. Why this pattern generalizes beyond freight</h2>
+
+<p>The deeper lesson from building this architecture has carried directly into my current work on
+Applied AI systems and engineering verification:</p>
+
+<ul>
+  <li><strong>Bounded compute beats best-effort heuristics under load:</strong> Whether you are
+  forecasting port congestion or running a solver inside an AI agent loop, an unbounded inner loop
+  eventually stalls the outer system.</li>
+  <li><strong>Determinism is a prerequisite for debugging and evaluation:</strong> If two runs on
+  the same input produce slightly different states because of thread scheduling or hash-map
+  iteration order, regression testing becomes noisy guesswork.</li>
+  <li><strong>Rust kernels + Python AI layers are becoming the standard split:</strong> You see the
+  same pattern emerging across modern open-source engineering tools (from pure-Rust CAD kernels like
+  SolidCraft and CADCraft to Rust-backed agent sandboxes and data engines): keep deterministic,
+  latency-critical state transitions in Rust, and expose clean interfaces to Python and MCP agents.</li>
+</ul>
+
+<div class="cta">
+<strong>References &amp; related writing:</strong>
+<a href="https://patents.google.com/patent/US20260212314A1">US 2026/0212314 A1 on Google Patents ↗</a> ·
+<a href="/writing/agent-harnesses-rlvr-engineering.html">Agent harnesses &amp; RLVR for physical engineering</a> ·
+<a href="/writing/cad-agents-rust-benchmarks.html">Rust CAD tools &amp; CADAgentBench</a> ·
+<a href="/writing/freightscaler.html">FreightScaler architecture teardown</a>
+</div>
+</body>
+</html>

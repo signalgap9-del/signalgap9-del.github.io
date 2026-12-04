@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Harnesses, RLVR, and Post-Training for Physical Engineering | Yunseop Im</title>
+<meta name="description" content="Applied AI engineering synthesis by Yunseop Im: why coding-agent harnesses (Codex, Hermes, Qwen Code) and RLVR (Agent-RLVR, GVPO, BSR, CodeV-R1) work in software, what breaks in mechanical engineering and CAD, and how solver-in-the-loop verification plus SFT/LoRA post-training close the gap.">
+<link rel="canonical" href="https://signalgap9-del.github.io/writing/agent-harnesses-rlvr-engineering.html">
+<meta property="og:site_name" content="Yunseop Im">
+<meta property="og:url" content="https://signalgap9-del.github.io/writing/agent-harnesses-rlvr-engineering.html">
+<meta property="og:title" content="Agent Harnesses, RLVR, and Post-Training for Physical Engineering | Yunseop Im">
+<meta property="og:description" content="Synthesizing Agent-RLVR, GVPO, BSR, CodeV-R1, and Codex/Hermes harness patterns for Applied AI engineers moving agents from code into physical engineering.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-04">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Agent Harnesses, RLVR, and Post-Training: What Changes When AI Agents Leave Code for Physical Engineering",
+  "description": "Applied AI engineering breakdown of agent harness primitives, Reinforcement Learning with Verifiable Rewards (Agent-RLVR, GVPO, BSR, CodeV-R1), and open-weight MoE post-training when agents move from software to CAD and engineering workflows.",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "url": "https://signalgap9-del.github.io/writing/agent-harnesses-rlvr-engineering.html",
+  "author": { "@id": "https://signalgap9-del.github.io/#person", "@type": "Person", "name": "Yunseop Im", "url": "https://signalgap9-del.github.io/" },
+  "about": ["Applied AI", "Agent Harness Engineering", "RLVR", "Post-Training", "LoRA", "SFT", "Solver Verification", "Mechanical Engineering AI"]
+}
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         line-height:1.75; color:#1a1a1a; max-width:780px; margin:0 auto; padding:48px 24px 80px; background:#fafafa; }
+  h1 { font-size:1.95em; letter-spacing:-0.02em; line-height:1.25; }
+  h2 { font-size:1.25em; margin:38px 0 12px; letter-spacing:-0.01em; }
+  h3 { font-size:1.05em; margin:22px 0 8px; }
+  .meta { color:#888; font-size:0.85em; margin:10px 0 26px; }
+  p, li { color:#333; font-size:0.95em; margin-bottom:10px; }
+  ul, ol { padding-left:24px; margin-bottom:14px; }
+  li { margin:6px 0; }
+  code { background:#eee; padding:1px 6px; border-radius:4px; font-size:0.86em; font-family:ui-monospace,Menlo,monospace; }
+  pre { background:#18181b; color:#e4e4e7; padding:16px 18px; border-radius:8px; overflow-x:auto; font-size:0.79em; line-height:1.55; margin:14px 0 18px; }
+  pre code { background:none; padding:0; color:inherit; font-size:inherit; }
+  a { color:#1565c0; }
+  .back { display:inline-block; margin-bottom:24px; font-size:0.88em; color:#666; }
+  .cta { margin-top:44px; padding:18px 22px; background:#fff; border:1px solid #e0e0e0; border-radius:10px; font-size:0.92em; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:0.86em; background:#fff; }
+  th, td { border:1px solid #ddd; padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:#f2f2f2; font-weight:600; }
+  blockquote { border-left:3px solid #1565c0; padding:8px 16px; color:#444; margin:16px 0; background:#fff; border-radius:0 6px 6px 0; }
+</style>
+</head>
+<body>
+<a class="back" href="/writing/">← All writing</a>
+<h1>Agent harnesses, RLVR, and post-training: what changes when AI agents leave code for physical engineering</h1>
+<p class="meta">Yunseop Im · Applied AI &amp; Full-Stack Engineer · December 2026</p>
+
+<p>Coding agents crossed into daily production use faster than any other category of LLM agent for
+two structural reasons: <strong>mature execution harnesses</strong> (Codex, Claude Code, Qwen Code,
+Hermes) and <strong>cheap, deterministic verification</strong> (compilers, type checkers, unit
+tests). Those same two ingredients also enabled Reinforcement Learning with Verifiable Rewards
+(RLVR) to compound model capability directly against real execution outcomes.</p>
+
+<p>Move one step outside software engineering into mechanical engineering, CAD, and PLM workflows,
+and both assumptions break. There is no universal <code>pytest</code> for a 3D assembly, a single
+geometric edit can invalidate downstream constraints or bill-of-materials structures, and sparse
+pass/fail rewards collapse long-horizon exploration. This post synthesizes what recent 2025–2026
+RLVR research and harness engineering practice tell us about building reliable Applied AI agents
+beyond pure code.</p>
+
+<h2>1. The model is not the agent: why harness engineering matters</h2>
+
+<p>A subtle mistake in early agent benchmarks was treating the LLM as an isolated function and the
+surrounding runtime as boilerplate. Recent benchmarks such as Terminal-Bench and
+<a href="https://arxiv.org/abs/2612.06015">CADAgentBench (2026)</a> explicitly treat
+<strong>model + harness together as a single agent</strong>. Two teams running the exact same model
+weights routinely see 20–30 point task-completion gaps purely from harness design.</p>
+
+<p>Across production coding harnesses (Codex, Hermes, Qwen Code), the primitives that actually move
+reliability are not prompt tricks:</p>
+
+<ul>
+  <li><strong>Bounded multi-step execution loops:</strong> Explicit step/token/time budgets, typed
+  tool-call dispatch (increasingly over MCP), and structured error recovery instead of raw stack
+  traces dumped back into context.</li>
+  <li><strong>Context compaction without rule amnesia:</strong> Long trajectories overflow context
+  windows or degrade attention. Good harnesses summarize completed sub-tasks while pinning
+  non-negotiable invariants and active artifact state outside the summarizer.</li>
+  <li><strong>Pre/post-tool guardrails and checkpoints:</strong> Deterministic validation hooks
+  before mutating actions, plus snapshot/rollback checkpoints so a broken multi-step edit does not
+  corrupt the working state.</li>
+  <li><strong>Action traces as first-class data:</strong> Logging every tool input, verifier
+  diagnostic, and rollback turns production execution into the raw corpus for regression evals and
+  post-training.</li>
+</ul>
+
+<h2>2. What 2025–2026 RLVR research teaches Applied AI teams</h2>
+
+<p>Standard RLVR (e.g., GRPO over binary test pass/fail) works remarkably well on single-turn math
+and competitive programming, but four recent papers map out exactly where naive RLVR fails in
+multi-step agentic and hardware/engineering environments, and how to fix it:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Paper</th>
+      <th>Failure Mode Identified</th>
+      <th>Key Mechanism &amp; Reported Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://arxiv.org/abs/2506.11425">Agent-RLVR</a> (2025)</td>
+      <td>In multi-step SWE tasks, reward landscapes are too sparse; frontier policies fail most rollouts and get near-zero gradient signal.</td>
+      <td>Guidance-augmented rollouts (strategic plans + error feedback) validated by unit tests; lifted Qwen-2.5-72B SWE-Bench Verified Pass@1 from <code>9.4%</code> to <code>22.4%</code> (and <code>27.8%</code> with a test-time reward model).</td>
+    </tr>
+    <tr>
+      <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/4d42cada32bb5119df5e5a2f0704c014-Abstract-Conference.html">GVPO</a> (ICLR 2026)</td>
+      <td>Outcome-only RLVR ignores intermediate execution failures, producing noisy step-level credit assignment.</td>
+      <td>Combines outcome-verifiable rewards with process-verifiable environment feedback (syntax/runtime errors) for advantage shaping; a 32B agent beat o1 by <code>+12.7%</code> on AppWorld Test-C.</td>
+    </tr>
+    <tr>
+      <td><a href="https://doi.org/10.48550/arxiv.2610.12598">BSR</a> (Oct 2026)</td>
+      <td>Binary pass/fail cannot distinguish clean debugging from lucky or thrashing trajectories with identical outcomes.</td>
+      <td>Behavioral Self-Rewarding compares trajectories within the same verifier outcome bucket to produce bounded auxiliary rewards without extra rollouts, improving Qwen3-14B/32B on SWE-bench Verified and SWE-bench-Live.</td>
+    </tr>
+    <tr>
+      <td><a href="https://dlnext.acm.org/doi/10.52202/085713-5160">CodeV-R1</a> (NeurIPS 2025)</td>
+      <td>Hardware/EDA (Verilog) lacks automated testbenches and clean NL-to-design pairs, making direct RLVR infeasible.</td>
+      <td>Built rule-based equivalence testbench verifiers + round-trip data synthesis filtered by the verifier + two-stage distill-then-RL (adaptive DAPO).</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Put those four papers side by side and a clear blueprint emerges for any Applied AI team outside
+web software: <strong>the verifier is the bottleneck, not the optimizer.</strong> CodeV-R1 is
+especially instructive for mechanical and industrial domains. Before running a single RL step, the
+authors had to build (1) a deterministic rule-based verifier, (2) verifier-filtered synthetic data
+generation, and (3) SFT/distillation cold-start before RL.</p>
+
+<h2>3. Translating this to physical engineering: solver-as-oracle</h2>
+
+<p>In mechanical engineering, the closest analogue to a compiler and unit-test suite is a
+<strong>deterministic geometry and physics verifier</strong>: checking watertight B-rep topology,
+exact bounding-box/volume tolerances, assembly interference and contact sets, kinematic joint
+limits, and constraint satisfaction.</p>
+
+<p>Connecting that verifier directly to the agent harness solves two problems simultaneously:</p>
+
+<ol>
+  <li><strong>Inference-time reliability (process-verifiable self-repair):</strong> Just as GVPO
+  shows intermediate execution errors provide high-signal credit assignment, feeding structured
+  solver diagnostics (which pair of faces interferes, which constraint is over-defined, which
+  assembly dimension violates clearance) back into the harness turns an open-loop guess into a
+  bounded self-repair loop.</li>
+  <li><strong>Data curation and post-training signal:</strong> Every verified trajectory—and every
+  failed trajectory that was later repaired after solver feedback—becomes structured SFT/LoRA or
+  RLVR training data, filtered by an objective physical check rather than noisy LLM-as-judge scores.</li>
+</ol>
+
+<h2>4. Practical post-training economics with open-weight MoE models</h2>
+
+<p>A common misconception among teams evaluating domain post-training is that adapting a large
+open-weight Mixture-of-Experts (MoE) model is algorithmically out of reach compared to fine-tuning
+a dense 14B–20B model. In practice, compute scales with <strong>active parameters per token</strong>,
+not total parameter count. For example, Thinking Machines' open-weight
+<a href="https://thinkingmachines.ai/news/inkling-2-small/">Inkling 2 Small</a> has 594B total
+parameters but only 17B active per token, making LoRA/SFT iteration via platforms like Tinker
+comparable in per-token FLOPs to a ~17B dense model while retaining far stronger base tool-use and
+reasoning priors. The hard part at scale is memory footprint for serving (handled via quantized
+checkpoints and tensor/expert parallelism on modern GPUs such as NVIDIA Blackwell with SGLang or
+vLLM)—and, above all, <strong>dataset quality and evaluation discipline</strong>.</p>
+
+<blockquote>
+  In Applied AI, post-training without an isolated evaluation harness is just expensive overfitting.
+  Build the deterministic verifier and golden dataset first; SFT, LoRA, and RLVR only compound once
+  your measurement loop is trustworthy.
+</blockquote>
+
+<h2>5. Where Applied AI engineering is converging</h2>
+
+<p>Across software, EDA, and mechanical engineering, the teams shipping dependable agents are
+converging on the same four-layer stack:</p>
+
+<ol>
+  <li><strong>Executable tool surface:</strong> Headless, scriptable or MCP-native domain tools
+  (whether compilers, Verilog simulators, or CAD kernels) instead of fragile GUI pixel clicking.</li>
+  <li><strong>Harness engineering:</strong> Bounded multi-step loops, context compaction,
+  deterministic guardrails, checkpoints/rollbacks, and structured trace capture.</li>
+  <li><strong>Deterministic verifiers + held-out evals:</strong> In-loop diagnostics for repair,
+  strictly separated from unseen release-gating benchmarks so agents cannot reward-hack the checker.</li>
+  <li><strong>Iterative post-training:</strong> Verifier-filtered SFT/LoRA cold start followed by
+  process-aware RLVR once the harness and eval suite are stable.</li>
+</ol>
+
+<div class="cta">
+<strong>Related writing &amp; code:</strong>
+<a href="/writing/cad-agents-rust-benchmarks.html">Open-source Rust CAD tools &amp; CADAgentBench →</a> ·
+<a href="/writing/agent-architecture-evals.html">Production AI agent architecture &amp; pass^k evals</a> ·
+<a href="/writing/bounded-deterministic-simulation-patent.html">Bounded-time deterministic simulation (US 2026/0212314 A1)</a> ·
+<a href="https://github.com/signalgap9-del/devin-harness">devin-harness (MIT) ↗</a>
+</div>
+</body>
+</html>

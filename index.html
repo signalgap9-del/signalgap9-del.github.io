@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yunseop Im | Full-Stack &amp; Backend Engineer (AI Agents, RAG &amp; On-Prem LLM Serving)</title>
+<title>Yunseop Im | Applied AI &amp; Full-Stack Engineer (Agent Harnesses, CAD/PLM AI, Post-Training &amp; Systems)</title>
 <meta name="description" content="Yunseop Im is a full-stack and backend engineer building production AI agents, RAG/GraphRAG pipelines, real-time multimodal SaaS backends, and on-prem LLM serving (SGLang, vLLM) on customer GPUs. M.S. Computer Science at Georgia Tech. Open to relocation (NL Zoekjaar visa, EU, UK, US).">
 <link rel="canonical" href="https://signalgap9-del.github.io/">
 <meta property="og:site_name" content="Yunseop Im">
@@ -43,7 +43,8 @@
       "email": "mailto:signalgap9@gmail.com",
       "sameAs": [
         "https://github.com/signalgap9-del",
-        "https://www.linkedin.com/in/yunseop-i-207a7215a/"
+        "https://www.linkedin.com/in/yunseop-im-207a7215a/",
+        "https://patents.google.com/patent/US20260212314A1"
       ],
       "alumniOf": [
         {
@@ -211,7 +212,7 @@
   <!-- ============ SIDEBAR ============ -->
   <aside class="side">
     <div class="name serif">Yunseop Im</div>
-    <div class="role">Full-Stack &amp; Backend Engineer<br>AI Agents · RAG · LLM Serving<br>M.S. CS, Georgia Tech</div>
+    <div class="role">Applied AI &amp; Full-Stack Engineer<br>Agent Harnesses · CAD/PLM · Evals<br>M.S. CS, Georgia Tech</div>
     <span class="status">Open to relocate: NL · EU · UK · US</span>
     <nav>
       <a href="#about">About</a>
@@ -234,7 +235,7 @@
 
     <div class="hero">
       <div class="kicker">Engineering Portfolio &amp; Field Notes</div>
-      <h1>Production <em>AI agents, RAG</em> &amp; backend systems.</h1>
+      <h1>Production <em>agent harnesses, Applied AI</em> &amp; deterministic systems.</h1>
       <p class="sub">Full-stack and backend engineer building source-cited RAG/GraphRAG pipelines, autonomous AI agent runtimes, real-time multimodal SaaS backends, and on-prem LLM serving (SGLang, vLLM) on customer GPUs.</p>
       <div class="facts">
         <span><b>Focus</b> AI agents · RAG/GraphRAG · on-prem LLM serving</span>
@@ -287,6 +288,14 @@
       <h2>Things I've built</h2>
       <p class="lede">Open-source repositories and shipped SaaS systems, each with an architecture case study.</p>
       <div class="idx" style="margin-top:24px">
+        <div class="idx-row">
+          <span class="d">2026</span>
+          <span class="t"><a class="ptitle" href="/writing/bounded-deterministic-simulation-patent.html">US Patent Application US 2026/0212314 A1</a><small>Port-to-inland freight operations support system with bounded forecast timing during peak congestion: structure-bounded deterministic simulation holding operations constant across 50 to 50M events.</small>
+            <span class="tags"><span class="tag">US Patent (Published)</span><span class="tag">Deterministic Simulation</span><span class="tag">Rust</span><span class="tag">Bounded Latency</span></span>
+            <span class="plinks"><a class="glink" href="https://patents.google.com/patent/US20260212314A1">Google Patents ↗</a> · <a class="glink" href="/writing/bounded-deterministic-simulation-patent.html">Systems breakdown →</a></span>
+          </span>
+          <a class="arr" href="/writing/bounded-deterministic-simulation-patent.html" aria-label="US Patent US20260212314A1">→</a>
+        </div>
         <div class="idx-row">
           <span class="d">2026–</span>
           <span class="t"><a class="ptitle" href="/projects/ai-copilot-saas.html">Real-time multimodal AI agent SaaS</a><small>Production multi-tenant SaaS with a split-agent loop, Cloudflare Workers/Durable Objects runtime, MCP server, per-tenant RAG isolation, usage metering, and idempotent billing.</small>
@@ -362,6 +371,9 @@
       <div class="sec-label">Writing</div>
       <h2>Notes &amp; teardowns</h2>
       <div class="idx" style="margin-top:24px">
+        <a class="idx-row" href="/writing/bounded-deterministic-simulation-patent.html"><span class="d">2026</span><span class="t">Bounded-time deterministic simulation under peak congestion (US 2026/0212314 A1)<small>Published US patent systems breakdown: constant per-interval compute across 50 to 50M events (CV 0.03179) and why Rust fits structure-bounded simulation engines.</small></span><span class="arr">→</span></a>
+        <a class="idx-row" href="/writing/agent-harnesses-rlvr-engineering.html"><span class="d">2026</span><span class="t">Agent harnesses, RLVR, and post-training for physical engineering<small>Synthesizing Agent-RLVR, GVPO, BSR, CodeV-R1, and Codex/Hermes harness primitives for agents moving from code into CAD and mechanical engineering.</small></span><span class="arr">→</span></a>
+        <a class="idx-row" href="/writing/cad-agents-rust-benchmarks.html"><span class="d">2026</span><span class="t">Open-source Rust CAD tools and agent benchmarks: SolidCraft, CADCraft, CADBench &amp; CADAgentBench<small>Pure-Rust MCP-native CAD sandboxes and 2026 mechanical engineering benchmarks showing why in-loop checks fail unseen verifiers.</small></span><span class="arr">→</span></a>
         <a class="idx-row" href="/writing/postgres-internals.html"><span class="d">2026</span><span class="t">PostgreSQL internals for multi-tenant backends<small>MVCC &amp; Visibility Map degradation, SSI serialization anomalies (40001), SKIP LOCKED queues, EXPLAIN BUFFERS, and RLS planner traps.</small></span><span class="arr">→</span></a>
         <a class="idx-row" href="/writing/agent-architecture-evals.html"><span class="d">2026</span><span class="t">Production AI agent architecture: cores, pass^k evals &amp; failure modes<small>Dissecting open-source agent runtimes, 5-layer reliability, UK Gov Redbox/Lex field lessons, Inspect AI pass^k grading, and harness failure modes.</small></span><span class="arr">→</span></a>
         <a class="idx-row" href="/writing/multimodal-agent-architecture.html"><span class="d">2026</span><span class="t">Architecting a real-time multimodal agent SaaS<small>Production teardown: Durable Object session leases, persistent self-model cognition, AI Gateway routing, micro-USD atomic ledgers, OpenMeter + BigQuery metering, and 15-min payment reconciliation.</small></span><span class="arr">→</span></a>
@@ -381,7 +393,7 @@
       <h2>Get in touch</h2>
       <div class="links" style="margin-top:20px">
         <a href="https://github.com/signalgap9-del">GitHub</a>
-        <a href="https://www.linkedin.com/in/yunseop-i-207a7215a/">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/yunseop-im-207a7215a/">LinkedIn</a>
         <a href="/about.html">About</a>
         <a href="/resume.html">Resume</a>
         <a href="mailto:signalgap9@gmail.com">signalgap9@gmail.com</a>
