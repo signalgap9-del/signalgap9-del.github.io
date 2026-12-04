@@ -3,28 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Yunseop Im | Full-Stack, Backend &amp; AI Agent Engineer (RAG, LLM Serving)</title>
-<meta name="description" content="About Yunseop Im: full-stack and backend engineer building production AI agents, RAG/GraphRAG retrieval, on-prem LLM serving (SGLang, vLLM), and multi-tenant SaaS systems. M.S. CS at Georgia Tech.">
+<title>About Yunseop Im | Applied AI Engineer (Agent Harnesses, Post-Training, Evals)</title>
+<meta name="description" content="About Yunseop Im: applied AI engineer building production agent harnesses operating 2D/3D CAD and PLM, Python solver verification loops, post-training pipelines (SFT, LoRA) on open-weight models, and golden-dataset evals, served on-premise on customer NVIDIA Blackwell GPUs. M.S. CS (AI) at Georgia Tech. Open to relocation: NL, EU, UK, US.">
 <link rel="canonical" href="https://signalgap9-del.github.io/about.html">
 <meta property="og:site_name" content="Yunseop Im">
 <meta property="og:url" content="https://signalgap9-del.github.io/about.html">
-<meta property="og:title" content="About Yunseop Im | Full-Stack, Backend &amp; AI Agent Engineer">
-<meta property="og:description" content="Production AI agents, hybrid RAG/GraphRAG retrieval, on-prem LLM serving on customer GPUs, and multi-tenant SaaS architecture.">
+<meta property="og:title" content="About Yunseop Im | Applied AI Engineer (Agent Harnesses, Post-Training, Evals)">
+<meta property="og:description" content="Production agent harnesses, solver-verified LLM agents, post-training (SFT/LoRA), golden-dataset evals, on-premise NVIDIA Blackwell serving.">
 <meta property="og:type" content="profile">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="About Yunseop Im | Full-Stack, Backend &amp; AI Agent Engineer">
-<meta name="twitter:description" content="Production AI agents, hybrid RAG/GraphRAG retrieval, on-prem LLM serving on customer GPUs, and multi-tenant SaaS architecture.">
+<meta name="twitter:title" content="About Yunseop Im | Applied AI Engineer (Agent Harnesses, Post-Training, Evals)">
+<meta name="twitter:description" content="Production agent harnesses, solver-verified LLM agents, post-training (SFT/LoRA), golden-dataset evals, on-premise NVIDIA Blackwell serving.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "AboutPage",
   "url": "https://signalgap9-del.github.io/about.html",
-  "name": "About Yunseop Im | Full-Stack, Backend & AI Agent Engineer",
+  "name": "About Yunseop Im | Applied AI Engineer (Agent Harnesses, Post-Training, Evals)",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://signalgap9-del.github.io/#person",
     "name": "Yunseop Im",
-    "jobTitle": "Full-Stack & Backend Software Engineer (AI Agents, RAG & On-Prem LLM Serving)",
+    "jobTitle": "Applied AI Engineer (Agent Harnesses, Post-Training & Evaluation)",
     "url": "https://signalgap9-del.github.io/",
     "sameAs": [
       "https://github.com/signalgap9-del",
@@ -54,19 +54,23 @@
 <body>
 <a class="back" href="/">← Yunseop Im</a>
 <h1>About Yunseop Im</h1>
-<p class="meta">Full-stack &amp; backend engineer · AI agents, RAG/GraphRAG &amp; on-prem LLM serving · M.S. CS, Georgia Tech</p>
+<p class="meta">Applied AI engineer · agent harnesses, solver verification, post-training (SFT/LoRA) &amp; evals · M.S. CS (AI), Georgia Tech</p>
 
 <h2>What I do</h2>
-<p>I build production software end to end: backend services, frontend interfaces,
-databases, infrastructure, and the AI agent and model-serving layers in between. Most of my
-work centers on AI systems where engineering guarantees matter as much as model quality:
-multi-tenant boundaries, payment correctness, citation-grounded retrieval, and
-keeping services observable in production.</p>
+<p>Coding agents became production-viable because compilers and test suites make their output
+machine-checkable. Physical engineering has no such oracle, so I build it: Python solver
+pipelines that verify interference, contact, and constraint integrity on agent-generated
+engineering changes, wired back into the agent loop as structured failure diagnostics for
+iterative self-repair.</p>
 
-<p>Currently I'm a core engineer at an enterprise AI startup, owning workflow backend modules and
-the AI agent layer of a manufacturing PLM platform: hybrid retrieval over 20,000+ technical documents
-with per-scope isolation, knowledge-graph grounding, and <strong>on-prem LLM serving (SGLang) on
-customer-owned GPUs</strong> where engineering data cannot leave the site.</p>
+<p>Currently I'm an applied AI engineer at a manufacturing PLM startup, owning the AI layer end to end:
+a multi-step <strong>agent harness</strong> (MCP tool use, context compaction, pre/post-tool guardrails,
+checkpoint/rollback) that operates 2D/3D CAD tools and PLM workflows directly for design changes,
+structural change propagation, and revision control; <strong>post-training infrastructure</strong>
+(engineering dataset construction, SFT/LoRA fine-tuning of open-weight MoE models such as Thinking Machines'
+Inkling 2); <strong>golden-dataset benchmarks and regression evals</strong> gating releases; hybrid retrieval
+with knowledge-graph grounding over 20,000+ engineering documents; and <strong>on-premise serving
+(SGLang, vLLM) on customer NVIDIA Blackwell GPUs</strong> where engineering data cannot leave the site.</p>
 
 <p>Alongside that, I built and operate a multi-tenant real-time multimodal AI agent SaaS on
 Cloudflare Workers and Durable Objects (MCP tool execution, per-tenant RAG isolation, idempotent multi-provider
@@ -75,17 +79,29 @@ members (cutting unsupported claims from 25% to 10% with an answer-verification 
 
 <h2>What I'm good at</h2>
 
-<div class="cap"><b>AI agents &amp; harness engineering.</b> I build the
-infrastructure that makes autonomous AI agents dependable: lifecycle hooks,
-deterministic guards that block dangerous actions before they execute, action
-ledgers for auditability, typed review gates, MCP tool servers, and pass^k eval harnesses.
-Extracted and open-sourced as
+<div class="cap"><b>Agent harness engineering.</b> Multi-step execution loops, context
+compaction, MCP tool orchestration, pre/post-tool guardrails, checkpoint/rollback, and
+structured trace capture, driving real engineering software (2D/3D CAD, PLM) rather than
+toy sandboxes. Open-sourced harness primitives as
 <a href="https://github.com/signalgap9-del/devin-harness">devin-harness</a> (MIT)
-(<a href="/writing/agent-architecture-evals.html">architecture &amp; evals guide</a>).</div>
+(<a href="/writing/agent-architecture-evals.html">architecture &amp; evals guide</a>), and curating
+<a href="https://github.com/signalgap9-del/awesome-applied-ai-agents">awesome-applied-ai-agents</a>,
+a map of the applied AI agent stack.</div>
+
+<div class="cap"><b>Solver-based verification.</b> Python verification pipelines that check
+geometric interference, contact, and constraint violations on agent-modified CAD assemblies,
+feeding structured failure diagnostics back into the harness for iterative self-repair.
+The oracle problem is the core bottleneck of engineering AI; this is the layer I am most
+invested in. Analysis: <a href="/writing/agent-harnesses-rlvr-engineering.html">agent harnesses, RLVR, and post-training</a>.</div>
+
+<div class="cap"><b>Post-training, datasets &amp; evals.</b> End-to-end ownership of the
+post-training loop: engineering dataset construction, SFT and LoRA fine-tuning of open-weight
+MoE models (Thinking Machines' Inkling 2), golden-dataset benchmarks, and regression evals
+gating releases. Evals first; training is the last step, not the first.</div>
 
 <div class="cap"><b>On-prem LLM serving &amp; inference.</b> Self-hosted inference on
-customer GPUs (SGLang, vLLM), quantization, KV-cache and prefix-cache tuning,
-guided JSON decoding for source-cited output, and golden-set regression testing.
+customer NVIDIA Blackwell GPUs (SGLang, vLLM), quantization, KV-cache and prefix-cache tuning,
+guided JSON decoding for source-cited output.
 Field guide: <a href="/writing/onprem-llm.html">running LLM inference on customer GPUs</a>.</div>
 
 <div class="cap"><b>RAG &amp; GraphRAG retrieval systems.</b> Hybrid sparse+dense retrieval with
@@ -111,10 +127,11 @@ and happiest in teams that care about candid code reviews, clear specs, and syst
 
 <h2>Evidence</h2>
 <ul>
+  <li><a href="https://patents.google.com/patent/US20260212314A1">Published US patent</a>: US 2026/0212314 A1, bounded-time deterministic simulation (<a href="/writing/bounded-deterministic-simulation-patent.html">systems breakdown</a>)</li>
   <li><a href="/resume.html">Resume</a>: full experience, projects, and education</li>
-  <li><a href="/writing/">Writing</a>: 10 production field guides and architecture teardowns</li>
-  <li><a href="https://github.com/signalgap9-del">GitHub</a>: devin-harness, production-starter, graphrag-lab, peachtree-dispatch</li>
-  <li><a href="https://github.com/NVIDIA/NVSentinel/pulls?q=is%3Apr+author%3Asignalgap9-del">Merged PRs</a>: NVIDIA/NVSentinel GPU health monitoring</li>
+  <li><a href="/writing/">Writing</a>: production field guides and architecture teardowns</li>
+  <li><a href="https://github.com/signalgap9-del">GitHub</a>: awesome-applied-ai-agents, devin-harness, production-starter, graphrag-lab</li>
+  <li><a href="https://github.com/NVIDIA/NVSentinel/pulls?q=is%3Apr+author%3Asignalgap9-del">Merged PRs</a>: NVIDIA/NVSentinel GPU fleet health monitoring</li>
 </ul>
 
 <div class="cta">
