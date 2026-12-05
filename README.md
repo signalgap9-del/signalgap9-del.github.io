@@ -21,9 +21,14 @@ Static site — plain HTML/CSS/JS, no build step, served by GitHub Pages.
 
 ## Writing
 
-Deep-dive engineering notes on production AI systems: agent harnesses,
-per-tenant RAG isolation, on-prem LLM serving, usage metering, and the
-open-source stack underneath. Posts link to the code they describe.
+Build-in-public technical writing for applied AI teams: machine-checkable
+verifiers, evaluation, RL environments and post-training data engines,
+inference systems, scientific simulation, GraphRAG, and product-grade agent
+operations. Posts aim to link reproducible artifacts and state limitations
+explicitly rather than offer generic AI commentary.
+
+Start with the [editorial roadmap](https://signalgap9-del.github.io/writing/roadmap.html)
+or the [vericad verification-oracle teardown](https://signalgap9-del.github.io/writing/vericad-oracle-design.html).
 
 ## Author
 

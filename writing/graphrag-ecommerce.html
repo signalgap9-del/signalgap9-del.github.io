@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GraphRAG for E-Commerce: Why Product Catalogs Break Naive RAG | Yunseop Im</title>
-<meta name="description" content="Field guide to GraphRAG retrieval over e-commerce data: why SKUs, variants, compatibility, and bundles defeat chunk-and-embed RAG, and how hybrid BM25 + knowledge-graph expansion solves relational queries.">
+<meta name="description" content="Build-in-public field guide to GraphRAG retrieval over e-commerce data: why SKUs, variants, compatibility, and bundles defeat chunk-and-embed RAG, how hybrid BM25 + knowledge-graph expansion answers relational queries, and the retrieval-evaluation boundaries of the reproducible graphrag-lab artifact.">
 <link rel="canonical" href="https://signalgap9-del.github.io/writing/graphrag-ecommerce.html">
 <meta property="og:site_name" content="Yunseop Im">
 <meta property="og:url" content="https://signalgap9-del.github.io/writing/graphrag-ecommerce.html">
 <meta property="og:title" content="GraphRAG for E-Commerce: Why Product Catalogs Break Naive RAG | Yunseop Im">
-<meta property="og:description" content="Why SKUs, variants, compatibility, and bundles defeat naive vector RAG, and the hybrid GraphRAG architecture that fixes it.">
+<meta property="og:description" content="Why SKUs, variants, compatibility, and bundles defeat naive vector RAG, how hybrid GraphRAG retrieval answers relational queries, and what the reproducible artifact does not yet prove.">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
@@ -17,7 +17,8 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "GraphRAG for E-Commerce: Why Product Catalogs Break Naive RAG",
-  "description": "Why product catalogs defeat chunk-and-embed RAG, and how hybrid BM25 + knowledge-graph expansion answers relational queries in production.",
+  "description": "Why product catalogs defeat chunk-and-embed RAG, how hybrid BM25 + knowledge-graph expansion answers relational queries, and which parts are verified by the reproducible graphrag-lab artifact.",
+  "dateModified": "2026-12-05",
   "url": "https://signalgap9-del.github.io/writing/graphrag-ecommerce.html",
   "author": { "@id": "https://signalgap9-del.github.io/#person", "@type": "Person", "name": "Yunseop Im", "url": "https://signalgap9-del.github.io/" },
   "about": ["GraphRAG", "Hybrid Retrieval", "Knowledge Graphs", "E-Commerce Search"]
@@ -56,7 +57,7 @@
 <body>
 <a class="back" href="/writing/">← Writing</a>
 <h1>GraphRAG for e-commerce — why product catalogs break naive RAG</h1>
-<p class="meta">Yunseop Im · Software engineer · M.S. CS, Georgia Tech · 2026 · ~18 min read</p>
+<p class="meta">Yunseop Im · Software engineer · 2026 · revised December 5, 2026 · ~18 min read</p>
 
 <div class="toc">
 <strong>Contents</strong>
@@ -66,7 +67,7 @@
 <a href="#arch">4. Architecture: from catalog to cited answer</a>
 <a href="#tenancy">5. Multi-tenancy and the catalog graph</a>
 <a href="#limits">6. Honest limits</a>
-<a href="#repo">7. Reference implementation</a>
+<a href="#repo">7. Reference implementation and retrieval evaluation</a>
 </div>
 
 <h2 id="problem">1. The shopping questions that demos can't answer</h2>
@@ -90,11 +91,20 @@ inventory state, to other customers' outcomes. The catalog is a relational
 database wearing a text corpus's clothing, and chunk-and-embed retrieval reads
 it like prose. That's the gap.</p>
 
-<p>I ran an LLM shopping assistant in production for a Korean e-commerce
-community — thousands of members asking exactly these kinds of questions — and
-the failure pattern was consistent: the system answered what products <em>are</em>,
-while users asked what products <em>work with, replace, contain, and cost right
-now</em>.</p>
+<p>The failure pattern is structural and easy to reproduce: the system answers
+what products <em>are</em>, while users ask what products <em>work with,
+replace, contain, and cost right now</em>.</p>
+
+<div class="callout">
+<strong>Build-in-public boundary:</strong> this post separates the production
+architecture reasoning from the small public artifact. <a href="https://github.com/signalgap9-del/graphrag-lab">graphrag-lab</a>
+implements the retrieval mechanism — deterministic heuristic entity extraction,
+SQLite persistence, pure-Python BM25, and 1-hop graph expansion — but it does
+<em>not</em> implement a commerce catalog, LLM extraction, embeddings, multi-tenant
+traversal, or a measured information-retrieval benchmark. Those distinctions are
+the point of publishing the artifact: the mechanism is inspectable without
+pretending the lab is the product.
+</div>
 
 <h2 id="why-naive-fails">2. Why chunk-and-embed fails on catalogs</h2>
 
@@ -308,28 +318,56 @@ single-product descriptions, it's overhead. And the part everyone underestimates
 isn't the graph — it's the <em>join discipline</em>: relations from the graph,
 state from the live store, and never the twain confused.</p>
 
-<h2 id="repo">7. Reference implementation</h2>
+<h2 id="repo">7. Reference implementation and retrieval evaluation: what the artifact verifies</h2>
 
-<p>The retrieval mechanics — entity extraction, graph expansion fused with BM25,
-tenant-scoped traversal — are implemented in
+<p>The retrieval mechanism behind the design is implemented in
 <a href="https://github.com/signalgap9-del/graphrag-lab">graphrag-lab</a>, a
-zero-dependency Python/SQLite reference you can run against any structured
-corpus. The e-commerce mapping is an application of the same mechanism: change
-the entity types and edge semantics, keep the retrieval discipline.</p>
+zero-dependency Python/SQLite lab: deterministic heuristic entity and relation
+extraction, SQLite persistence, pure-Python BM25, and weighted fusion with
+1-hop graph expansion. It is intentionally small enough to read in one sitting.</p>
+
+<pre><code># requires Python 3.10+; no pip install needed
+python -m graphrag.cli index examples/corpus
+python -m graphrag.cli query "engineering change order approval" --graph-weight 0.9
+python -m graphrag.cli query "effectivity" --graph-weight 0.0
+python -m unittest tests.test_pipeline -v</code></pre>
+
+<p>At the time of this revision, the repository's unittest suite passes locally
+(<strong>8/8 tests on December 5, 2026</strong>). The tests verify useful but narrow
+properties: overlapping chunking is stable, heuristic extraction finds capitalized
+entities and co-occurrence relations, SQLite persists the graph, keyword retrieval
+returns relevant chunks, disabling graph weight disables the boost, and graph
+expansion changes ranking for at least one query.</p>
+
+<p>The limitations matter just as much:</p>
+
+<ul>
+  <li><strong>No LLM extraction.</strong> The graph builder is a regex/heuristic baseline, so typed relations and lowercase domain terms are missing or noisy.</li>
+  <li><strong>No embeddings or vector search.</strong> "Sparse" means a compact BM25 implementation, not semantic retrieval.</li>
+  <li><strong>No commerce schema.</strong> The example corpus is PLM/revision-control documentation; the e-commerce mapping in this post is architecture reasoning, not a shipped catalog implementation.</li>
+  <li><strong>No tenant isolation.</strong> The lab is single-user SQLite. The tenancy section above is production design guidance, not implemented artifact behavior.</li>
+  <li><strong>No IR benchmark.</strong> The tests show that graph expansion can reorder results; they do not measure nDCG, recall@k, or answer quality on a labeled commerce query set.</li>
+</ul>
+
+<p>That is still useful evidence — just smaller evidence. The artifact demonstrates
+the shape of graph-augmented retrieval and makes the fusion mechanism reproducible.
+The next honest step is a labeled query suite over a realistic catalog corpus,
+then a comparison of BM25-only, dense-only, and graph-fused retrieval before any
+claim that GraphRAG improves production commerce answers.</p>
 
 <div class="cta">
 <strong>Repo:</strong> <a href="https://github.com/signalgap9-del/graphrag-lab">github.com/signalgap9-del/graphrag-lab</a><br>
-<strong>Related:</strong> <a href="/writing/tenant-rag.html">Per-tenant RAG isolation</a> ·
+<strong>Related:</strong> <a href="/writing/vericad-oracle-design.html">Verification oracle design for CAD agents</a> ·
+<a href="/writing/tenant-rag.html">Per-tenant RAG isolation</a> ·
 <a href="/writing/onprem-llm.html">Running LLM inference on customer GPUs</a> ·
-<a href="/writing/oss-stack.html">The production AI open-source stack</a> ·
-<a href="/">profile</a>
+<a href="/writing/roadmap.html">Editorial roadmap</a>
 </div>
 
 <div class="sources">
-<strong>Sources:</strong>
+<strong>Sources and artifacts:</strong>
 <a href="https://github.com/signalgap9-del/graphrag-lab">graphrag-lab</a> ·
-<a href="https://docs.vllm.ai/en/stable/">vLLM documentation — structured outputs</a> ·
-Microsoft GraphRAG research (edge-centric retrieval over knowledge graphs)
+<a href="https://arxiv.org/abs/2404.16130">GraphRAG: From Local to Global</a> ·
+<a href="https://docs.vllm.ai/en/stable/">vLLM documentation — structured outputs</a>
 </div>
 </body>
 </html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editorial Roadmap: Applied AI Agents, Verifiers, RL Environments &amp; Inference Systems | Yunseop Im</title>
+<meta name="description" content="Editorial roadmap for Yunseop Im's build-in-public technical writing on applied AI agents, machine-checkable verifiers, evaluation, RL environments, post-training data engines, inference systems, scientific simulation, and reproducible artifacts.">
+<link rel="canonical" href="https://signalgap9-del.github.io/writing/roadmap.html">
+<meta property="og:site_name" content="Yunseop Im">
+<meta property="og:url" content="https://signalgap9-del.github.io/writing/roadmap.html">
+<meta property="og:title" content="Editorial Roadmap: Applied AI Agents, Verifiers, RL Environments &amp; Inference Systems | Yunseop Im">
+<meta property="og:description" content="Build-in-public technical writing for applied AI teams: verifiers, evaluation, RL environments, inference systems, scientific simulation, and product-grade agent operations.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-05">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Editorial roadmap: applied AI writing with artifacts attached",
+  "description": "A concise editorial roadmap for build-in-public writing on applied AI agents, machine-checkable verifiers, evaluation, RL environments, post-training data engines, inference systems, scientific simulation, and production agent operations.",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "url": "https://signalgap9-del.github.io/writing/roadmap.html",
+  "author": { "@id": "https://signalgap9-del.github.io/#person", "@type": "Person", "name": "Yunseop Im", "url": "https://signalgap9-del.github.io/" },
+  "about": ["Applied AI Agents", "Evaluation", "Machine-Checkable Verifiers", "RL Environments", "Post-Training", "Inference Systems", "Scientific Simulation", "Reproducible Artifacts"]
+}
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         line-height:1.75; color:#1a1a1a; max-width:780px; margin:0 auto; padding:48px 24px 80px; background:#fafafa; }
+  h1 { font-size:2em; letter-spacing:-0.02em; line-height:1.25; }
+  h2 { font-size:1.28em; margin:40px 0 12px; letter-spacing:-0.01em; }
+  h3 { font-size:1.03em; margin:22px 0 8px; }
+  .meta { color:#888; font-size:0.85em; margin:10px 0 26px; }
+  p, li { color:#333; font-size:0.95em; margin-bottom:10px; }
+  ul, ol { padding-left:24px; margin-bottom:14px; }
+  li { margin:6px 0; }
+  code { background:#eee; padding:1px 6px; border-radius:4px; font-size:0.86em; font-family:ui-monospace,Menlo,monospace; }
+  a { color:#1565c0; }
+  .back { display:inline-block; margin-bottom:24px; font-size:0.88em; color:#666; }
+  .rule { background:#fff; border:1px solid #e0e0e0; border-radius:10px; padding:18px 22px; margin:22px 0; font-size:0.92em; }
+  .rule strong { color:#1a1a1a; }
+  table { border-collapse:collapse; width:100%; margin:18px 0; font-size:0.85em; background:#fff; }
+  th, td { border:1px solid #ddd; padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:#f2f2f2; font-weight:600; }
+  .note { border-left:3px solid #1565c0; padding:10px 16px; color:#444; margin:18px 0; background:#fff; border-radius:0 6px 6px 0; }
+  .cta { margin-top:44px; padding:18px 22px; background:#fff; border:1px solid #e0e0e0; border-radius:10px; font-size:0.92em; }
+</style>
+</head>
+<body>
+<a class="back" href="/writing/">← All writing</a>
+<h1>Editorial roadmap: applied AI writing with artifacts attached</h1>
+<p class="meta">Yunseop Im · December 5, 2026 · Editorial note</p>
+
+<p>This writing is for CTOs, technical CEOs and founders, engineering leaders, senior and staff engineers,
+and hiring teams who need to evaluate how applied AI systems behave after the demo. The recurring
+questions are practical: how do we make agents reliable, how do we measure them, how do we train or
+adapt them without fooling ourselves, and what operational machinery keeps them safe in production?</p>
+
+<p>The posture here is <strong>build-in-public technical writing</strong>, not generic AI commentary.
+When a post makes an implementation claim, it should link a repository, test, public document, or a
+reproducible command. When it is a reading note, the sources are dated and the uncertainty is explicit.
+When something is only a design, it is labeled as a design.</p>
+
+<div class="rule">
+<strong>Editorial contract.</strong>
+<ol>
+  <li>Separate <em>implemented</em>, <em>observed</em>, <em>inferred</em>, and <em>planned</em>.</li>
+  <li>Link reproducible artifacts whenever they exist; say plainly when they do not.</li>
+  <li>No benchmark numbers unless the harness, data, and measurement conditions are visible.</li>
+  <li>Every technical post ends with limitations and the next smallest verification step.</li>
+</ol>
+</div>
+
+<h2>Planned series</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Thread</th>
+      <th>Core question</th>
+      <th>Planned evidence</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Oracle and verifier design</strong></td>
+      <td>What machine-checkable feedback makes applied AI agents correctable instead of merely plausible?</td>
+      <td><a href="/writing/vericad-oracle-design.html">vericad oracle teardown</a> is the first post. Next: sandboxed execution, verifier-verifying tests, STEP ingestion, GD&amp;T-lite checks, and measured agent repair experiments.</td>
+    </tr>
+    <tr>
+      <td><strong>Post-training, RL environments, and data engines</strong></td>
+      <td>How do executable tasks, verifiers, trajectory capture, and reward design become training data rather than labeling volume?</td>
+      <td>Sourced reading notes first; end-to-end RLVR claims only after public training curves or reproducible measured experiments exist.</td>
+    </tr>
+    <tr>
+      <td><strong>Inference systems</strong></td>
+      <td>What do vLLM, SGLang, quantization, structured decoding, caching, and routing cost in latency, memory, and operational complexity?</td>
+      <td>Field notes tied to serving configurations, with cost/latency claims separated into measured, estimated, and vendor-reported.</td>
+    </tr>
+    <tr>
+      <td><strong>Product-grade agent operations</strong></td>
+      <td>What does an agent product need beyond the model: tenancy, metering, rollback, traces, evaluation gates, incident behavior, and supportable UX?</td>
+      <td>Existing production teardowns plus future posts on multi-tenant RAG isolation, deployment gates, observability, and failure response.</td>
+    </tr>
+    <tr>
+      <td><strong>Scientific and physical simulation</strong></td>
+      <td>When can a simulator act as an oracle, and when is it only another model whose error bounds must be validated?</td>
+      <td>Writing on verification-and-validation discipline, deterministic simulation, solver limits, and cheap simulation in front of expensive physical reality.</td>
+    </tr>
+    <tr>
+      <td><strong>US/EU/China ecosystem readings</strong></td>
+      <td>What can primary sources — papers, engineering posts, public job specifications, and open-source infrastructure — reveal about how agentic AI is actually being industrialized?</td>
+      <td>Dated, careful reading notes with direct links. No rumor, no league-table hype, no claims that a job post proves a secret roadmap.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Learning lineage, with verification boundaries</h2>
+
+<p>Georgia Tech material will appear here only when there is an artifact strong enough to inspect.
+Two examples currently meet that bar in local or Georgia Tech course-repository materials, but they are
+<strong>not yet public artifacts</strong>, so I am treating them as learning lineage rather than evidence
+readers can independently inspect:</p>
+
+<ul>
+  <li><strong>CS6460 Educational Technology:</strong> the local Korean Sentence Bridge project contains a
+  deterministic structural evaluator, per-skill support fading, locked parallel assessments, compiled
+  coursework, and a runnable web prototype. It is useful evidence for how I think about evaluators,
+  feedback, and learner-facing repair loops. I will link it here only after confirming what may be shared
+  publicly.</li>
+  <li><strong>CS6795 cognitive modeling:</strong> local and Georgia Tech course-repository materials document
+  an Attentional-Decay ALCOVE reproduction package with public data provenance, fixed seeds, cross-validation,
+  bootstrap analysis, figures, and an explicit non-conclusive statistical result. I will publish notes from it
+  only after confirming what course materials may be shared publicly.</li>
+</ul>
+
+<div class="note">
+These are learning artifacts, not credential inflation. Their value here is narrower and more useful:
+they show a repeatable habit of building evaluators, preserving provenance, reporting uncertainty, and
+letting negative or inconclusive results remain visible.
+</div>
+
+<h2>Artifact index</h2>
+
+<ul>
+  <li><a href="https://github.com/signalgap9-del/vericad">vericad</a> — machine-checkable verification oracle for CAD-generating agents.</li>
+  <li><a href="https://github.com/signalgap9-del/graphrag-lab">graphrag-lab</a> — small GraphRAG retrieval mechanism demo in dependency-free Python/SQLite.</li>
+  <li><a href="https://github.com/signalgap9-del/awesome-applied-ai-agents">awesome-applied-ai-agents</a> — working map of applied AI agent infrastructure and primary sources.</li>
+  <li><a href="https://github.com/signalgap9-del/devin-harness">devin-harness</a> — deterministic operating layer for autonomous coding agents.</li>
+  <li><a href="https://github.com/signalgap9-del/production-starter">production-starter</a> — supply-chain-hardened service template with CI, E2E, security scans, and ADRs.</li>
+  <li><a href="https://github.com/signalgap9-del/peachtree-dispatch">peachtree-dispatch</a> — freight operations SaaS artifact and architecture history.</li>
+</ul>
+
+<h2>What not to expect</h2>
+
+<p>No broad AI hype cycles, no unattributed benchmark copying, no fake precision, and no claims of training
+lift before measured experiments exist. The useful bar is not "sound like a staff engineer." It is narrower:
+make the technical mechanism inspectable enough that a staff engineer can disagree with it.</p>
+
+<div class="cta">
+<strong>Start here:</strong>
+<a href="/writing/vericad-oracle-design.html">Designing a verification oracle for CAD-generating AI agents</a> ·
+<a href="/writing/graphrag-ecommerce.html">GraphRAG for e-commerce</a> ·
+<a href="/writing/">all writing</a>
+</div>
+</body>
+</html>
