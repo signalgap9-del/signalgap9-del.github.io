@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent Operations: The Engineering Behind Long-Running Devin-Class Agents | Yunseop Im</title>
+<meta name="description" content="A public-evidence guide to AI agent operations: long-running AI agents, agent harness design, context engineering and compaction, subagents, permissions and hooks, memory, audit trails, inference cost and latency, evaluation benchmarks, failure recovery, and human handoff.">
+<link rel="canonical" href="https://signalgap9-del.github.io/writing/agent-operations-production.html">
+<meta property="og:site_name" content="Yunseop Im">
+<meta property="og:url" content="https://signalgap9-del.github.io/writing/agent-operations-production.html">
+<meta property="og:title" content="AI Agent Operations: The Engineering Behind Long-Running Devin-Class Agents | Yunseop Im">
+<meta property="og:description" content="What public evidence actually shows about product-grade agent operations: state, context, execution, recovery, subagents, skills, hooks, cost controls, auditability, and evaluation.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-05">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "AI Agent Operations: The Engineering Behind Long-Running Devin-Class Agents",
+  "description": "A public-evidence guide to product-grade AI agent operations: context engineering, external state, long-running execution, subagents, permissions, audit trails, memory, budgets, inference latency, evaluation, failure recovery, human handoff, and skills.",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "url": "https://signalgap9-del.github.io/writing/agent-operations-production.html",
+  "author": { "@id": "https://signalgap9-del.github.io/#person", "@type": "Person", "name": "Yunseop Im", "url": "https://signalgap9-del.github.io/" },
+  "about": ["AI agent operations", "long-running AI agents", "agent harness", "context engineering", "subagents", "agent evaluation", "inference cost", "AI engineering"]
+}
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         line-height:1.75; color:#1a1a1a; max-width:780px; margin:0 auto; padding:48px 24px 80px; background:#fafafa; }
+  h1 { font-size:1.95em; letter-spacing:-0.02em; line-height:1.25; }
+  h2 { font-size:1.25em; margin:38px 0 12px; letter-spacing:-0.01em; }
+  h3 { font-size:1.05em; margin:22px 0 8px; }
+  .meta { color:#888; font-size:0.85em; margin:10px 0 26px; }
+  p, li { color:#333; font-size:0.95em; margin-bottom:10px; }
+  ul, ol { padding-left:24px; margin-bottom:14px; }
+  li { margin:6px 0; }
+  code { background:#eee; padding:1px 6px; border-radius:4px; font-size:0.86em; font-family:ui-monospace,Menlo,monospace; }
+  pre { background:#18181b; color:#e4e4e7; padding:16px 18px; border-radius:8px; overflow-x:auto; font-size:0.79em; line-height:1.55; margin:14px 0 18px; }
+  pre code { background:none; padding:0; color:inherit; font-size:inherit; }
+  a { color:#1565c0; }
+  .back { display:inline-block; margin-bottom:24px; font-size:0.88em; color:#666; }
+  .cta { margin-top:44px; padding:18px 22px; background:#fff; border:1px solid #e0e0e0; border-radius:10px; font-size:0.92em; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:0.86em; background:#fff; }
+  th, td { border:1px solid #ddd; padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:#f2f2f2; font-weight:600; }
+  blockquote { border-left:3px solid #1565c0; padding:8px 16px; color:#444; margin:16px 0; background:#fff; border-radius:0 6px 6px 0; }
+  .note { background:#fff; border:1px solid #e0e0e0; border-left:3px solid #666; border-radius:0 8px 8px 0; padding:12px 16px; margin:16px 0; font-size:0.9em; color:#444; }
+</style>
+</head>
+<body>
+<a class="back" href="/writing/">← All writing</a>
+<h1>AI agent operations: what makes long-running Devin-class agents product-grade</h1>
+<p class="meta">Yunseop Im · Applied AI Systems Engineer · December 5, 2026 · Field guide, with public evidence</p>
+
+<p>"Devin-class" is useful shorthand for a category, not a claim about one vendor's private implementation:
+<strong>long-running AI agents</strong> that can receive a software-engineering task, work inside a shell,
+browser, editor, and repository, pause for asynchronous human or CI feedback, resume with state intact,
+and produce an auditable artifact. The interesting question is not whether a model can write code. It is
+what operational machinery lets the system keep working safely after the demo ends.</p>
+
+<p>That machinery is the real subject of <strong>AI agent operations</strong>. It spans context engineering,
+summarization and compaction, external state, sandboxed execution, permissions, hooks, memory, subagents,
+inference cost and latency, evaluation, failure recovery, human handoff, audit trails, and deployment control.
+This article uses only public evidence: Cognition's public docs, engineering posts, benchmark artifacts, and
+open-source artifacts; OpenHands; Claude Code and Claude Managed Agents documentation; OpenAI Agents SDK
+documentation; LangGraph, Temporal, E2B, OpenTelemetry, Langfuse, and LiteLLM documentation; and public
+benchmark material. Where a number comes from a vendor, it is labeled as vendor-reported.</p>
+
+<div class="note">
+<strong>Scope boundary:</strong> Cognition now publishes a meaningful amount of implementation-adjacent
+evidence, but not Devin's proprietary planner, model mix, compaction prompts, scheduler internals, training
+data, or production source code. Public docs can prove that a product surface or architectural pattern exists;
+they cannot prove the private implementation details behind it.
+</div>
+
+<h2>1. The model is not the product</h2>
+
+<p>The unit of production value is not the LLM. It is the <strong>agent harness</strong>: the repeatable system
+that decides what the model sees, what it may do, where execution happens, how state survives failure, and how
+the result is verified. A useful mental model is:</p>
+
+<pre><code>              ┌──────────────────────────────────────────────────────┐
+              │                  PRODUCT EXPERIENCE                  │
+              │ task intake · progress UI · review · human handoff   │
+              └──────────────────────────────────────────────────────┘
+                                   │
+┌────────────────────────────────────────────────────────────────────┐
+│                         AGENT OPERATIONS                           │
+│                                                                    │
+│  context compiler ─┐                                               │
+│  memory &amp; skills   ├─► model loop ─► permission gate ─► tools      │
+│  event history   ──┘        │             │             sandbox    │
+│                             │             │             browser    │
+│  budgets / rate limits ◄────┘             │             shell      │
+│  audit traces / evals ◄───────────────────┘             files      │
+│                                                                    │
+│  checkpoints · retries · sleep/resume · incident and deploy gates  │
+└────────────────────────────────────────────────────────────────────┘
+                                   │
+                    source control · tickets · CI/CD · cloud
+</code></pre>
+
+<p>The public record strongly supports this framing. OpenHands — an open platform inspired by Devin but not
+evidence about Devin's internals — describes an architecture with three explicit components: an agent abstraction,
+an event stream of actions and observations, and a runtime that executes shell, Python, file, and browser actions
+inside a sandbox (<a href="https://arxiv.org/abs/2407.16741">OpenHands paper, ICLR 2025</a>). Cognition's public
+enterprise documentation describes a different but structurally familiar separation: a cloud-resident, stateless
+"brain" and a "Devbox" execution environment with a shell, browser, and editor; deployment choices determine
+where that Devbox runs (<a href="https://docs.devin.ai/enterprise/deployment/overview">Devin enterprise deployment docs</a>).
+Devin Outposts make the split even clearer: inference and planning remain in Devin's cloud while command execution,
+file edits, and repository access run on customer-operated machines through an outbound worker connection
+(<a href="https://docs.devin.ai/cloud/outposts/overview">Outposts docs</a>).</p>
+
+<p>Model choice still matters, but as a dependency of the harness rather than the whole product. Cognition's
+public post about rebuilding Devin for Claude Sonnet 4.5 is unusually candid here: the vendor says the new model's
+awareness of its context window, self-note-taking behavior, and parallel tool use forced changes in prompts,
+context management, memory handling, and architecture (<a href="https://cognition.com/blog/devin-sonnet-4-5-lessons-and-challenges">vendor engineering post</a>).
+Whatever one thinks of the specific numbers in that post, the engineering lesson is robust: swapping models is not
+like swapping a stateless autocomplete endpoint. Model behavior interacts with compaction, tool batching, memory,
+and verification loops.</p>
+
+<p>For CTOs and staff engineers, the practical conclusion is uncomfortable but useful: <strong>AI engineering
+for agents is mostly systems engineering around the model</strong>. The model is the probabilistic decision core.
+The product is everything that makes that core safe, recoverable, observable, and economically viable.</p>
+
+<h2>2. The operating loop: state, context, execution, permissions, recovery</h2>
+
+<p>A production agent loop is not "messages in, text out." It is closer to a control system:</p>
+
+<pre><code>1. Authenticate actor + scope the session
+   └─ user/service identity, repo scope, environment, budget, policy version
+
+2. Compile context for this step
+   └─ stable instructions, task state, relevant memory, skill descriptions,
+      fresh repo state, recent artifacts, selected event summaries
+
+3. Model proposes the next action
+   └─ answer, tool call, handoff, approval request, or completion claim
+
+4. Deterministic gates decide what may execute
+   └─ permissions, hooks, schema validation, tenant/ACL injection, budget checks
+
+5. Execute in an isolated runtime
+   └─ shell/files/browser/MCP/tool server, with timeout and resource limits
+
+6. Record the result as state
+   └─ append action + observation to event log, update checkpoint, usage,
+      artifacts, provenance, and audit trail
+
+7. Verify, pause, recover, or continue
+   └─ tests/evals, human approval, retry from checkpoint, sleep/resume,
+      escalation, rollback, or next loop iteration
+</code></pre>
+
+<p>The most important distinction is between the <strong>state of the work</strong> and the
+<strong>context shown to the model</strong>. They are not the same object:</p>
+
+<table>
+<tr><th>Layer</th><th>What it should hold</th><th>Public analogue</th></tr>
+<tr><td><strong>Event truth</strong></td><td>Append-only actions, observations, approvals, errors, retries, and artifacts with correlation IDs</td><td>OpenHands' event stream; OpenAI Agents tracing; Devin audit-log API</td></tr>
+<tr><td><strong>Compiled context</strong></td><td>The smallest high-signal token set needed for the next model decision</td><td>Anthropic's context-engineering guidance; Claude Code context-window docs</td></tr>
+<tr><td><strong>Thread checkpoint</strong></td><td>Resumable execution state at a node, turn, or workflow step</td><td>LangGraph checkpointers; OpenAI resumable run state; Temporal event history</td></tr>
+<tr><td><strong>Long-term memory</strong></td><td>Curated preferences, decisions, environment gotchas, and reusable facts across sessions</td><td>LangGraph stores; Devin Memory; Agent Memory Repo</td></tr>
+<tr><td><strong>Machine state</strong></td><td>Filesystem, running processes, installed dependencies, browser/session state</td><td>Devin environment snapshots; E2B sandbox pause/resume</td></tr>
+<tr><td><strong>Policy state</strong></td><td>Actor identity, roles, allowed tools, network egress, secrets scope, budget, approval requirements</td><td>Devin RBAC/audit APIs; Claude permissions; Managed Agents permission policies</td></tr>
+</table>
+
+<h3>Compaction is a projection, not a source of truth</h3>
+
+<p>Anthropic defines context engineering as curating the optimal token set under the model's finite attention
+budget, and recommends compaction, structured note-taking, and subagents as different responses to long context
+(<a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic context engineering</a>).
+Claude Code's public docs make the implementation problem concrete: after compaction, project rules and memory can be
+re-injected from disk, skill descriptions are rebuilt, invoked skill bodies have token caps, a fresh git snapshot can be
+read, and up to five recently touched files can be re-read (<a href="https://code.claude.com/docs/en/context-window">Claude Code context docs</a>).
+The exact details are product-specific, but the architectural lesson generalizes:</p>
+
+<blockquote>
+A summary is a lossy rendering of state for a model. The durable system must keep the raw event history,
+critical invariants, artifacts, and recovery metadata outside that summary.
+</blockquote>
+
+<p>This is why production harnesses pin non-negotiable rules in files or policy engines rather than relying on a
+conversation summary. Claude Code explicitly documents that permission rules are enforced by Claude Code, not by the
+model (<a href="https://code.claude.com/docs/en/permissions">Claude permissions docs</a>). That sentence captures a
+central product-grade rule: prompts can steer behavior, but they are not an authorization boundary.</p>
+
+<h3>Recovery has to be designed before the first failure</h3>
+
+<p>OpenAI's Agents SDK documentation distinguishes four ways to carry state into the next turn and warns not to mix
+local replay with server-managed state accidentally. Its approval flow is especially important: a sensitive tool call
+creates an interruption plus resumable state, and the application resumes the same run rather than starting a fresh user
+turn (<a href="https://developers.openai.com/api/docs/guides/agents/running-agents">OpenAI agent runtime docs</a>,
+<a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals">guardrails and approvals</a>).
+LangGraph similarly separates thread-scoped checkpoints from cross-thread stores and uses interrupts for human-in-the-loop
+pauses (<a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph persistence</a>,
+<a href="https://docs.langchain.com/oss/python/langgraph/interrupts">interrupts</a>).</p>
+
+<p>Temporal is the mature distributed-systems reference point. Its durable-execution model records each step in an event
+history, replays completed steps without re-executing them, and resumes after worker or dependency failures
+(<a href="https://docs.temporal.io/durable-execution">Temporal durable execution</a>). Its error-handling guidance adds the
+part agent teams often forget: activities can execute more than once, so side effects need idempotency keys
+(<a href="https://docs.temporal.io/best-practices/error-handling">Temporal error handling</a>). Agent loops amplify this
+requirement because retries can be triggered by model timeouts, tool crashes, worker rescheduling, human edits, or a model
+simply repeating a tool call after losing context.</p>
+
+<h2>3. Why long-running tasks break naive chatbot architecture</h2>
+
+<p>A chatbot is optimized around a synchronous request/response turn. Real engineering work is asynchronous. The agent
+opens a pull request, waits for CI, receives review comments, reruns tests, asks for credentials, waits for a human decision,
+and then continues minutes or days later. That violates nearly every hidden assumption in a chatbot deployment:</p>
+
+<table>
+<tr><th>Naive chatbot assumption</th><th>What happens in a long-running agent</th><th>Production requirement</th></tr>
+<tr><td>State fits in conversation history</td><td>Shell output, files, browser state, diffs, approvals, and tool errors dwarf the context window</td><td>External event log + selective context compiler + compaction with invariants pinned outside it</td></tr>
+<tr><td>A process lives for one request</td><td>Work pauses for CI, review, rate limits, humans, and dependency outages</td><td>Durable checkpoints, explicit session status, sleep/resume, event-driven wakeups</td></tr>
+<tr><td>Retry means resend the prompt</td><td>Resending can duplicate emails, migrations, PRs, purchases, or cloud resources</td><td>Idempotency keys, side-effect ledger, compensation/rollback paths</td></tr>
+<tr><td>The human is synchronously present</td><td>Approval may arrive hours later from a different interface</td><td>Serialized approval state and resumable runs, not a new improvised turn</td></tr>
+<tr><td>Latency means model response latency</td><td>Wall-clock time includes queueing, model calls, tool execution, retries, approval waits, and idle gaps</td><td>Phase-level telemetry and separate latency budgets per phase</td></tr>
+<tr><td>Cost is tokens in/out</td><td>Cost includes retries, subagents, tool/API fees, sandbox time, cache misses, failed runs, and verification loops</td><td>End-to-end cost ledger and hard budgets at session/team/customer scope</td></tr>
+</table>
+
+<p>Cognition's public engineering post argues this point strongly. It says simple containerized agents cannot reliably survive
+asynchronous software-development gaps, and claims Cognition solved the problem by snapshotting full machine state — memory,
+process trees, and filesystem — at the hypervisor level so compute can shut down while idle and resume when CI or review feedback
+arrives. Treat that as a vendor implementation claim, but note the architectural problem it identifies is real
+(<a href="https://cognition.com/blog/what-we-learned-building-cloud-agents">What We Learned Building Cloud Agents</a>).
+E2B's public sandbox documentation demonstrates the same general primitive in a productized API: pause a sandbox and resume its
+filesystem and memory state later (<a href="https://docs.e2b.dev/sandbox/persistence">E2B sandbox persistence</a>). Devin's usage
+documentation separately says idle sessions sleep by default after five minutes and do not consume usage while sleeping
+(<a href="https://docs.devin.ai/admin/billing/usage">Devin usage docs</a>).</p>
+
+<h3>Measure the right latency and cost</h3>
+
+<p>Inference latency matters, but single-call latency is only one component of user-visible completion time. A useful operational
+model is:</p>
+
+<pre><code>T_wallclock = T_queue
+            + Σ(T_model_call)        // input size, reasoning, output length, TTFT vs total
+            + Σ(T_tool_execution)    // shell, browser, tests, CI polling, network
+            + Σ(T_retry_backoff)     // transient failures and rate limits
+            + Σ(T_permission_wait)   // human or policy approval
+            + Σ(T_orchestration)     // provisioning, snapshot restore, scheduling
+            - T_parallel_overlap     // only where parallelism is safe
+
+C_task = Σ(C_model_tokens)
+       + Σ(C_tool_or_search_calls)
+       + Σ(C_sandbox_time)
+       + Σ(C_verification_and_review)
+       + C_failed_or_abandoned_attempts
+       - C_cache_and_reuse_savings
+</code></pre>
+
+<p>This decomposition changes optimization priorities. If tests dominate wall time, a faster model does little. If input tokens
+dominate inference cost, compaction and tool-result clearing may matter more than a cheaper output model. If failed attempts dominate,
+the cheapest improvement is not a model downgrade; it is a better verifier or tighter task scope. If approval waits dominate, human
+handoff design is the bottleneck.</p>
+
+<p>The tooling is catching up. Claude Managed Agents documents session budgets as hard spend ceilings priced continuously at public
+list rates, with sessions pausing at the cap rather than disappearing (<a href="https://platform.claude.com/docs/en/managed-agents/budgets">Managed Agents budgets</a>).
+LiteLLM supports budgets across proxy, organization, team, project, key, customer, tag, tool, and even agent-session scopes
+(<a href="https://docs.litellm.ai/docs/proxy/budgets">LiteLLM budgets</a>). OpenTelemetry's GenAI conventions are still marked
+development-status, but they now define agent spans, tool execution spans, and token metrics explicitly intended for usage and cost
+approximation (<a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md">agent spans</a>,
+<a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-token-metrics.md">token metrics</a>).
+Langfuse ties traces, token/cost capture, quality scores, and production evaluation together in an AI-engineering loop
+(<a href="https://langfuse.com/docs/observability/overview">Langfuse observability</a>).</p>
+
+<h2>4. Subagents and parallelism: compression helps, uncontrolled writes multiply conflict</h2>
+
+<p>Subagents are attractive for three legitimate reasons:</p>
+
+<ol>
+<li><strong>Context compression:</strong> a worker can read thousands of tokens of logs, files, or web pages and return a short
+summary without polluting the main context.</li>
+<li><strong>Constraint enforcement:</strong> a read-only explorer can lack write tools entirely; a low-cost model can handle a
+bounded task while an expensive model handles synthesis.</li>
+<li><strong>Independent verification:</strong> a clean-context reviewer or tester can inspect a diff without inheriting the
+implementation agent's rationalizations.</li>
+</ol>
+
+<p>Claude Code documents exactly this operational tradeoff: each subagent gets its own context window, custom prompt, tool access,
+and the parent's permission rules, while its requests count toward the same usage limits as the main conversation. It also warns that
+subagent descriptions themselves consume context and become expensive when overgrown (<a href="https://code.claude.com/docs/en/sub-agents">Claude Code subagents</a>).</p>
+
+<p>Anthropic's multi-agent research post supplies the cost warning. In its internal analysis, agents used about 4× more tokens than
+chat interactions and multi-agent systems about 15× more; token usage alone explained roughly 80% of performance variance in the
+analyzed browsing evaluation. Those are vendor-reported internal measurements, not universal constants, but the economic direction
+is clear: parallelism can buy capability by spending more total tokens, not by making work free
+(<a href="https://www.anthropic.com/research/multi-agent-research-system">Anthropic multi-agent research system</a>).</p>
+
+<p>Cognition's two public posts are best read as a maturing design rule rather than a contradiction. In 2025, Walden Yan argued
+against naive multi-agent systems because parallel agents make implicit decisions that later conflict
+(<a href="https://cognition.com/blog/dont-build-multi-agents">Don't Build Multi-Agents</a>). In 2026, Cognition said a narrower
+class works in practice: multiple agents contribute intelligence while writes stay single-threaded
+(<a href="https://cognition.com/blog/multi-agents-working">Multi-Agents: What's Actually Working</a>). That is a crisp operational
+heuristic for any agent platform.</p>
+
+<table>
+<tr><th>Use subagents when</th><th>Avoid or tightly constrain them when</th></tr>
+<tr><td>The task is read-only research, search, exploration, or log compression</td><td>Multiple workers can edit overlapping files or mutable resources</td></tr>
+<tr><td>The output is compressible into a small, structured summary</td><td>The result depends on shared taste, architecture, ordering, or implicit decisions</td></tr>
+<tr><td>The worker can be isolated by tool permissions or an isolated worktree</td><td>Subtasks have hidden dependencies or unclear ownership</td></tr>
+<tr><td>A clean-context verifier improves recall precisely because it lacks prior rationale</td><td>Reviewer and implementer enter unbounded re-litigation loops</td></tr>
+<tr><td>A cheaper specialist model meets the quality bar for a bounded step</td><td>The added coordination cost exceeds the serial-path cost</td></tr>
+</table>
+
+<p>The production pattern is therefore not "swarm everything." It is <strong>single-writer execution with parallel intelligence</strong>:
+parallel explorers, critics, testers, and advisors; one authoritative writer or merger; explicit ownership boundaries; typed handoff
+contracts; and budget limits per branch. Benchmarks and batch evaluations are a separate case — there, parallelism is often safe because
+each run is intentionally isolated.</p>
+
+<h2>5. Evaluation and benchmarks are operational machinery, not leaderboard decoration</h2>
+
+<p>Strong teams treat <strong>agent evaluation</strong> as a production control loop:</p>
+
+<pre><code>production traces
+  → failure clustering and human review
+  → minimized reproduction cases
+  → deterministic end-state + process assertions
+  → pre-deploy regression gate
+  → canary / shadow deployment
+  → telemetry, budgets, incident review
+  → new production traces
+</code></pre>
+
+<p>OpenAI's own agent evaluation guidance is simple but correct: inspect traces, convert observed failures into repeatable cases,
+define checks for final responses and important intermediate actions, then rerun before and after workflow changes
+(<a href="https://developers.openai.com/api/docs/guides/agent-evals">OpenAI agent workflow evaluation</a>). Langfuse frames the same
+loop as offline experiments on datasets plus online evaluation on live traces (<a href="https://langfuse.com/docs/evaluation/core-concepts">Langfuse evaluation concepts</a>).</p>
+
+<h3>Public benchmarks are necessary but not sufficient</h3>
+
+<p>SWE-bench is valuable because it evaluates final repository state through tests rather than rewarding persuasive text. SWE-bench
+Verified is a human-filtered 500-instance subset, and its "Bash Only" view uses the same mini-SWE-agent harness across models to make
+language-model comparison more apples-to-apples; the full leaderboard intentionally compares complete agent systems with different
+scaffolds (<a href="https://www.swebench.com/verified">SWE-bench Verified</a>). This is an important admission: benchmark results measure
+<strong>model + harness + environment</strong>, not a model in isolation.</p>
+
+<p>But benchmark governance itself is now part of agent operations. In February 2026 OpenAI said it no longer evaluates SWE-bench
+Verified for frontier launches because of contamination and flawed tests. In its audit of 138 frequently failed problems, OpenAI reports
+that 59.4% had material test-design or problem-description issues; it also reports evidence that frontier models could reproduce gold
+patches or problem specifics, implying training exposure (<a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">OpenAI benchmark analysis</a>).
+Whether or not every team accepts OpenAI's conclusion, the operational lesson stands: a benchmark is a living artifact with contamination,
+saturation, verifier quality, and harness-version risk.</p>
+
+<p>Verifier quality is not only a release-gate concern. The same machine-checkable discipline has become the scarce input to post-training
+itself: the companion reading on <a href="/writing/rl-environments-data-engines.html">why frontier AI companies are hiring RL environment
+engineers</a> traces how executable environments and adversarially robust verifiers turned into a hiring bottleneck and a training-cost
+lever. Teams building agent operations infrastructure and teams building training environments are increasingly solving the same problem
+from opposite ends — one gates what the agent ships, the other shapes what the model becomes.</p>
+
+<p>The original Devin SWE-bench report is a useful labeling exercise. Cognition reported 13.86% end-to-end resolution on a random 25%
+subset of SWE-bench and published its harness plus output diffs (<a href="https://cognition.com/blog/swe-bench-technical-report">Cognition technical report</a>,
+<a href="https://github.com/CognitionAI/devin-swebench-results">public artifacts</a>). That was transparent for a vendor result, but it was
+still vendor-reported, subset-based, and not directly comparable to every full-set baseline. The correct takeaway is not cynicism; it is
+measurement discipline.</p>
+
+<p>Other benchmarks expose different operational properties. τ-bench evaluates tool-agent-user interactions against final database state
+and introduced <code>pass^k</code>, the probability of succeeding across all <code>k</code> repeated trials. The paper reports that even strong
+function-calling agents were inconsistent, with GPT-4o below 25% on <code>pass^8</code> in the retail domain (<a href="https://arxiv.org/abs/2406.12045">τ-bench paper</a>).
+Terminal-Bench's release notes show another mature concern: infrastructure noise. Version 4.0 calibrated CPU, memory, and time resources,
+removed saturated or flaky tasks, and set a flat eight-hour agent timeout after observing that resource settings and output-token limits
+can distort measurements (<a href="https://www.tbench.ai/news/terminal-bench-4-0">Terminal-Bench 4.0 notes</a>).</p>
+
+<h3>A private evaluation suite should test operations, not just answers</h3>
+
+<ul>
+<li><strong>Environment-state correctness:</strong> tests, database rows, generated artifacts, repository diff, external side effects.</li>
+<li><strong>Process compliance:</strong> permission prompts occurred, forbidden commands never executed, tenant filters were server-injected,
+approval was bound to the exact action arguments.</li>
+<li><strong>Recovery behavior:</strong> kill the worker mid-run, drop a stream, inject a tool timeout, duplicate a webhook, compact context,
+then verify resume semantics and idempotency.</li>
+<li><strong>Human handoff:</strong> approval state remains meaningful after hours, rejection reasons reach the agent, changed arguments require
+new approval.</li>
+<li><strong>Reliability under repetition:</strong> track <code>pass^k</code> or repeated-run variance, not only best-of-n success.</li>
+<li><strong>Economics:</strong> cost per successful artifact, p50/p95 wall-clock by phase, retry amplification, cache hit rate, human interventions
+per completed task.</li>
+</ul>
+
+<h2>6. Skills and hooks are reusable operational leverage</h2>
+
+<p>Skills, memory, hooks, and permissions solve different problems. Treating them as interchangeable creates either token bloat or a false
+security boundary.</p>
+
+<table>
+<tr><th>Mechanism</th><th>Best use</th><th>What it is not</th></tr>
+<tr><td><strong>Skill</strong></td><td>A deliberately authored, reusable procedure loaded when relevant — how to test, deploy, triage, review, or investigate</td><td>Not a hard security control; not a dump of every fact into every prompt</td></tr>
+<tr><td><strong>Memory</strong></td><td>Learned preferences, corrections, decisions, and environment gotchas carried across sessions</td><td>Not a transcript archive; not team policy by default; not a place for secrets</td></tr>
+<tr><td><strong>Hook</strong></td><td>Lifecycle interception for policy enforcement, context injection, validation, logging, or rewriting before/after events</td><td>Not a sandbox; not a substitute for network, filesystem, identity, or tool isolation</td></tr>
+<tr><td><strong>Permission policy</strong></td><td>Authorization boundary deciding what tools/actions may run, ask, or be denied</td><td>Not prompt advice; not complete if execution-plane isolation is weak</td></tr>
+</table>
+
+<p>The Agent Skills format is now a public cross-tool standard: a directory with a required <code>SKILL.md</code>, YAML frontmatter,
+instructions, and optional scripts/reference material (<a href="https://agentskills.io/specification">Agent Skills specification</a>).
+Claude Code says skill bodies load only when used, which makes them a progressive-disclosure mechanism rather than permanent prompt weight
+(<a href="https://code.claude.com/docs/en/skills">Claude Code skills</a>). Devin's docs likewise say skills are reusable
+<code>SKILL.md</code> procedures, support the open standard, can be discovered in repositories or installed at personal/org/enterprise scope,
+and can use <code>allowed-tools</code> for scoped pre-approval while active (<a href="https://docs.devin.ai/product-guides/skills">Devin Skills</a>).</p>
+
+<p>Devin's memory documentation gives a clean separation: memory is personal within an organization, stores preferences/corrections/lessons
+rather than session summaries or secrets, and lives in a persistent Git repository of Markdown notes. It also describes conflict handling when
+parallel sessions write to the same memory drive and a background "Dreaming" process that consolidates and reorganizes memory
+(<a href="https://docs.devin.ai/product-guides/memory">Devin Memory docs</a>). Cognition has open-sourced the underlying format as
+<a href="https://github.com/AgentMemoryRepo/agentmemoryrepo">Agent Memory Repo</a>. Again, the open spec does not prove all hosted-product behavior,
+but it is real public evidence of the memory pattern.</p>
+
+<h3>Hooks turn operations into code at the control points</h3>
+
+<p>Claude Code hooks are user-defined shell commands, HTTP endpoints, MCP calls, LLM prompts, or subagents fired at lifecycle events such as
+<code>PreToolUse</code>, <code>PostToolUse</code>, <code>UserPromptSubmit</code>, <code>Stop</code>, subagent start/stop, and compaction events
+(<a href="https://code.claude.com/docs/en/hooks">Claude hooks reference</a>). Devin CLI documents a similar public hook surface: hooks can enforce
+policies, add context, log actions, modify permissions, block actions, or rewrite tool input at events including <code>PreToolUse</code>,
+<code>PostToolUse</code>, <code>PermissionRequest</code>, <code>Stop</code>, <code>PostCompaction</code>, and session lifecycle transitions
+(<a href="https://docs.devin.ai/cli/extensibility/hooks/overview">Devin hooks</a>).</p>
+
+<p>The highest-value uses are boring and deterministic:</p>
+
+<ul>
+<li>Block destructive shell commands, writes to secret paths, direct production deploys, or dependency confusion patterns.</li>
+<li>Inject tenant, repository, revision, or change-ticket context server-side rather than trusting the model to remember it.</li>
+<li>Append every action and approval decision to a tamper-evident ledger with session and turn correlation IDs.</li>
+<li>Require a test or browser verification after the final edit before accepting a completion claim.</li>
+<li>Rehydrate non-negotiable operating rules after compaction.</li>
+</ul>
+
+<p>One caution hides in Devin's public hook contract: exit code <code>2</code> blocks an action, but other non-zero exits are logged as errors
+and do not block. That is reasonable for resilience, but security-critical hooks should be designed to fail closed at a stronger layer whenever
+possible — tool permissions, network policy, filesystem isolation, or a wrapper around the side-effecting system. A monitoring hook that crashes
+should not become the only thing standing between an agent and production.</p>
+
+<h2>7. Business impact: reliability, cost control, auditability, deployment confidence</h2>
+
+<p>Executives do not buy context windows or hook events. They buy throughput, risk reduction, and confidence. The translation layer looks like this:</p>
+
+<table>
+<tr><th>Engineering primitive</th><th>Operational metric</th><th>Business effect</th></tr>
+<tr><td>Event ledger + checkpoints + idempotency</td><td>Recovered runs without duplicate side effects; interventions per completed task</td><td>Less babysitting, fewer incidents, higher delegated throughput</td></tr>
+<tr><td>Context compiler + memory + skills</td><td>First-pass success, repeated instruction rate, tokens per successful artifact</td><td>Faster onboarding of agents to real organizational workflows</td></tr>
+<tr><td>Permissions + sandbox + network egress control</td><td>Denied/asked/allowed decisions by scope; violations reaching execution</td><td>Smaller blast radius and clearer security review</td></tr>
+<tr><td>Tracing + audit logs + offline transcript review</td><td>Time to reconstruct an incident; percentage of actions attributable to actor, session, and approval</td><td>Compliance readiness and postmortem quality</td></tr>
+<tr><td>Budgets + model routing + cache-aware context</td><td>Cost per merged PR/resolution/incident, retry amplification, idle spend</td><td>Predictable unit economics rather than surprise inference cost</td></tr>
+<tr><td>Evaluation gates + canaries + versioned prompts/skills/tools</td><td>Regression pass rate, rollback time, drift by release</td><td>Deployment confidence as models and harnesses change</td></tr>
+</table>
+
+<p>The deployment point is easy to miss. Anthropic's multi-agent production post says long-running agents cannot all be upgraded at once because
+they may be anywhere in a stateful process; it describes rainbow deployments that keep old and new versions running while traffic gradually shifts
+(<a href="https://www.anthropic.com/research/multi-agent-research-system">Anthropic production reliability discussion</a>). That is not a model
+problem. It is release engineering for probabilistic stateful workers.</p>
+
+<p>Vendor case numbers should be handled with the same care as benchmark numbers. Cognition's cloud-agents post says Itaú, an eleven-month customer
+with nearly 17,000 engineers, completed migrations 5–6× faster, auto-remediated 70% of static-analysis security vulnerabilities, and doubled test
+coverage. Those are vendor-reported customer outcomes, not independently audited measurements, but they point at the right executive scoreboard:
+migration throughput, vulnerability remediation rate, coverage, review capacity, and cost per accepted change.</p>
+
+<p>This is also where "AI utilization" becomes real. A skill turns one engineer's hard-won deployment procedure into repeatable leverage. A hook turns
+one painful incident into a permanent control. A subagent turns a senior engineer's review attention into a bounded, parallelizable service. Memory turns
+corrections into compounding organizational context. None of those benefits survive if the surrounding system cannot prove what ran, what it cost, who
+approved it, and whether the final state passed evaluation.</p>
+
+<h2>8. What engineers should build and learn next</h2>
+
+<p>The fastest path is not to recreate a full Devin clone. It is to build one narrow vertical slice with production-grade controls from day one.</p>
+
+<h3>Days 0–30: one workflow, one measurable artifact</h3>
+
+<ol>
+<li>Pick a bounded workflow with a verifiable artifact: dependency upgrade, incident triage report, test repair, migration PR, or support-resolution draft.</li>
+<li>Implement an append-only action log, one isolated execution environment, one deterministic permission gate, one budget, and one end-state evaluation.</li>
+<li>Instrument model, tool, retry, approval, and orchestration latency separately. Do not average them into a meaningless "agent latency" number.</li>
+<li>Write down the human handoff contract: when the agent asks, what exactly the approver sees, what state is serialized, and what happens on rejection.</li>
+</ol>
+
+<h3>Days 31–60: durability and context discipline</h3>
+
+<ol>
+<li>Add checkpoints and failure drills: kill the worker, duplicate a webhook, expire a token, corrupt a tool result, compact mid-task, and resume.</li>
+<li>Build a context compiler with explicit inputs and token budgets. Separate event truth, memory, skills, and active task state.</li>
+<li>Introduce skills only after the same instructions recur. Version them like code and test them like production configuration.</li>
+<li>Make irreversible or external side effects idempotent and approval-bound.</li>
+</ol>
+
+<h3>Days 61–90: controlled parallelism and operational maturity</h3>
+
+<ol>
+<li>Start with read-only explorer and clean-context reviewer subagents. Keep writes single-threaded unless ownership boundaries are mechanical.</li>
+<li>Add trace-to-dataset mining: every production failure either becomes a regression case, a documented limitation, or a consciously accepted risk.</li>
+<li>Run repeated-trial reliability tests and cost-outcome analysis. A 90% demo that is 40% repeatable is not a 90% product.</li>
+<li>Practice release operations: version prompts, tools, skills, policies, and harness code together; canary; rollback; preserve compatibility for in-flight sessions.</li>
+</ol>
+
+<p>The learning agenda for AI engineering teams is correspondingly broad: distributed systems recovery and idempotency; authorization and sandboxing;
+observability; inference cost/latency modeling; evaluation design; secure data boundaries; and the organizational design of review. The model is moving
+fast, but these are compounding skills that survive model turnover.</p>
+
+<h2>Public evidence map</h2>
+
+<p>This section is intentionally compact: what each source actually proves, and what it does not.</p>
+
+<table>
+<tr><th>Public source</th><th>What it proves</th><th>What it does not prove</th></tr>
+<tr><td><a href="https://cognition.com/blog/what-we-learned-building-cloud-agents">Cognition: What We Learned Building Cloud Agents</a></td><td>Cognition publicly describes VM-level isolation, full-machine snapshot/resume, orchestration, governance, and integration as hard cloud-agent problems; includes vendor-reported implementation and customer outcomes.</td><td>Does not disclose source code, scheduler internals, exact planner/model composition, or independently validate customer metrics.</td></tr>
+<tr><td><a href="https://docs.devin.ai/enterprise/deployment/overview">Devin enterprise deployment</a>, <a href="https://docs.devin.ai/cloud/outposts/overview">Outposts</a>, <a href="https://docs.devin.ai/onboard-devin/environment">environment docs</a></td><td>Public product surface: brain/Devbox separation, isolated session machines, snapshot-booted environments, outbound self-hosted workers, deployment choices.</td><td>Does not reveal proprietary hypervisor, control-plane, model-routing, or compaction implementation details.</td></tr>
+<tr><td><a href="https://docs.devin.ai/product-guides/memory">Devin Memory</a>, <a href="https://github.com/AgentMemoryRepo/agentmemoryrepo">Agent Memory Repo</a>, <a href="https://docs.devin.ai/product-guides/skills">Devin Skills</a>, <a href="https://docs.devin.ai/cli/extensibility/hooks/overview">Devin hooks</a></td><td>Documented memory/skills/hooks surfaces: Git-backed Markdown memory, open memory format, Agent Skills standard, lifecycle hooks that can block/rewrite/inject context.</td><td>Open formats and docs do not prove every hosted behavior or private tuning. Memory docs are product evidence; the open repo is a spec/artifact.</td></tr>
+<tr><td><a href="https://docs.devin.ai/api-reference/overview">Devin API</a>, <a href="https://docs.devin.ai/api-reference/v3/audit-logs/enterprise-audit-logs">audit logs</a>, <a href="https://docs.devin.ai/enterprise/features/ai-guardrails">AI Guardrails</a>, <a href="https://docs.devin.ai/admin/billing/usage">usage docs</a></td><td>Documented RBAC, service-user attribution, enterprise audit-log APIs, guardrail violation records, usage metering, and sleep behavior.</td><td>Does not make audit retention, enforcement quality, or enterprise fit automatically sufficient for every regulated environment.</td></tr>
+<tr><td><a href="https://github.com/CognitionAI">CognitionAI GitHub</a></td><td>Public artifacts exist: <a href="https://github.com/CognitionAI/devin-swebench-results">SWE-bench methodology/results</a>, <a href="https://github.com/CognitionAI/qa-devin">QA-Devin examples</a>, <a href="https://github.com/CognitionAI/devin-outpost-k8s">Kubernetes Outposts reference operator</a>, <a href="https://github.com/CognitionAI/blockdiff">blockdiff</a>, <a href="https://github.com/CognitionAI/devin-marketplace">marketplace plugins</a>. Community hackathon examples such as <a href="https://github.com/brendanm12345/d3n">d3n</a> and <a href="https://github.com/ellenjxu/DevSim">DevSim</a> also exist.</td><td>These are not the proprietary Devin core. Hackathon projects are experiments, not evidence of production reliability or adoption.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2407.16741">OpenHands paper</a> and project</td><td>Open evidence for event-stream state, action/observation loops, sandboxed shell/Python/browser runtime, skills, delegation, and benchmark integration.</td><td>OpenHands is not Devin and should not be treated as a copy of Devin's proprietary internals.</td></tr>
+<tr><td><a href="https://code.claude.com/docs/en/context-window">Claude Code context</a>, <a href="https://code.claude.com/docs/en/sub-agents">subagents</a>, <a href="https://code.claude.com/docs/en/hooks">hooks</a>, <a href="https://code.claude.com/docs/en/permissions">permissions</a>, <a href="https://code.claude.com/docs/en/skills">skills</a></td><td>Detailed public evidence for compaction survival rules, separate subagent contexts, lifecycle hooks, non-model permission enforcement, and progressive skill loading.</td><td>Product docs describe Claude Code behavior; they are not a universal guarantee for every harness.</td></tr>
+<tr><td><a href="https://platform.claude.com/docs/en/managed-agents/overview">Claude Managed Agents</a>, <a href="https://platform.claude.com/docs/en/managed-agents/budgets">budgets</a>, <a href="https://platform.claude.com/docs/en/managed-agents/session-observability">session observability</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/compaction">compaction API</a></td><td>Shows agent-harness capabilities being productized: managed sessions, sandboxes, compaction, usage/cost inspection, budgets, OpenTelemetry-oriented observability.</td><td>Does not remove the need for application-specific policy, evaluation, data boundaries, or incident response.</td></tr>
+<tr><td><a href="https://developers.openai.com/api/docs/guides/agents/running-agents">OpenAI Agents runtime</a>, <a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals">guardrails/approvals</a>, <a href="https://developers.openai.com/api/docs/guides/agents/integrations-observability">tracing</a>, <a href="https://developers.openai.com/api/docs/guides/agent-evals">evaluation</a></td><td>Public patterns for agent loops, session state choices, approval interruptions, resumable state, traces, and converting failures into repeatable evaluations.</td><td>Does not make every application using the SDK durable, secure, or correctly evaluated; those remain application responsibilities.</td></tr>
+<tr><td><a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph persistence</a>, <a href="https://docs.temporal.io/durable-execution">Temporal durable execution</a>, <a href="https://docs.e2b.dev/sandbox/persistence">E2B persistence</a></td><td>Independent public implementations/documented primitives for checkpoints, long-term stores, event-history replay, idempotency guidance, and sandbox pause/resume.</td><td>One primitive does not solve agent semantics; correctness still depends on state modeling, side-effect design, and operational discipline.</td></tr>
+<tr><td><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic context engineering</a>, <a href="https://www.anthropic.com/research/multi-agent-research-system">multi-agent research system</a>, <a href="https://www.anthropic.com/research/building-effective-agents">building effective agents</a></td><td>Vendor-published engineering lessons on finite attention budgets, compaction, structured memory, subagent compression, production checkpoints/tracing/rainbow deployments, and token-cost tradeoffs.</td><td>Internal measurements such as 4×/15× token multipliers and eval improvements are vendor-reported, not universal constants.</td></tr>
+<tr><td><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry GenAI conventions</a>, <a href="https://langfuse.com/docs/observability/overview">Langfuse</a>, <a href="https://docs.litellm.ai/docs/proxy/budgets">LiteLLM budgets</a></td><td>The observability/cost-control stack is standardizing around agent spans, tool spans, token metrics, traces, cost tracking, budgets, and production evaluation loops.</td><td>OpenTelemetry GenAI conventions are development-status; telemetry does not itself enforce policy or guarantee correct cost attribution.</td></tr>
+<tr><td><a href="https://www.swebench.com/verified">SWE-bench Verified</a>, <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">OpenAI's 2026 critique</a>, <a href="https://arxiv.org/abs/2406.12045">τ-bench</a>, <a href="https://www.tbench.ai/news/terminal-bench-4-0">Terminal-Bench 4.0</a></td><td>Benchmarks can test end-state correctness, repeated reliability, harness sensitivity, verifier quality, and infrastructure noise.</td><td>A leaderboard score is not a production SLO. Contamination, saturation, task quality, harness differences, and subset choices matter.</td></tr>
+</table>
+
+<h2>Limitations</h2>
+
+<ul>
+<li><strong>No proprietary internals are claimed.</strong> This article does not assert how Devin's private planner, model router, compaction prompts,
+training data, scheduler, or production implementation works beyond what public docs and posts explicitly say.</li>
+<li><strong>Public documentation is a moving target.</strong> Sources were reviewed on December 5, 2026. Several documented surfaces are beta,
+development-status, or explicitly evolving, including parts of OpenTelemetry's GenAI conventions and vendor agent platforms.</li>
+<li><strong>Vendor-reported numbers are labeled, not independently verified.</strong> That applies to Cognition's customer and eval claims, Anthropic's
+internal token/eval measurements, and benchmark results published by model or agent vendors.</li>
+<li><strong>Open artifacts are not proof of production internals.</strong> Cognition's public repositories, community hackathon projects, Agent Memory
+Repo, OpenHands, and benchmark harnesses are valuable evidence, but none is a complete open-source copy of a proprietary production agent.</li>
+<li><strong>Benchmark comparability is limited.</strong> Differences in subsets, harnesses, tools, retries, resource limits, contamination, and verifier
+quality can dominate headline scores. Treat benchmarks as operational instruments, not truth machines.</li>
+</ul>
+
+<p>The durable thesis is simple: long-running agents become product-grade when the organization can answer, for every run,
+<strong>what the agent knew, what it did, what it changed, what it cost, what failed, who approved it, how it recovered, and how we know the result
+worked</strong>. Models will keep improving. The teams that benefit most will be the ones building that operating loop now.</p>
+
+<div class="cta">
+<strong>Related writing &amp; code:</strong>
+<a href="/writing/rl-environments-data-engines.html">Why frontier AI companies are hiring RL environment engineers</a> ·
+<a href="/writing/agent-architecture-evals.html">Production AI agent architecture &amp; pass^k evals</a> ·
+<a href="/writing/agents.html">Building an operating system for autonomous coding agents</a> ·
+<a href="/writing/agent-harnesses-rlvr-engineering.html">Agent harnesses, RLVR, and post-training</a> ·
+<a href="https://github.com/signalgap9-del/devin-harness">devin-harness (MIT) ↗</a>
+</div>
+</body>
+</html>
