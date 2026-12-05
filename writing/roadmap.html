@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Editorial Roadmap: Applied AI Agents, Verifiers, RL Environments &amp; Inference Systems | Yunseop Im</title>
-<meta name="description" content="Editorial roadmap for Yunseop Im's build-in-public technical writing on applied AI agents, machine-checkable verifiers, evaluation, RL environments, post-training data engines, inference systems, scientific simulation, and reproducible artifacts.">
+<meta name="description" content="Editorial roadmap for Yunseop Im's build-in-public technical writing on RL environments and post-training data engines, applied AI agents, machine-checkable verifiers, evaluation, inference systems, scientific simulation, and reproducible artifacts.">
 <link rel="canonical" href="https://signalgap9-del.github.io/writing/roadmap.html">
 <meta property="og:site_name" content="Yunseop Im">
 <meta property="og:url" content="https://signalgap9-del.github.io/writing/roadmap.html">
@@ -86,14 +86,14 @@ When something is only a design, it is labeled as a design.</p>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Oracle and verifier design</strong></td>
-      <td>What machine-checkable feedback makes applied AI agents correctable instead of merely plausible?</td>
-      <td><a href="/writing/vericad-oracle-design.html">vericad oracle teardown</a> is the first post. Next: sandboxed execution, verifier-verifying tests, STEP ingestion, GD&amp;T-lite checks, and measured agent repair experiments.</td>
-    </tr>
-    <tr>
       <td><strong>Post-training, RL environments, and data engines</strong></td>
       <td>How do executable tasks, verifiers, trajectory capture, and reward design become training data rather than labeling volume?</td>
-      <td>Sourced reading notes first; end-to-end RLVR claims only after public training curves or reproducible measured experiments exist.</td>
+      <td><a href="/writing/rl-environments-data-engines.html">Why frontier AI is hiring RL environment engineers</a> is the first post. Next: environment anatomy notes and verifier-design deep dives; end-to-end RLVR claims only after public training curves or reproducible measured experiments exist.</td>
+    </tr>
+    <tr>
+      <td><strong>US/EU/China ecosystem readings</strong></td>
+      <td>What can primary sources — papers, engineering posts, public job specifications, and open-source infrastructure — reveal about how agentic AI is actually being industrialized?</td>
+      <td>Dated, careful reading notes with direct links, grounded in the maintained <a href="https://github.com/signalgap9-del/awesome-applied-ai-agents">awesome-applied-ai-agents</a> source map. No rumor, no league-table hype, no claims that a job post proves a secret roadmap.</td>
     </tr>
     <tr>
       <td><strong>Inference systems</strong></td>
@@ -103,17 +103,17 @@ When something is only a design, it is labeled as a design.</p>
     <tr>
       <td><strong>Product-grade agent operations</strong></td>
       <td>What does an agent product need beyond the model: tenancy, metering, rollback, traces, evaluation gates, incident behavior, and supportable UX?</td>
-      <td>Existing production teardowns plus future posts on multi-tenant RAG isolation, deployment gates, observability, and failure response.</td>
+      <td><a href="/writing/agent-operations-production.html">AI agent operations: the engineering behind long-running Devin-class agents</a> is published as the anchor post — a public-evidence guide to context engineering, external state, subagents, permissions, hooks, budgets, evaluation, recovery, and human handoff. Existing production teardowns cover multi-tenant RAG isolation and edge SaaS metering; next: deployment gates, observability cost models, and failure-response drills.</td>
+    </tr>
+    <tr>
+      <td><strong>Oracle and verifier design</strong></td>
+      <td>What machine-checkable feedback makes applied AI agents correctable instead of merely plausible?</td>
+      <td>One thread among several. The <a href="/writing/vericad-oracle-design.html">vericad oracle teardown</a> is a narrow first artifact in CAD geometry. Next: sandboxed execution, verifier-verifying tests, STEP ingestion, GD&amp;T-lite checks, and measured agent repair experiments.</td>
     </tr>
     <tr>
       <td><strong>Scientific and physical simulation</strong></td>
       <td>When can a simulator act as an oracle, and when is it only another model whose error bounds must be validated?</td>
       <td>Writing on verification-and-validation discipline, deterministic simulation, solver limits, and cheap simulation in front of expensive physical reality.</td>
-    </tr>
-    <tr>
-      <td><strong>US/EU/China ecosystem readings</strong></td>
-      <td>What can primary sources — papers, engineering posts, public job specifications, and open-source infrastructure — reveal about how agentic AI is actually being industrialized?</td>
-      <td>Dated, careful reading notes with direct links. No rumor, no league-table hype, no claims that a job post proves a secret roadmap.</td>
     </tr>
   </tbody>
 </table>
@@ -162,8 +162,8 @@ make the technical mechanism inspectable enough that a staff engineer can disagr
 
 <div class="cta">
 <strong>Start here:</strong>
-<a href="/writing/vericad-oracle-design.html">Designing a verification oracle for CAD-generating AI agents</a> ·
-<a href="/writing/graphrag-ecommerce.html">GraphRAG for e-commerce</a> ·
+<a href="/writing/rl-environments-data-engines.html">Why frontier AI companies are hiring RL environment engineers</a> ·
+<a href="/writing/agent-operations-production.html">AI agent operations: the engineering behind long-running Devin-class agents</a> ·
 <a href="/writing/">all writing</a>
 </div>
 </body>

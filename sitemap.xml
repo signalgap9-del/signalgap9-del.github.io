@@ -21,6 +21,16 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://signalgap9-del.github.io/writing/rl-environments-data-engines.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://signalgap9-del.github.io/writing/agent-operations-production.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://signalgap9-del.github.io/writing/roadmap.html</loc>
     <lastmod>2026-12-05</lastmod>
     <priority>0.85</priority>
@@ -28,7 +38,7 @@
   <url>
     <loc>https://signalgap9-del.github.io/writing/vericad-oracle-design.html</loc>
     <lastmod>2026-12-05</lastmod>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/projects/</loc>
