@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designing a Verification Oracle for CAD-Generating AI Agents | vericad</title>
+<meta name="description" content="Build-in-public teardown of vericad, a machine-checkable verifier for applied AI agents generating CAD: geometric constraints, structured evaluation feedback, RL environments, post-training reward design, scientific simulation limits, and reproducible artifacts.">
+<link rel="canonical" href="https://signalgap9-del.github.io/writing/vericad-oracle-design.html">
+<meta property="og:site_name" content="Yunseop Im">
+<meta property="og:url" content="https://signalgap9-del.github.io/writing/vericad-oracle-design.html">
+<meta property="og:title" content="Designing a Verification Oracle for CAD-Generating AI Agents | vericad">
+<meta property="og:description" content="How a geometry-level oracle turns plausible CAD agent output into structured evaluation, self-repair feedback, and cautious RLVR reward signals — with explicit limitations and reproducible artifacts.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-05">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Designing a verification oracle for CAD-generating AI agents",
+  "description": "Build-in-public teardown of vericad: machine-checkable geometric verification, structured evaluation feedback, RL environment and post-training reward design, limitations, and reproducible artifacts.",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "url": "https://signalgap9-del.github.io/writing/vericad-oracle-design.html",
+  "author": { "@id": "https://signalgap9-del.github.io/#person", "@type": "Person", "name": "Yunseop Im", "url": "https://signalgap9-del.github.io/" },
+  "about": ["Applied AI Agents", "Machine-Checkable Verifiers", "Evaluation", "RL Environments", "RLVR", "Post-Training", "CAD Automation", "Scientific Simulation", "Reproducible Artifacts"]
+}
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         line-height:1.75; color:#1a1a1a; max-width:780px; margin:0 auto; padding:48px 24px 80px; background:#fafafa; }
+  h1 { font-size:2em; letter-spacing:-0.02em; line-height:1.25; }
+  h2 { font-size:1.28em; margin:42px 0 12px; letter-spacing:-0.01em; }
+  h3 { font-size:1.04em; margin:24px 0 8px; }
+  .meta { color:#888; font-size:0.85em; margin:10px 0 26px; }
+  p, li { color:#333; font-size:0.95em; margin-bottom:10px; }
+  ul, ol { padding-left:24px; margin-bottom:14px; }
+  li { margin:6px 0; }
+  code { background:#eee; padding:1px 6px; border-radius:4px; font-size:0.86em; font-family:ui-monospace,Menlo,monospace; }
+  pre { background:#18181b; color:#e4e4e7; padding:16px 18px; border-radius:8px; overflow-x:auto; font-size:0.79em; line-height:1.55; margin:14px 0 18px; }
+  pre code { background:none; padding:0; color:inherit; font-size:inherit; }
+  a { color:#1565c0; }
+  .back { display:inline-block; margin-bottom:24px; font-size:0.88em; color:#666; }
+  .cta { margin-top:44px; padding:18px 22px; background:#fff; border:1px solid #e0e0e0; border-radius:10px; font-size:0.92em; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:0.85em; background:#fff; }
+  th, td { border:1px solid #ddd; padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:#f2f2f2; font-weight:600; }
+  blockquote { border-left:3px solid #1565c0; padding:8px 16px; color:#444; margin:16px 0; background:#fff; border-radius:0 6px 6px 0; }
+  .status { background:#fff; border:1px solid #dbe7f5; border-radius:10px; padding:16px 20px; margin:22px 0; font-size:0.9em; }
+  .status b { color:#0d47a1; }
+  .callout { background:#fff8e1; border:1px solid #ffe082; border-radius:8px; padding:14px 18px; margin:16px 0; font-size:0.92em; color:#5d4037; }
+  .toc { background:#fff; border:1px solid #e0e0e0; border-radius:10px; padding:18px 22px; margin:24px 0; font-size:0.9em; }
+  .toc strong { display:block; margin-bottom:8px; }
+  .toc a { display:block; padding:2px 0; color:#444; text-decoration:none; }
+  .toc a:hover { color:#1565c0; }
+</style>
+</head>
+<body>
+<a class="back" href="/writing/">← All writing</a>
+<h1>Designing a verification oracle for CAD-generating AI agents</h1>
+<p class="meta">Yunseop Im · December 5, 2026 · Build-in-public artifact note · ~14 min read</p>
+
+<p>The CAD agent demo is convincing right up until you ask a harder question: <em>can the pin actually
+enter the hole?</em> A language model can emit build123d, CadQuery, or OpenSCAD code that produces a
+plausible rendering. But visual plausibility is not physical validity. Parts can overlap in volume,
+axes can miss each other by half a millimeter, a dimension can drift outside tolerance, or the final
+part can be impossible to insert along its own assembly path.</p>
+
+<p>Coding agents became useful because compilers and tests give them cheap, machine-checkable feedback.
+Physical engineering does not start with that oracle. <a href="https://github.com/signalgap9-del/vericad">vericad</a>
+is my small, public attempt to build one: given a task specification and candidate CAD code, execute the
+geometry on a real CAD kernel, check explicit constraints, and return a structured verdict that an agent
+harness, evaluation gate, or RL environment can consume directly.</p>
+
+<div class="status">
+<b>Artifact status.</b><br>
+Repository: <a href="https://github.com/signalgap9-del/vericad">github.com/signalgap9-del/vericad</a>
+(commit <a href="https://github.com/signalgap9-del/vericad/tree/9d1de050c88f8138e5331b1d876b85dc928a1c69"><code>9d1de05</code></a>)<br>
+Validation at time of writing: <code>python tests/test_verify.py</code> → <strong>9/9 verifier tests passed</strong> locally on December 5, 2026.<br>
+Scope: early oracle core on a canonical peg-in-hole task. There are <strong>no measured agent uplift, benchmark, or post-training results yet</strong>.
+</div>
+
+<div class="toc">
+<strong>Contents</strong>
+<a href="#why-it-matters">1. Why companies should care</a>
+<a href="#contract">2. The oracle contract</a>
+<a href="#checks">3. What vericad checks</a>
+<a href="#machine-feedback">4. Machine-first failure feedback</a>
+<a href="#design-decisions">5. Design decisions that matter</a>
+<a href="#reward">6. Evaluation and RLVR reward boundaries</a>
+<a href="#trust">7. Verifying the verifier</a>
+<a href="#limits">8. Honest limitations</a>
+<a href="#next">9. Next smallest verification steps</a>
+</div>
+
+<h2 id="why-it-matters">1. Why companies should care</h2>
+
+<p>For companies applying AI to engineering, manufacturing, robotics, or scientific workflows, the hard
+problem is not getting a model to produce a plausible artifact. It is deciding whether that artifact is
+correct enough to enter a production loop. A machine-checkable verifier changes four things at once:</p>
+
+<ul>
+  <li><strong>Inference-time reliability:</strong> failed candidates become structured repair signals instead of silent bad output. The harness can say <em>what</em> violated the specification, not merely that the answer looks wrong.</li>
+  <li><strong>Evaluation discipline:</strong> the same checker can gate candidate releases, while held-out tasks measure whether repair behavior generalizes rather than memorizes the verifier.</li>
+  <li><strong>RL environments and data engines:</strong> executable tasks plus verifiers turn agent trajectories into trainable data. Without the oracle, a post-training pipeline is collecting expensive noise.</li>
+  <li><strong>Customer trust:</strong> industrial users do not need another demo that looks right. They need systems that can fail loudly before a design change propagates into a bill of materials, a machined part, or a maintenance workflow.</li>
+</ul>
+
+<p>The point is not that CAD generation is solved. It is that even a narrow oracle creates a better
+engineering surface: agents can be corrected, evaluated, and eventually trained against something more
+solid than preference judgments.</p>
+
+<h2 id="contract">2. The oracle contract</h2>
+
+<p>vericad's contract is deliberately small:</p>
+
+<pre><code>task spec + candidate CAD source
+        │
+        ▼
+execute candidate with build123d/OCP
+        │
+        ▼
+parts + declared datums
+        │
+        ▼
+constraint checkers ──▶ structured Verdict
+        │                     │
+        │                     ├──▶ agent self-repair feedback
+        │                     └──▶ evaluation / RLVR reward signal
+        ▼
+verification failures are data, not exceptions</code></pre>
+
+<p>The candidate must expose two things at module scope: <code>parts</code>, a dictionary of solids in
+final assembly positions, and <code>datums</code>, named geometric references such as axes and planes.
+That second requirement is intentional. vericad does not try to infer that a cylindrical face is "the
+pin axis" from raw B-rep geometry; feature recognition is a separate research-grade problem. Requiring
+the agent to declare its datums makes the verification contract exact, and declaring what you built is
+part of engineering rigor.</p>
+
+<p>The stable output object is a <code>Verdict</code>: task id, solved flag, weighted score,
+per-constraint results, optional execution error, and metrics. It is machine-readable first because the
+primary consumer is not a human reading a report — it is a harness deciding what to do next.</p>
+
+<h2 id="checks">3. What vericad checks</h2>
+
+<p>The current checker set is small but covers the canonical failure modes of assembly generation:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Constraint</th>
+      <th>Measured quantity</th>
+      <th>Why it matters</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>interference_free</code></td>
+      <td>Boolean intersection volume in mm³</td>
+      <td>Rigid parts cannot occupy the same volume; this catches oversized pins and misplaced solids.</td>
+    </tr>
+    <tr>
+      <td><code>coaxial</code></td>
+      <td>Axis angle in degrees plus shortest perpendicular axis offset in mm</td>
+      <td>A pin and hole can both "look vertical" while missing each other enough to fail assembly.</td>
+    </tr>
+    <tr>
+      <td><code>clearance</code></td>
+      <td>Minimum distance between solids in mm</td>
+      <td>Separates intentional contact, unsafe proximity, and impossible gaps.</td>
+    </tr>
+    <tr>
+      <td><code>face_mate</code></td>
+      <td>Plane normal parallelism and separation</td>
+      <td>Checks whether mating faces are actually seated, not just nearby.</td>
+    </tr>
+    <tr>
+      <td><code>dimension</code></td>
+      <td>Bounding extent along a measurement direction against bilateral tolerance</td>
+      <td>Catches wrong driving dimensions without pretending to be full GD&amp;T.</td>
+    </tr>
+    <tr>
+      <td><code>insertion</code></td>
+      <td>Sampled swept interference along an assembly axis</td>
+      <td>A valid final position is not enough if the part cannot physically get there.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The canonical task is deliberately humble: a pin inserted into a plate hole. It is simple enough to
+verify by hand, but rich enough to exercise interference, coaxiality, dimension tolerance, and insertion.
+That is what a first oracle should look like. If the checker cannot be trusted on peg-in-hole, it has no
+business evaluating turbine blades.</p>
+
+<h2 id="machine-feedback">4. Machine-first failure feedback</h2>
+
+<p>Failure feedback is written for a machine consumer. It carries the measured value, the violated bound,
+and the direction of repair in as few tokens as practical:</p>
+
+<pre><code>INTERFERENCE: 'pin' overlaps 'plate' by 8.412 mm³ (limit 0.001 mm³). Rigid parts
+cannot occupy the same volume — shrink the inserted feature, enlarge the receiving
+feature, or correct placement.</code></pre>
+
+<p>This is different from a human design review. A human can interpret ambiguity, inspect a model, and
+infer intent. An agent loop needs a compact, structured contradiction between requirement and artifact:
+which constraint failed, by how much, and which geometric direction might repair it. The text rendering
+is only a projection of the underlying structured result; downstream systems can consume the measured
+values directly.</p>
+
+<h2 id="design-decisions">5. Design decisions that matter</h2>
+
+<h3>5.1 The oracle returns verdicts, not exceptions</h3>
+
+<p><code>evaluate_source</code> is designed not to raise for candidate failure. Syntax errors, missing
+datums, degenerate geometry, and kernel failures all become structured failure verdicts. This is not just
+API hygiene. If the oracle crashes whenever the candidate is malformed, an RL policy can learn the wrong
+lesson: crash the checker rather than satisfy the task.</p>
+
+<h3>5.2 Explicit datums beat fragile inference</h3>
+
+<p>It would be convenient if the verifier could infer every semantic feature from shape alone. It would
+also make the first version depend on the least reliable part of the system. Production CAD assemblies
+already carry semantic mates and named references. vericad follows that discipline: the candidate must
+declare the axes and planes it claims satisfy the task. The checker then evaluates geometry against a
+precise contract.</p>
+
+<h3>5.3 Process feedback and held-out evaluation must stay separate</h3>
+
+<p>In-loop diagnostics are allowed to be verbose because they guide repair. Release evaluation must be
+stricter and held out because it measures generalization. Mixing the two creates a familiar failure mode:
+the agent learns the verifier's idiosyncrasies instead of the engineering task. The verifier is part of
+the environment; it is not automatically a benchmark.</p>
+
+<h3>5.4 A CAD kernel is not physics</h3>
+
+<p>OpenCASCADE can answer geometry-level questions: intersection, distance, bounds, swept collisions.
+It does not by itself validate stress, thermal behavior, manufacturability, assembly order under friction,
+or real material deformation. In scientific and physical simulation, a simulator is itself a model. Its
+verification-and-validation status bounds every reward computed inside it. vericad is therefore a
+<em>geometry oracle</em>, not a universal physical truth machine.</p>
+
+<h2 id="reward">6. Evaluation and RLVR reward boundaries</h2>
+
+<p>The repository includes a small reward adapter shaped like the reward functions used by RL post-training
+frameworks. The design is conservative:</p>
+
+<ul>
+  <li>execution failure receives zero;</li>
+  <li>partial credit is a weighted constraint score scaled by <code>0.4</code>;</li>
+  <li>a fully solved assembly adds a <code>1.0</code> solved bonus;</li>
+  <li>per-constraint pass/fail outcomes are exported in the reward info dictionary.</li>
+</ul>
+
+<p>The important constraint is asymptotic: shaped partial credit must never approach the solved bonus.
+Otherwise the policy learns the shape rather than the task. The per-constraint breakdown matters for the
+same reason. Reward hacking often appears first as one checker flipping across epochs while the rest of
+the task stagnates.</p>
+
+<div class="callout">
+<strong>Boundary:</strong> the current repo contains a thin verl-style adapter and reward logic, not a
+validated distributed training integration. There are no RLVR training curves or measured post-training
+lift yet. Those claims wait for a containerized harness, a broader task suite, and measured experiments.
+</div>
+
+<h2 id="trust">7. Verifying the verifier</h2>
+
+<p>An oracle you cannot trust is worse than no oracle. False passes teach agents to exploit the checker;
+false failures poison otherwise good training data. The test suite therefore pins behavior against
+reference assemblies whose correct verdict is known by construction:</p>
+
+<ul>
+  <li>a correct pin/plate assembly must pass all constraints;</li>
+  <li>a 5.3 mm pin in a 5.0 mm hole must fail interference with positive overlap volume;</li>
+  <li>a parallel axis displaced by 0.5 mm must report approximately 0.5 mm of coaxial offset;</li>
+  <li>a 22 mm pin must fail a 25 ± 0.5 mm dimension as <em>undersized</em>, not merely wrong;</li>
+  <li>missing datums must fail loudly as verification blocked;</li>
+  <li>broken candidate code must become a structured execution-error verdict;</li>
+  <li>the insertion checker must accept the correct pin path;</li>
+  <li>partial reward must remain below solved reward;</li>
+  <li>formatted feedback must stay compact and machine-consumable.</li>
+</ul>
+
+<p>These are not impressive benchmark numbers. They are more basic and more important: evidence that the
+measurement instrument behaves correctly on cases where the answer is known. Before scaling task breadth,
+the oracle must survive its own tests.</p>
+
+<h2 id="limits">8. Honest limitations</h2>
+
+<ul>
+  <li><strong>Insertion checking is a sampled linear sweep.</strong> No rotational insertion, deformable parts, friction, or assembly-order planning.</li>
+  <li><strong>Dimension checking is bounding-extent measurement, not GD&amp;T.</strong> Positional and feature dimensions need richer datum semantics.</li>
+  <li><strong><code>exec()</code> is not a security boundary.</strong> Production use requires disposable containers, no network, CPU/memory budgets, and artifact-size limits. Oracle correctness and sandboxing are separate problems.</li>
+  <li><strong>Boolean operations can fail on degenerate geometry.</strong> Those failures are reported as verification failures, never silent passes, but they still limit task breadth.</li>
+  <li><strong>The task suite is narrow.</strong> Peg-in-hole is a verifier-verifying canonical case, not evidence of broad CAD capability.</li>
+  <li><strong>No measured agent uplift yet.</strong> The next credible claim is not "agents got better"; it is a controlled comparison of repair success with and without structured oracle feedback.</li>
+</ul>
+
+<h2 id="next">9. Next smallest verification steps</h2>
+
+<ol>
+  <li><strong>Containerize execution:</strong> isolate candidate code with resource budgets before expanding model-generated evaluation volume.</li>
+  <li><strong>Add adversarial task breadth:</strong> multi-part assemblies, ordering constraints, offset holes, chamfer requirements, and malformed datum contracts.</li>
+  <li><strong>Separate in-loop and held-out checks:</strong> keep repair diagnostics available to the agent while holding out final verifier variants for evaluation.</li>
+  <li><strong>Measure repair uplift:</strong> compare first-pass and multi-turn repair success with verbose geometric feedback against a binary pass/fail baseline.</li>
+  <li><strong>Only then test post-training integration:</strong> verifier-filtered SFT data or a small RLVR run, published with task definitions, reward code, seeds, and negative results intact.</li>
+</ol>
+
+<p>That sequencing is the point of the project. In applied AI, a verifier is not a garnish added after a
+model demo. It is the measurement instrument that determines whether the demo, the product loop, the
+evaluation suite, and eventually the post-training data engine are measuring anything real at all.</p>
+
+<div class="cta">
+<strong>Artifact:</strong>
+<a href="https://github.com/signalgap9-del/vericad">vericad repository</a> ·
+<a href="https://github.com/signalgap9-del/vericad/blob/9d1de050c88f8138e5331b1d876b85dc928a1c69/vericad/verify.py">checker implementations</a> ·
+<a href="https://github.com/signalgap9-del/vericad/blob/9d1de050c88f8138e5331b1d876b85dc928a1c69/tests/test_verify.py">verifier tests</a> ·
+<a href="https://github.com/signalgap9-del/vericad/blob/9d1de050c88f8138e5331b1d876b85dc928a1c69/vericad/reward.py">reward boundary</a><br>
+<strong>Related:</strong>
+<a href="/writing/roadmap.html">editorial roadmap</a> ·
+<a href="/writing/agent-architecture-evals.html">production AI agent architecture and evaluation</a> ·
+<a href="/writing/cad-agents-rust-benchmarks.html">CAD agent benchmark reading</a>
+</div>
+</body>
+</html>

@@ -7,18 +7,22 @@
 - LinkedIn: https://www.linkedin.com/in/yunseop-im-207a7215a/
 - Resume: https://signalgap9-del.github.io/resume.html
 - About: https://signalgap9-del.github.io/about.html
-- Published US Patent: https://patents.google.com/patent/US20260212314A1 (US 2026/0212314 A1)
+- Pending US Patent Application: https://patents.google.com/patent/US20260212314A1 (US 2026/0212314 A1)
 
 ## Technical Writing
 
-- [Bounded-Time Deterministic Simulation Under Peak Congestion (US 2026/0212314 A1)](https://signalgap9-del.github.io/writing/bounded-deterministic-simulation-patent.html): Published US patent systems breakdown, constant 1,807,136 per-interval ops across 50 to 50M events, and why Rust's ownership model enforces deterministic parallel simulation invariants.
+Build-in-public technical writing for applied AI teams: machine-checkable verifiers, evaluation, RL environments, post-training data engines, inference systems, scientific simulation, and product-grade agent operations. Posts aim to separate implemented artifact behavior from design reasoning and unreleased plans.
+
+- [Editorial Roadmap: Applied AI Writing with Artifacts Attached](https://signalgap9-del.github.io/writing/roadmap.html): Planned series across oracle/verifier design, post-training and data engines, inference systems, agent operations, scientific simulation, US/EU/China ecosystem readings, and verifiable Georgia Tech learning notes.
+- [Designing a Verification Oracle for CAD-Generating AI Agents](https://signalgap9-del.github.io/writing/vericad-oracle-design.html): vericad teardown covering geometric constraint checking, structured evaluation feedback, cautious RLVR reward design, verifier-verifying tests, and explicit limitations.
+- [Bounded-Time Deterministic Simulation Under Peak Congestion (US 2026/0212314 A1)](https://signalgap9-del.github.io/writing/bounded-deterministic-simulation-patent.html): Pending US patent application systems breakdown, constant 1,807,136 per-interval ops across 50 to 50M events, and why Rust's ownership model enforces deterministic parallel simulation invariants.
 - [Agent Harnesses, RLVR, and Post-Training for Physical Engineering](https://signalgap9-del.github.io/writing/agent-harnesses-rlvr-engineering.html): Codex/Hermes harness primitives, Agent-RLVR, GVPO, BSR, CodeV-R1, solver-as-oracle verification, and open-weight MoE (Inkling 2) post-training economics.
 - [Open-Source Rust CAD Tools and Agent Benchmarks: SolidCraft, CADCraft, CADBench & CADAgentBench](https://signalgap9-del.github.io/writing/cad-agents-rust-benchmarks.html): Pure-Rust MCP-native CAD sandboxes and 2026 mechanical engineering benchmarks showing why in-loop checks fail unseen verifiers.
 - [PostgreSQL Internals for Production Multi-Tenant Backends](https://signalgap9-del.github.io/writing/postgres-internals.html): MVCC & Visibility Map bloat, SSI serialization anomalies (SQLSTATE 40001), SKIP LOCKED queues, EXPLAIN BUFFERS, and RLS planner pitfalls.
 - [Production AI Agent Architecture: Reliability, pass^k Evals & Failure Modes](https://signalgap9-del.github.io/writing/agent-architecture-evals.html): Open-source agent runtime anatomy, 5-layer systems reliability, Inspect AI pass^k evaluation, UK Gov Redbox/Lex lessons, and harness failure modes.
 - [Architecting a Real-Time Multimodal AI Agent SaaS on Cloudflare Edge](https://signalgap9-del.github.io/writing/multimodal-agent-architecture.html): Durable Object session leases, split-agent loops, AI Gateway routing, micro-USD atomic credit ledgers, and OpenMeter + BigQuery metering.
 - [Running LLM Inference on Customer GPUs (vLLM & SGLang)](https://signalgap9-del.github.io/writing/onprem-llm.html): PagedAttention vs RadixAttention, AWQ/FP8 quantization, guided JSON decoding, and prefix caching for enterprise RAG.
-- [GraphRAG for E-Commerce: Why Product Catalogs Break Naive RAG](https://signalgap9-del.github.io/writing/graphrag-ecommerce.html): Hybrid BM25 + knowledge-graph expansion for SKU compatibility and relational queries.
+- [GraphRAG for E-Commerce: Why Product Catalogs Break Naive RAG](https://signalgap9-del.github.io/writing/graphrag-ecommerce.html): Hybrid BM25 + knowledge-graph expansion for SKU compatibility and relational queries, with explicit boundaries for what the reproducible graphrag-lab artifact verifies.
 - [Per-Tenant RAG Isolation in Multi-Tenant AI SaaS](https://signalgap9-del.github.io/writing/tenant-rag.html): Silo vs pool vector stores, server-enforced metadata filters, quota math, and GDPR deletion.
 - [Building an Operating System for Autonomous AI Coding Agents](https://signalgap9-del.github.io/writing/agents.html): Lifecycle hooks, deterministic exec/file guards, action ledgers, and typed review gates in devin-harness.
 - [On-Prem AI Is a Services Business](https://signalgap9-del.github.io/writing/onprem-ai-services.html): Operational realities of enterprise self-hosted LLM deployments.
@@ -27,6 +31,7 @@
 
 ## Case Studies & Open Source
 
+- [vericad](https://github.com/signalgap9-del/vericad) — machine-checkable verification oracle for CAD-generating agents: geometric constraints, structured verdicts, verifier tests, and cautious RLVR reward plumbing
 - [awesome-applied-ai-agents](https://github.com/signalgap9-del/awesome-applied-ai-agents) — curated map of the applied AI agent engineering stack: harnesses, MCP, post-training, RL/RLVR, evals, serving, retrieval, Python/Rust infrastructure
 - [Real-Time Multimodal AI Agent SaaS](https://signalgap9-del.github.io/projects/ai-copilot-saas.html)
 - [devin-harness (MIT)](https://signalgap9-del.github.io/projects/devin-harness.html) — https://github.com/signalgap9-del/devin-harness

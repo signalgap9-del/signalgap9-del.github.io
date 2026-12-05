@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Technical Writing: AI Agents, RAG, SGLang/vLLM &amp; PostgreSQL | Yunseop Im</title>
-<meta name="description" content="Production engineering articles by Yunseop Im on AI agent architecture and pass^k evals, on-prem LLM serving (SGLang, vLLM), GraphRAG, multi-tenant RAG isolation, PostgreSQL internals, and real-time multimodal SaaS.">
+<title>Technical Writing: Applied AI Agents, Verifiers, RL Environments &amp; Inference Systems | Yunseop Im</title>
+<meta name="description" content="Build-in-public technical writing by Yunseop Im for applied AI teams: machine-checkable verifiers, evaluation, RL environments, post-training data engines, inference systems, scientific simulation, GraphRAG, and product-grade agent operations with reproducible artifacts.">
 <link rel="canonical" href="https://signalgap9-del.github.io/writing/">
 <meta property="og:site_name" content="Yunseop Im">
 <meta property="og:url" content="https://signalgap9-del.github.io/writing/">
-<meta property="og:title" content="Technical Writing: AI Agents, RAG, LLM Serving &amp; PostgreSQL | Yunseop Im">
-<meta property="og:description" content="Field guides and teardowns on AI agents, SGLang/vLLM serving, GraphRAG, multi-tenant RAG isolation, PostgreSQL internals, and edge SaaS.">
+<meta property="og:title" content="Technical Writing: Applied AI Agents, Verifiers, RL Environments &amp; Inference Systems | Yunseop Im">
+<meta property="og:description" content="Build-in-public writing on applied AI agents, verifiers, evaluation, RL environments, inference systems, scientific simulation, and production agent operations — with reproducible artifacts and explicit limitations.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
@@ -18,15 +18,26 @@
   "@type": "CollectionPage",
   "url": "https://signalgap9-del.github.io/writing/",
   "name": "Technical Writing by Yunseop Im",
+  "description": "Build-in-public technical writing on applied AI agents, machine-checkable verifiers, evaluation, RL environments, post-training, inference systems, scientific simulation, and production agent operations.",
   "author": { "@id": "https://signalgap9-del.github.io/#person", "@type": "Person", "name": "Yunseop Im" }
 }
 </script>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-         line-height:1.7; color:#1a1a1a; max-width:780px; margin:0 auto; padding:48px 24px 80px; background:#fafafa; }
-  h1 { font-size:2em; letter-spacing:-0.02em; }
-  .meta { color:#888; font-size:0.88em; margin:8px 0 30px; }
+         line-height:1.7; color:#1a1a1a; max-width:820px; margin:0 auto; padding:48px 24px 80px; background:#fafafa; }
+  h1 { font-size:2.15em; letter-spacing:-0.02em; line-height:1.18; }
+  .meta { color:#888; font-size:0.9em; margin:10px 0 26px; max-width:68ch; }
+  .positioning { background:#fff; border:1px solid #e2e2e2; border-radius:12px; padding:22px 24px; margin:0 0 30px; }
+  .positioning .kicker { font-family:ui-monospace,Menlo,monospace; font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:#1565c0; margin-bottom:8px; }
+  .positioning h2 { font-size:1.25em; letter-spacing:-0.01em; margin-bottom:8px; }
+  .positioning p { color:#444; font-size:0.92em; margin:8px 0; }
+  .threadgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:16px 0 12px; }
+  .thread { border:1px solid #ececec; border-radius:8px; padding:10px 12px; background:#fcfcfc; }
+  .thread b { display:block; font-size:0.84em; margin-bottom:2px; }
+  .thread span { display:block; color:#777; font-size:0.76em; line-height:1.45; }
+  .roadmap-link { display:inline-block; margin-top:6px; font-size:0.88em; font-weight:600; }
+  .list-title { font-size:1.05em; margin:28px 0 12px; color:#333; letter-spacing:-0.01em; }
   .idx-row { display:flex; align-items:baseline; gap:14px; padding:16px 18px; margin-bottom:10px;
              background:#fff; border:1px solid #e8e8e8; border-radius:10px; text-decoration:none; color:inherit; }
   .idx-row:hover { border-color:#1565c0; }
@@ -45,21 +56,41 @@
   .idx-row .arr:hover { color:#1565c0; }
   a { color:#1565c0; }
   .back { display:inline-block; margin-bottom:24px; font-size:0.88em; color:#666; }
+  @media (max-width:680px) { .threadgrid { grid-template-columns:1fr; } .idx-row { align-items:flex-start; } }
 </style>
 </head>
 <body>
 <a class="back" href="/">← Yunseop Im</a>
-<h1>Technical Writing</h1>
-<p class="meta">Production field guides and architecture teardowns on AI agents, on-prem LLM serving (SGLang, vLLM), RAG/GraphRAG, PostgreSQL internals, and multi-tenant SaaS.</p>
+<h1>Technical writing for applied AI teams</h1>
+<p class="meta">Build-in-public notes for CTOs, technical CEOs and founders, senior/staff engineers, and hiring teams evaluating applied AI agents in production. The core threads are machine-checkable verifiers, evaluation, RL environments and post-training data engines, inference systems, scientific simulation, and product-grade agent operations.</p>
 
-<div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/bounded-deterministic-simulation-patent.html">Bounded-time deterministic simulation under peak congestion (US 2026/0212314 A1)</a><small>Systems breakdown of my published US patent: decoupling per-interval simulation compute from 50 to 50M event spikes (fixed 1.8M ops, CV 0.03179) and why Rust's ownership model enforces deterministic parallel invariants at compile time.</small><span class="topics"><span class="ttag">US20260212314A1</span><span class="ttag">Rust</span><span class="ttag">deterministic simulation</span><span class="ttag">bounded latency</span></span><span class="repo"><a href="https://patents.google.com/patent/US20260212314A1">patent: US20260212314A1 ↗</a></span></span><a class="arr" href="/writing/bounded-deterministic-simulation-patent.html" aria-label="Bounded-time deterministic simulation patent">→</a></div>
+<section class="positioning" aria-labelledby="editorial-position">
+  <div class="kicker">Editorial position</div>
+  <h2 id="editorial-position">Artifacts before adjectives.</h2>
+  <p>This is not generic AI commentary. The standard for new and revised posts is either a runnable artifact, a public source, or a clearly labeled design analysis; implementation claims are separated from aspirations, and limitations are part of the article rather than a footnote. When there is no measured result yet, the post says so.</p>
+  <div class="threadgrid">
+    <div class="thread"><b>Oracle &amp; verifier design</b><span>Machine-checkable feedback for agents operating in code, CAD, science, and physical simulation.</span></div>
+    <div class="thread"><b>Post-training &amp; data engines</b><span>RL environments, executable tasks, trajectory capture, reward design, and evaluation discipline.</span></div>
+    <div class="thread"><b>Inference systems</b><span>vLLM/SGLang, structured decoding, caching, quantization, routing, cost, and operational constraints.</span></div>
+    <div class="thread"><b>Product-grade agent operations</b><span>Multi-tenant retrieval, metering, traces, rollback, deployment gates, and failure behavior.</span></div>
+    <div class="thread"><b>Scientific &amp; physical simulation</b><span>When simulators can act as oracles — and when their own validation bounds every reward.</span></div>
+    <div class="thread"><b>Ecosystem readings</b><span>Careful US/EU/China primary-source readings across open models, infrastructure, and applied AI teams.</span></div>
+  </div>
+  <p>Georgia Tech learning notes appear only where the underlying artifact is inspectable; they are learning lineage, not credential inflation.</p>
+  <a class="roadmap-link" href="/writing/roadmap.html">Read the editorial roadmap →</a>
+</section>
+
+<h2 class="list-title">Posts</h2>
+
+<div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/vericad-oracle-design.html">Designing a verification oracle for CAD-generating AI agents</a><small>Build-in-public vericad teardown: machine-checkable interference, coaxiality, clearance, dimension, and insertion checks; structured evaluation feedback; cautious RLVR reward design; verifier tests; and explicit limits.</small><span class="topics"><span class="ttag">applied AI agents</span><span class="ttag">machine-checkable verifier</span><span class="ttag">evaluation</span><span class="ttag">RL environments</span><span class="ttag">post-training</span></span><span class="repo"><a href="https://github.com/signalgap9-del/vericad">code: vericad ↗</a></span></span><a class="arr" href="/writing/vericad-oracle-design.html" aria-label="Designing a verification oracle for CAD-generating AI agents">→</a></div>
+<div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/graphrag-ecommerce.html">GraphRAG for e-commerce</a><small>Why product catalogs defeat chunk-and-embed RAG, how hybrid BM25 + graph expansion answers relational queries, and exactly what the reproducible graphrag-lab artifact does — and does not — verify.</small><span class="topics"><span class="ttag">GraphRAG</span><span class="ttag">retrieval evaluation</span><span class="ttag">reproducible artifact</span><span class="ttag">e-commerce</span></span><span class="repo"><a href="https://github.com/signalgap9-del/graphrag-lab">code: graphrag-lab ↗</a></span></span><a class="arr" href="/writing/graphrag-ecommerce.html" aria-label="GraphRAG for e-commerce">→</a></div>
+<div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/bounded-deterministic-simulation-patent.html">Bounded-time deterministic simulation under peak congestion (US 2026/0212314 A1)</a><small>Systems breakdown of my pending US patent application: decoupling per-interval simulation compute from 50 to 50M event spikes (fixed 1.8M ops, CV 0.03179) and why Rust's ownership model enforces deterministic parallel invariants at compile time.</small><span class="topics"><span class="ttag">US20260212314A1</span><span class="ttag">Rust</span><span class="ttag">deterministic simulation</span><span class="ttag">bounded latency</span></span><span class="repo"><a href="https://patents.google.com/patent/US20260212314A1">patent: US20260212314A1 ↗</a></span></span><a class="arr" href="/writing/bounded-deterministic-simulation-patent.html" aria-label="Bounded-time deterministic simulation patent">→</a></div>
 <div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/agent-harnesses-rlvr-engineering.html">Agent harnesses, RLVR, and post-training for physical engineering</a><small>Synthesizing Agent-RLVR, GVPO (ICLR 2026), BSR, CodeV-R1, and Codex/Hermes harness patterns for Applied AI teams moving agents from software into CAD and mechanical engineering.</small><span class="topics"><span class="ttag">Applied AI</span><span class="ttag">agent harness</span><span class="ttag">RLVR</span><span class="ttag">LoRA / SFT</span><span class="ttag">solver verification</span></span></span><a class="arr" href="/writing/agent-harnesses-rlvr-engineering.html" aria-label="Agent harnesses and RLVR for physical engineering">→</a></div>
 <div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/cad-agents-rust-benchmarks.html">Open-source Rust CAD tools and agent benchmarks: SolidCraft, CADCraft, CADBench &amp; CADAgentBench</a><small>Research review of pure-Rust MCP-native CAD tools and 2026 benchmarks showing why design agents overfit in-loop solver checks and fail unseen verifiers.</small><span class="topics"><span class="ttag">CAD agents</span><span class="ttag">SolidCraft</span><span class="ttag">CADCraft</span><span class="ttag">CADAgentBench</span><span class="ttag">MCP</span></span></span><a class="arr" href="/writing/cad-agents-rust-benchmarks.html" aria-label="Open-source Rust CAD tools and agent benchmarks">→</a></div>
 <div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/postgres-internals.html">PostgreSQL internals for multi-tenant backends</a><small>MVCC &amp; Visibility Map degradation, SSI serialization anomalies (SQLSTATE 40001), FOR NO KEY UPDATE &amp; SKIP LOCKED queues, EXPLAIN (ANALYZE, BUFFERS) diagnostics, and Row-Level Security planner traps.</small><span class="topics"><span class="ttag">PostgreSQL</span><span class="ttag">MVCC</span><span class="ttag">SSI / locking</span><span class="ttag">EXPLAIN BUFFERS</span><span class="ttag">RLS</span></span></span><a class="arr" href="/writing/postgres-internals.html" aria-label="PostgreSQL internals for multi-tenant backends">→</a></div>
 <div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/agent-architecture-evals.html">Production AI agent architecture: cores, pass^k evals, and failure modes</a><small>The 7-part anatomy of open-source agent runtimes, 5-layer systems reliability, UK Gov i.AI (Redbox/Lex) field lessons, pass^k vs pass@1 evaluation with Inspect AI, and real harness failure modes.</small><span class="topics"><span class="ttag">AI architecture</span><span class="ttag">agent evals</span><span class="ttag">Inspect AI</span><span class="ttag">pass^k</span><span class="ttag">guardrails</span></span><span class="repo"><a href="https://github.com/signalgap9-del/devin-harness">code: devin-harness ↗</a> · <a href="https://github.com/signalgap9-del/production-starter">code: production-starter ↗</a></span></span><a class="arr" href="/writing/agent-architecture-evals.html" aria-label="Production AI agent architecture">→</a></div>
 <div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/multimodal-agent-architecture.html">Architecting a real-time multimodal agent SaaS</a><small>Production teardown — Durable Object session leases, persistent self-model cognition loops, AI Gateway error taxonomy, lock-free micro-USD D1 ledgers, OpenMeter CloudEvents + BigQuery metering, and 15-min payment reconciliation.</small><span class="topics"><span class="ttag">AI architecture</span><span class="ttag">Durable Objects</span><span class="ttag">OpenMeter</span><span class="ttag">billing ledger</span><span class="ttag">LLM routing</span></span><span class="repo"><a href="/projects/ai-copilot-saas.html">case study: AI copilot SaaS →</a></span></span><a class="arr" href="/writing/multimodal-agent-architecture.html" aria-label="Architecting a real-time multimodal agent SaaS">→</a></div>
 <div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/onprem-ai-services.html">On-prem AI is a services business</a><small>Opinion — why on-prem LLM deployments are operational relationships priced like software licenses, and what buyers should ask before signing.</small><span class="topics"><span class="ttag">Opinion</span><span class="ttag">LLM serving</span><span class="ttag">on-prem</span></span></span><a class="arr" href="/writing/onprem-ai-services.html" aria-label="On-prem AI is a services business">→</a></div>
-<div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/graphrag-ecommerce.html">GraphRAG for e-commerce</a><small>Why product catalogs (SKUs, variants, compatibility, bundles, inventory) defeat chunk-and-embed RAG — and the product-graph architecture that answers relational shopping questions.</small><span class="topics"><span class="ttag">Retrieval</span><span class="ttag">GraphRAG</span><span class="ttag">e-commerce</span></span><span class="repo"><a href="https://github.com/signalgap9-del/graphrag-lab">code: graphrag-lab ↗</a></span></span><a class="arr" href="/writing/graphrag-ecommerce.html" aria-label="GraphRAG for e-commerce">→</a></div>
 <div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/onprem-llm.html">Running LLM inference on customer GPUs</a><small>A production field guide — vLLM vs SGLang internals, quantization, guided decoding, prefix caching, and when on-prem doesn't make sense.</small><span class="topics"><span class="ttag">LLM serving</span><span class="ttag">vLLM</span><span class="ttag">SGLang</span><span class="ttag">GPU</span></span></span><a class="arr" href="/writing/onprem-llm.html" aria-label="Running LLM inference on customer GPUs">→</a></div>
 <div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/agents.html">Building an operating system for autonomous coding agents</a><small>devin-harness teardown — lifecycle hooks, deterministic guards, review gates, dispatch contracts, and why the harness matters more than the prompt.</small><span class="topics"><span class="ttag">AI agents</span><span class="ttag">guardrails</span><span class="ttag">harness</span></span><span class="repo"><a href="https://github.com/signalgap9-del/devin-harness">code: devin-harness ↗</a></span></span><a class="arr" href="/writing/agents.html" aria-label="Building an operating system for autonomous coding agents">→</a></div>
 <div class="idx-row"><span class="d">2026</span><span class="t"><a class="ptitle" href="/writing/freightscaler.html">How I built a real-time freight risk SaaS</a><small>Solo-engineered multi-tenant SaaS teardown — AWS serverless, OR-Tools routing, idempotency, 24 ADRs, and honest gaps.</small><span class="topics"><span class="ttag">SaaS</span><span class="ttag">AWS</span><span class="ttag">OR-Tools</span><span class="ttag">architecture</span></span><span class="repo"><a href="https://github.com/signalgap9-del/peachtree-dispatch">code: peachtree-dispatch ↗</a></span></span><a class="arr" href="/writing/freightscaler.html" aria-label="How I built a real-time freight risk SaaS">→</a></div>
