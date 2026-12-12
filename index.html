@@ -3,486 +3,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google-site-verification" content="FZEcVTEL31yKE9w7643IEe045029y4nDViOUNPbM34E">
-<title>Yunseop Im | Applied AI Engineer</title>
-<meta name="description" content="Yunseop Im is an applied AI engineer working on dependable agent systems: harnesses, machine-checkable verification, post-training, and on-premise inference — applied to semiconductor equipment manufacturing. M.S. CS (AI), Georgia Institute of Technology.">
-<link rel="canonical" href="https://signalgap9-del.github.io/">
-<meta property="og:site_name" content="Yunseop Im">
-<meta property="og:url" content="https://signalgap9-del.github.io/">
-<meta property="og:title" content="Yunseop Im | Applied AI Systems Engineer (Agent Operations, Evals &amp; Post-Training)">
-<meta property="og:description" content="Production agent operations, machine-checkable evaluation and oracles, post-training data engines (SFT/LoRA), on-premise inference systems — applied to hard domains like CAD/PLM. M.S. CS (AI), Georgia Tech. Open to relocation: NL, EU, UK, US.">
-<meta property="og:type" content="profile">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Yunseop Im | Applied AI Systems Engineer (Agent Operations, Evals &amp; Post-Training)">
-<meta name="twitter:description" content="Production agent operations, machine-checkable evaluation, post-training data engines, on-premise inference — applied to hard domains like CAD/PLM. M.S. CS (AI), Georgia Tech.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://signalgap9-del.github.io/#website",
-      "url": "https://signalgap9-del.github.io/",
-      "name": "Yunseop Im — Engineering Portfolio & Technical Writing",
-      "publisher": { "@id": "https://signalgap9-del.github.io/#person" },
-      "inLanguage": "en"
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": "https://signalgap9-del.github.io/#profilepage",
-      "url": "https://signalgap9-del.github.io/",
-      "name": "Yunseop Im | Applied AI Systems Engineer (Agent Operations, Evals & Post-Training)",
-      "mainEntity": { "@id": "https://signalgap9-del.github.io/#person" },
-      "isPartOf": { "@id": "https://signalgap9-del.github.io/#website" }
-    },
-    {
-      "@type": "Person",
-      "@id": "https://signalgap9-del.github.io/#person",
-      "name": "Yunseop Im",
-      "jobTitle": "Applied AI Engineer",
-      "url": "https://signalgap9-del.github.io/",
-      "email": "mailto:signalgap9@gmail.com",
-      "sameAs": [
-        "https://github.com/signalgap9-del",
-        "https://www.linkedin.com/in/yunseop-im-207a7215a/",
-        "https://patents.google.com/patent/US20260212314A1"
-      ],
-      "alumniOf": [
-        {
-          "@type": "CollegeOrUniversity",
-          "name": "Georgia Institute of Technology",
-          "sameAs": "https://www.gatech.edu/"
-        },
-        {
-          "@type": "CollegeOrUniversity",
-          "name": "Tech University of Korea"
-        }
-      ],
-      "knowsAbout": [
-        "Applied AI",
-        "Agentic AI",
-        "Agent Operations",
-        "Agent Harness Engineering",
-        "Context Engineering",
-        "Machine-Checkable Verifiers",
-        "AI Agent Evaluation",
-        "Model Context Protocol (MCP)",
-        "Tool Use",
-        "2D/3D CAD and PLM Automation",
-        "Solver-Based Verification",
-        "LLM Fine-Tuning",
-        "Post-Training (SFT, LoRA)",
-        "RLVR",
-        "RL Environments",
-        "Open-Weight MoE Models",
-        "Dataset Construction",
-        "Benchmarks and Evals",
-        "Golden Dataset Regression Testing",
-        "Inference Systems",
-        "Retrieval-Augmented Generation (RAG)",
-        "Knowledge Graphs",
-        "On-Premise GPU Inference",
-        "SGLang",
-        "vLLM",
-        "Multi-Tenant SaaS Architecture",
-        "Python",
-        "TypeScript",
-        "FastAPI",
-        "React"
-      ]
-    }
-  ]
-}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Yunseop Im — Applied AI Research</title>
+<meta name="description" content="Yunseop Im — independent applied AI researcher and lead AI engineer. Verifiable agent systems, post-training, operational ontologies. M.S. CS (AI), Georgia Institute of Technology.">
 <style>
-  :root {
-    --paper: #f7f5f0;
-    --ink: #16150f;
-    --ink-soft: #4a483f;
-    --ink-faint: #8a877c;
-    --line: #ddd8cc;
-    --accent: #e04e00;
-    --card: #fffdf9;
-  }
+  :root { --ink:#111; --sub:#555; --line:#e3e3e3; --accent:#1a44c8; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body {
-    font-family:'Inter',-apple-system,sans-serif;
-    background:var(--paper);
-    color:var(--ink);
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  .mono { font-family:'IBM Plex Mono',ui-monospace,monospace; }
-  .serif { font-family:'Fraunces',Georgia,serif; }
-
-  /* ---------- shell ---------- */
-  .shell { max-width:1060px; margin:0 auto; padding:0 32px; }
-  .layout { display:grid; grid-template-columns:220px 1fr; gap:64px; padding-top:72px; }
-
-  /* ---------- sidebar ---------- */
-  .side { position:sticky; top:72px; align-self:start; }
-  .side .name { font-family:'Fraunces',serif; font-weight:700; font-size:1.5rem; letter-spacing:-0.02em; }
-  .side .role { font-size:0.78rem; color:var(--ink-soft); margin-top:4px; line-height:1.5; }
-  .side nav { margin-top:36px; display:flex; flex-direction:column; gap:2px; }
-  .side nav a {
-    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.08em;
-    text-transform:uppercase; color:var(--ink-faint); text-decoration:none;
-    padding:7px 0 7px 14px; border-left:2px solid var(--line); transition:all .15s;
-  }
-  .side nav a:hover { color:var(--ink); border-left-color:var(--accent); }
-  .side .meta-block { margin-top:40px; font-size:0.78rem; color:var(--ink-faint); line-height:1.9; }
-  .side .meta-block b { color:var(--ink-soft); font-weight:500; }
-  .side .status {
-    display:inline-block; margin-top:14px; font-family:'IBM Plex Mono',monospace;
-    font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase;
-    color:var(--accent); border:1px solid var(--accent); border-radius:2px; padding:4px 9px;
-  }
-
-  /* ---------- main ---------- */
-  main { min-width:0; padding-bottom:80px; }
-  section { margin-bottom:72px; }
-  .sec-label {
-    font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.14em;
-    text-transform:uppercase; color:var(--accent); margin-bottom:10px;
-    display:flex; align-items:center; gap:10px;
-  }
-  .sec-label::after { content:""; flex:1; height:1px; background:var(--line); }
-  h2 { font-family:'Fraunces',serif; font-weight:600; font-size:1.9rem; letter-spacing:-0.02em; margin-bottom:6px; }
-  .lede { color:var(--ink-soft); font-size:1.02rem; max-width:60ch; }
-
-  /* ---------- hero ---------- */
-  .hero { padding:56px 0 24px; border-bottom:1px solid var(--line); margin-bottom:56px; }
-  .hero .kicker { font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:18px; }
-  .hero h1 { font-family:'Fraunces',serif; font-weight:700; font-size:clamp(2.6rem,6vw,4.2rem); letter-spacing:-0.03em; line-height:1.02; }
-  .hero h1 em { font-style:italic; color:var(--accent); }
-  .hero .sub { margin-top:22px; font-size:1.08rem; color:var(--ink-soft); max-width:56ch; }
-  .hero .facts { margin-top:28px; display:flex; flex-wrap:wrap; gap:8px 28px; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--ink-faint); }
-  .hero .facts span b { color:var(--ink-soft); font-weight:500; }
-
-  /* ---------- index list (projects/writing) ---------- */
-  .idx { border-top:1px solid var(--ink); }
-  .idx-row {
-    display:grid; grid-template-columns:110px 1fr auto; gap:24px; align-items:baseline;
-    padding:20px 4px; border-bottom:1px solid var(--line); text-decoration:none; color:inherit;
-    transition:background .12s;
-  }
-  .idx-row:hover { background:var(--card); }
-  .idx-row .d { font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--ink-faint); }
-  .idx-row .t { font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem; letter-spacing:-0.01em; }
-  .idx-row .t small { display:block; font-family:'Inter',sans-serif; font-weight:400; font-size:0.84rem; color:var(--ink-soft); margin-top:3px; }
-  .idx-row .arr { font-family:'IBM Plex Mono',monospace; color:var(--ink-faint); font-size:0.85rem; transition:transform .15s,color .15s; }
-  .idx-row:hover .arr { transform:translateX(4px); color:var(--accent); }
-  .idx-row .tags { grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-  .idx-row .tag { font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.04em; color:var(--ink-faint); border:1px solid var(--line); border-radius:2px; padding:2px 7px; }
-  .idx-row .t a.ptitle { color:inherit; text-decoration:none; }
-  .idx-row .t a.ptitle:hover { color:var(--accent); }
-  .idx-row .arr { text-decoration:none; }
-  .idx-row .plinks { display:block; margin-top:10px; }
-  .idx-row .glink { font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.03em; color:var(--accent); text-decoration:none; margin-right:18px; }
-  .idx-row .glink:hover { text-decoration:underline; }
-
-  /* ---------- experience detail ---------- */
-  .exp { border-top:1px solid var(--ink); }
-  .exp-row { display:grid; grid-template-columns:110px 1fr; gap:24px; padding:22px 4px; border-bottom:1px solid var(--line); }
-  .exp-row .d { font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--ink-faint); padding-top:4px; }
-  .exp-row .role { font-family:'Fraunces',serif; font-weight:600; font-size:1.12rem; letter-spacing:-0.01em; }
-  .exp-row .org { font-size:0.82rem; color:var(--ink-faint); margin-top:2px; font-family:'IBM Plex Mono',monospace; }
-  .exp-row ul { margin:10px 0 0 16px; font-size:0.86rem; color:var(--ink-soft); }
-  .exp-row li { margin:5px 0; }
-  .exp-row li b { color:var(--ink); font-weight:600; }
-  @media (max-width:860px){ .exp-row { grid-template-columns:1fr; gap:4px; } }
-
-  /* ---------- focus areas ---------- */
-  .focus { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); }
-  .focus > div { background:var(--paper); padding:22px 24px; }
-  .focus h3 { font-family:'Fraunces',serif; font-size:1.05rem; font-weight:600; margin-bottom:6px; }
-  .focus p { font-size:0.86rem; color:var(--ink-soft); }
-  .focus .n { font-family:'IBM Plex Mono',monospace; font-size:0.65rem; color:var(--accent); letter-spacing:0.1em; }
-
-  /* ---------- skills ---------- */
-  .skill-group { display:grid; grid-template-columns:150px 1fr; gap:20px; padding:14px 0; border-bottom:1px solid var(--line); font-size:0.88rem; }
-  .skill-group:last-child { border-bottom:none; }
-  .skill-group .k { font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint); padding-top:2px; }
-  .skill-group .v { color:var(--ink-soft); }
-  .skill-group .v b { color:var(--ink); font-weight:600; }
-
-  /* ---------- links/footer ---------- */
-  .links { display:flex; flex-wrap:wrap; gap:10px 26px; font-size:0.92rem; }
-  .links a { color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:1px; transition:border-color .15s; }
-  .links a:hover { border-bottom-color:var(--accent); color:var(--accent); }
-  footer { margin-top:80px; padding-top:20px; border-top:1px solid var(--line); font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--ink-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
-
-  @media (max-width:860px){
-    .layout { grid-template-columns:1fr; gap:32px; padding-top:40px; }
-    .side { position:static; }
-    .side nav { flex-direction:row; flex-wrap:wrap; gap:4px 14px; }
-    .side nav a { border-left:none; padding:4px 0; }
-    .focus { grid-template-columns:1fr; }
-    .skill-group { grid-template-columns:1fr; gap:4px; }
-    .idx-row { grid-template-columns:1fr; gap:6px; }
-    .idx-row .d { order:2; }
-  }
+  body { font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:#fff; line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:0 28px; }
+  nav { display:flex; justify-content:space-between; align-items:baseline; padding:34px 0 22px; border-bottom:1px solid var(--line); font-family:-apple-system,'Segoe UI',sans-serif; }
+  nav .who { font-weight:600; font-size:1.02rem; letter-spacing:.01em; }
+  nav .links a { margin-left:22px; color:var(--sub); text-decoration:none; font-size:.86rem; }
+  nav .links a:hover { color:var(--ink); }
+  header.hero { padding:88px 0 64px; border-bottom:1px solid var(--line); }
+  h1 { font-size:2.7rem; font-weight:400; letter-spacing:-.015em; line-height:1.15; }
+  .hero p.mission { margin-top:26px; font-size:1.22rem; color:#333; max-width:640px; }
+  .hero .facts { margin-top:30px; font-family:-apple-system,'Segoe UI',sans-serif; font-size:.85rem; color:var(--sub); }
+  .hero .facts span { margin-right:26px; }
+  section { padding:56px 0 8px; }
+  h2 { font-family:-apple-system,'Segoe UI',sans-serif; font-size:.8rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--sub); margin-bottom:30px; }
+  .theme { margin-bottom:34px; }
+  .theme h3 { font-size:1.18rem; font-weight:400; margin-bottom:7px; }
+  .theme p { color:#333; font-size:.99rem; max-width:660px; }
+  .pub { display:block; text-decoration:none; color:inherit; padding:20px 0; border-top:1px solid var(--line); }
+  .pub:first-of-type { border-top:none; }
+  .pub .meta { font-family:-apple-system,'Segoe UI',sans-serif; font-size:.76rem; color:var(--sub); letter-spacing:.05em; }
+  .pub h3 { font-size:1.08rem; font-weight:400; margin:5px 0 4px; color:var(--ink); }
+  .pub:hover h3 { color:var(--accent); }
+  .pub p { font-size:.9rem; color:var(--sub); }
+  .artifact { padding:16px 0; border-top:1px solid var(--line); }
+  .artifact:first-of-type { border-top:none; }
+  .artifact a { color:var(--ink); font-size:1.02rem; text-decoration:none; border-bottom:1px solid var(--line); }
+  .artifact a:hover { color:var(--accent); border-color:var(--accent); }
+  .artifact p { font-size:.92rem; color:#444; margin-top:4px; }
+  .role-block { font-size:.97rem; color:#333; max-width:680px; }
+  .role-block .org { font-family:-apple-system,'Segoe UI',sans-serif; font-size:.8rem; color:var(--sub); margin-bottom:6px; }
+  .role-block h3 { font-size:1.08rem; font-weight:400; margin-bottom:8px; }
+  .role-block { margin-bottom:34px; }
+  footer { margin-top:70px; padding:34px 0 50px; border-top:1px solid var(--line); font-size:.92rem; color:var(--sub); font-family:-apple-system,'Segoe UI',sans-serif; }
+  footer a { color:var(--sub); }
 </style>
 </head>
 <body>
-<div class="shell">
-<div class="layout">
+<div class="wrap">
 
-  <!-- ============ SIDEBAR ============ -->
-  <aside class="side">
-    <div class="name serif">Yunseop Im</div>
-    <div class="role">Applied AI Engineer<br>M.S. CS (AI), Georgia Institute of Technology</div>
-    <span class="status">Available in the Netherlands without sponsorship · open to EU · UK · US</span>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#work">Work</a>
-      <a href="#focus">Focus</a>
-      <a href="#stack">Stack</a>
-      <a href="#writing">Writing</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="meta-block">
-      <b>Based</b> South Korea<br>
-      <b>Education</b> Georgia Tech, M.S. CS (AI)<br>
-      <b>Work authorization</b> Netherlands orientation-year visa — no sponsorship required
-    </div>
-  </aside>
+<nav>
+  <span class="who">Yunseop Im</span>
+  <span class="links">
+    <a href="#research">Research</a>
+    <a href="#writing">Writing</a>
+    <a href="#artifacts">Artifacts</a>
+    <a href="#work">Work</a>
+    <a href="mailto:signalgap9@gmail.com">Contact</a>
+  </span>
+</nav>
 
-  <!-- ============ MAIN ============ -->
-  <main>
+<header class="hero">
+  <h1>Dependable AI agents,<br>verified by construction.</h1>
+  <p class="mission">I am an applied AI engineer and independent researcher. I build the machinery that makes agents measurable — harnesses, machine-checkable verification, post-training with verifiable rewards — and I study what happens when that machinery meets physical industry.</p>
+  <div class="facts">
+    <span>M.S. CS (AI), Georgia Institute of Technology</span>
+    <span>Netherlands orientation-year visa — no sponsorship required</span>
+    <span>Open to EU · UK · US</span>
+  </div>
+</header>
 
-    <div class="hero">
-      <div class="kicker">Applied AI — systems, verification, research notes</div>
-      <h1>Agents that are <em>verified</em>, not just prompted.</h1>
-      <p class="sub">I build the machinery that makes AI agents dependable in production: harnesses that survive long-horizon work, machine-checkable verification, post-training on open-weight models, and inference serving on customer hardware. My current domain is semiconductor equipment manufacturing, where agents operate engineering software in air-gapped environments and every proposed change is checked by solver pipelines before it ships. I am currently going deeper on the mathematics underneath — inverse problems, optimization, and operational ontologies.</p>
-      <div class="facts">
-        <span><b>Focus</b> agent systems · verification · post-training · inference · inverse problems</span>
-        <span><b>Stack</b> Python · TypeScript · MCP · SGLang/vLLM · FastAPI · React · PostgreSQL</span>
-        <span><b>Availability</b> Netherlands (no sponsorship) · EU · UK · US</span>
-      </div>
-    </div>
+<section id="research">
+  <h2>Research program</h2>
 
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="sec-label">About</div>
-      <h2>What I build</h2>
-      <div style="margin-top:20px; max-width:64ch">
-        <p class="lede" style="margin-bottom:16px">Coding agents became production-viable because compilers and test suites make their output machine-checkable. Most real domains have no such oracle — so building it, and the operational machinery around it, is the center of my work. I'm an applied AI systems engineer: agent operations, evaluation and oracles, post-training data engines, and inference systems, carried end to end into domains where correctness only exists if you build the checker.</p>
-        <p class="lede" style="margin-bottom:16px">Right now that domain is manufacturing at its most unforgiving — semiconductor equipment makers and automotive OEM factories, where data cannot leave the site and a wrong agent action can damage physical equipment. At a manufacturing software startup serving those customers, I own the applied AI layer end to end: a multi-step agent harness (MCP tool use, context compaction, pre/post-tool guardrails, checkpoint/rollback) operating 2D/3D CAD tools and PLM workflows directly for design changes, structural change propagation across assemblies, and revision control; Python solver pipelines that verify interference, contact, and constraint integrity on agent-modified assemblies and feed structured failure diagnostics back into the loop; and hybrid retrieval with knowledge-graph grounding over 20,000+ drawings, BOMs, and revision histories, cited down to exact parts and revisions.</p>
-        <p class="lede" style="margin-bottom:16px">I also own the post-training and serving loop: engineering dataset construction, SFT and LoRA fine-tuning of open-weight MoE models (Thinking Machines' Inkling 2), and golden-dataset benchmarks plus regression evals gating every release, all served on-premise on customer NVIDIA GPUs where data cannot leave the site. Before that: a real-time multimodal AI agent SaaS built and operated solo (split-agent runtime, per-tenant isolation, idempotent billing), an LLM support system serving 5,000+ users, and cloud platform tooling for Samsung 5G. Merged contributor to <a href="https://github.com/NVIDIA/NVSentinel/pulls?q=is%3Apr+author%3Asignalgap9-del" style="color:var(--accent)">NVIDIA/NVSentinel</a>; pending US patent application applicant (<a href="https://patents.google.com/patent/US20260212314A1" style="color:var(--accent)">US 2026/0212314 A1</a>).</p>
-        <p class="lede">Background: B.S. Mechanical Engineering, then M.S. Computer Science (AI specialization) at Georgia Institute of Technology. I work across the stack in Python and TypeScript; the center of gravity is applied AI systems — harnesses, verifiers, datasets, evals, serving. Day to day I work AI-natively, with agentic tools carrying real implementation weight while architecture, verification, and what ships remain my responsibility.</p>
-      </div>
-    </section>
+  <div class="theme">
+    <h3>Verification for agent systems</h3>
+    <p>Coding agents became dependable because compilers and test suites make output machine-checkable. Most domains have no such oracle. My work builds them: solver pipelines that check agent-proposed engineering changes — interference, contact, constraint integrity — and return structured failure diagnostics the agent can repair against.</p>
+  </div>
 
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <div class="sec-label">Experience</div>
-      <h2>Where I've worked</h2>
-      <div class="exp" style="margin-top:24px">
-        <div class="exp-row">
-          <span class="d">2026 – Present</span>
-          <div>
-            <div class="role">Applied AI &amp; Full-Stack Engineer</div>
-            <div class="org">Manufacturing software startup serving semiconductor equipment companies · full-time · South Korea</div>
-            <ul>
-              <li><b>Agent harness engineering:</b> built a production multi-step agent harness (execution loop, context compaction, MCP tool orchestration, pre/post-tool guardrails, checkpoint/rollback, trajectory tracing) operating 2D/3D CAD tools (CADCraft, SolidCraft) and PLM workflows directly — design modifications, structural change propagation across assemblies and multi-view BOMs (EBOM/MBOM/SBOM), and revision/lifecycle control</li>
-              <li><b>Neuro-symbolic verification loop:</b> built Python solver pipelines checking geometric interference, contact, coaxiality, clearance, and constraint violations on agent-generated CAD modifications; structured failure diagnostics fed back into the harness for counterexample-guided self-repair. Generation is probabilistic — validity is decided by symbolic checkers that share none of the model&#39;s failure modes</li>
-              <li><b>Post-training, serving &amp; evals:</b> own engineering dataset construction from verified agent trajectories, SFT/QLoRA fine-tuning of Thinking Machines' Inkling 2 (open-weight MoE) with TRL/PEFT, DPO preference pairs built from failure/repair corrections, distillation toward on-prem-sized students, on-premise serving (SGLang/vLLM on customer NVIDIA GPUs), and golden-dataset benchmarks plus strict pass^k regression evals gating every release</li>
-              <li><b>Ontology-grounded retrieval:</b> built hybrid RAG + knowledge-graph search (Qdrant sparse+dense, Apache AGE) over 20,000+ drawings, BOMs, and revision histories with citations down to exact parts and revisions — grounded in a manufacturing ontology aligned with ISA-95 entity models (equipment, material/lot, recipe/process, BOM relations) that defines both the retrieval space and the agent action space</li>
-              <li><b>Equipment data &amp; anomaly detection:</b> high-frequency CNC/PLC telemetry (FANUC, Mitsubishi controllers), sensor time-series, and tool logs from production equipment at semiconductor equipment manufacturers and automotive OEM factory deployments; FDC-style anomaly detection pipelines feeding the same evidence-and-oracle loop as the agent stack</li>
-              <li><b>Full-stack PLM platform:</b> React/TypeScript frontend and FastAPI/Python backend for multi-view BOM (EBOM/MBOM/SBOM), where-used impact analysis, assembly-level change propagation, and revision/lifecycle state control</li>
-            </ul>
-          </div>
-        </div>
-        <div class="exp-row">
-          <span class="d">2026 – Present</span>
-          <div>
-            <div class="role">Founder &amp; Engineer, Real-time Multimodal AI Agent SaaS</div>
-            <div class="org">Independent · remote</div>
-            <ul>
-              <li>Designed, built, and operate a production multi-tenant SaaS solo: split-agent loop (rolling video perception + tool-driving agent session) on Cloudflare Workers + Durable Objects with per-session leases and spend caps</li>
-              <li>Shipped per-tenant RAG isolation, a public 12-tool MCP server (OpenAPI 3.1), idempotent multi-provider billing with HMAC-verified webhooks and 15-minute ledger reconciliation, and a usage_event → OpenMeter + BigQuery metering pipeline</li>
-              <li>Cut session cost from $12 to $8/hour via multi-provider routing; 12-stage automated predeploy verification gate</li>
-            </ul>
-          </div>
-        </div>
-        <div class="exp-row">
-          <span class="d">2025 – 2026</span>
-          <div>
-            <div class="role">Software Engineer (Contract), AI Systems</div>
-            <div class="org">Contract · remote</div>
-            <ul>
-              <li>Built and operated an LLM customer-support chatbot serving 5,000+ members across 10+ communities; designed an answer-verification layer that cut unsupported claims from 25% to 10%</li>
-              <li>Automated data ingestion pipelines (Python/Playwright) with retry and staleness handling; Java/Spring Boot services for business logic and persistence</li>
-            </ul>
-          </div>
-        </div>
-        <div class="exp-row">
-          <span class="d">2023</span>
-          <div>
-            <div class="role">System Engineer, 5G Cloud Network Platform</div>
-            <div class="org">Namu ICT (Samsung 5G program) · full-time · South Korea</div>
-            <ul>
-              <li>Diagnosed peak-hour telemetry and dashboard bottlenecks across global carrier deployments via Elasticsearch log analysis and MySQL slow-query profiling (unindexed queries, connection-pool saturation)</li>
-              <li>Built Python/Bash automation for log extraction, query-regression testing, and OpenStack health monitoring</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="theme">
+    <h3>Post-training with verifiable rewards</h3>
+    <p>Verification-filtered trajectory SFT, correction-pair preference learning, and RLVR mechanics — with strict pass^k promotion gates so no regression ships. The oracle is the product: reward quality is bounded by the depth of mechanical checking, which is why verification comes first.</p>
+  </div>
 
-    <!-- WORK -->
-    <section id="work">
-      <div class="sec-label">Selected work</div>
-      <h2>Things I've built</h2>
-      <p class="lede">Open-source repositories and shipped SaaS systems, each with an architecture case study.</p>
-      <div class="idx" style="margin-top:24px">
-        <div class="idx-row">
-          <span class="d">2026</span>
-          <span class="t"><a class="ptitle" href="/writing/bounded-deterministic-simulation-patent.html">US Patent Application US 2026/0212314 A1</a><small>Port-to-inland freight operations support system with bounded forecast timing during peak congestion: structure-bounded deterministic simulation holding operations constant across 50 to 50M events.</small>
-            <span class="tags"><span class="tag">US Patent (Published)</span><span class="tag">Deterministic Simulation</span><span class="tag">Rust</span><span class="tag">Bounded Latency</span></span>
-            <span class="plinks"><a class="glink" href="https://patents.google.com/patent/US20260212314A1">Google Patents ↗</a> · <a class="glink" href="/writing/bounded-deterministic-simulation-patent.html">Systems breakdown →</a></span>
-          </span>
-          <a class="arr" href="/writing/bounded-deterministic-simulation-patent.html" aria-label="US Patent US20260212314A1">→</a>
-        </div>
-        <div class="idx-row">
-          <span class="d">2026–</span>
-          <span class="t"><a class="ptitle" href="/projects/ai-copilot-saas.html">Real-time multimodal AI agent SaaS</a><small>Production multi-tenant SaaS with a split-agent loop, Cloudflare Workers/Durable Objects runtime, MCP server, per-tenant RAG isolation, usage metering, and idempotent billing.</small>
-            <span class="tags"><span class="tag">AI agents</span><span class="tag">TypeScript</span><span class="tag">Cloudflare Workers</span><span class="tag">Durable Objects</span><span class="tag">MCP</span></span>
-            <span class="plinks"><a class="glink" href="/projects/ai-copilot-saas.html">Case study →</a> · <a class="glink" href="/writing/multimodal-agent-architecture.html">Architecture teardown →</a></span>
-          </span>
-          <a class="arr" href="/projects/ai-copilot-saas.html" aria-label="AI copilot SaaS case study">→</a>
-        </div>
-        <div class="idx-row">
-          <span class="d">2026</span>
-          <span class="t"><a class="ptitle" href="https://github.com/signalgap9-del/awesome-applied-ai-agents">awesome-applied-ai-agents</a><small>A working map of the applied AI agent engineering stack: harnesses, MCP tool use, post-training (SFT/LoRA), RL/RLVR, evals and benchmarks, inference serving, retrieval, and the Python/Rust infrastructure underneath.</small>
-            <span class="tags"><span class="tag">awesome-list</span><span class="tag">agent harnesses</span><span class="tag">RLVR</span><span class="tag">evals</span><span class="tag">MCP</span></span>
-            <span class="plinks"><a class="glink" href="https://github.com/signalgap9-del/awesome-applied-ai-agents">GitHub ↗</a></span>
-          </span>
-          <a class="arr" href="https://github.com/signalgap9-del/awesome-applied-ai-agents" aria-label="awesome-applied-ai-agents">→</a>
-        </div>
-        <div class="idx-row">
-          <span class="d">2026</span>
-          <span class="t"><a class="ptitle" href="https://github.com/NVIDIA/NVSentinel/pulls?q=is%3Apr+author%3Asignalgap9-del">NVIDIA/NVSentinel contributions</a><small>Merged PRs to NVIDIA's GPU fleet health monitoring: syslog-health-monitor reboot lookback fix with configurable boot window and persisted scan state (#1533), plus the 437-line HealthEvent data model reference consolidating 45+ scattered docs (#1535).</small>
-            <span class="tags"><span class="tag">open source</span><span class="tag">NVIDIA</span><span class="tag">GPU infrastructure</span><span class="tag">Go</span></span>
-            <span class="plinks"><a class="glink" href="https://github.com/NVIDIA/NVSentinel/pulls?q=is%3Apr+author%3Asignalgap9-del">Merged PRs ↗</a></span>
-          </span>
-          <a class="arr" href="https://github.com/NVIDIA/NVSentinel/pulls?q=is%3Apr+author%3Asignalgap9-del" aria-label="NVIDIA NVSentinel contributions">→</a>
-        </div>
-        <div class="idx-row">
-          <span class="d">2026</span>
-          <span class="t"><a class="ptitle" href="/projects/graphrag-lab.html">graphrag-lab</a><small>Knowledge-graph-grounded retrieval in pure Python stdlib: hybrid BM25 + 1-hop graph expansion over SQLite, runnable with unit tests.</small>
-            <span class="tags"><span class="tag">Python</span><span class="tag">GraphRAG</span><span class="tag">BM25</span><span class="tag">SQLite</span></span>
-            <span class="plinks"><a class="glink" href="https://github.com/signalgap9-del/graphrag-lab">GitHub ↗</a></span>
-          </span>
-          <a class="arr" href="/projects/graphrag-lab.html" aria-label="graphrag-lab case study">→</a>
-        </div>
-        <div class="idx-row">
-          <span class="d">2026</span>
-          <span class="t"><a class="ptitle" href="/projects/devin-harness.html">devin-harness</a><small>Operating system for autonomous AI coding agents: lifecycle hooks, deterministic guards, typed review gates, action ledger, and dispatch contract. MIT.</small>
-            <span class="tags"><span class="tag">AI agents</span><span class="tag">TypeScript</span><span class="tag">guardrails</span><span class="tag">open source</span></span>
-            <span class="plinks"><a class="glink" href="https://github.com/signalgap9-del/devin-harness">GitHub ↗</a> · <a class="glink" href="/writing/agent-architecture-evals.html">Agent architecture &amp; evals →</a></span>
-          </span>
-          <a class="arr" href="/projects/devin-harness.html" aria-label="devin-harness case study">→</a>
-        </div>
-        <div class="idx-row">
-          <span class="d">2026</span>
-          <span class="t"><a class="ptitle" href="/projects/production-starter.html">production-starter</a><small>Supply-chain hardened service template: SHA-pinned GitHub Actions, SLSA build provenance, OpenSSF Scorecard, CodeQL, TruffleHog, Playwright smoke E2E, UK GDS ops standards, and ADRs. MIT.</small>
-            <span class="tags"><span class="tag">CI/CD</span><span class="tag">SLSA</span><span class="tag">OpenSSF Scorecard</span><span class="tag">Playwright</span><span class="tag">SRE</span></span>
-            <span class="plinks"><a class="glink" href="https://github.com/signalgap9-del/production-starter">GitHub ↗</a> · <a class="glink" href="/projects/production-starter.html">Case study →</a></span>
-          </span>
-          <a class="arr" href="/projects/production-starter.html" aria-label="production-starter case study">→</a>
-        </div>
-        <div class="idx-row">
-          <span class="d">2025–26</span>
-          <span class="t"><a class="ptitle" href="/projects/freightscaler.html">FreightScaler</a><small>Real-time freight risk intelligence SaaS: React/TS frontend, AWS serverless backend, OR-Tools route optimization, 24 ADRs, and live deployment.</small>
-            <span class="tags"><span class="tag">React</span><span class="tag">AWS</span><span class="tag">Lambda</span><span class="tag">SaaS</span><span class="tag">Terraform</span></span>
-            <span class="plinks"><a class="glink" href="https://github.com/signalgap9-del/peachtree-dispatch">GitHub ↗</a></span>
-          </span>
-          <a class="arr" href="/projects/freightscaler.html" aria-label="FreightScaler case study">→</a>
-        </div>
-      </div>
-      <p style="margin-top:16px; font-size:0.85rem;"><a href="/projects/" style="color:var(--accent)">All project case studies →</a></p>
-    </section>
+  <div class="theme">
+    <h3>Operational ontologies for industrial agents — independent research</h3>
+    <p>An independent research program on knowledge-grounded agents for semiconductor equipment manufacturing: ISA-95/SEMI-aligned schemas, constraint validation over knowledge graphs, MCP-served access, and the inverse problems underneath equipment inference — parameter estimation, optimization, surrogate models. Fully synthetic data; everything published as open source.</p>
+  </div>
+</section>
 
-    <!-- FOCUS -->
-    <section id="focus">
-      <div class="sec-label">Focus areas</div>
-      <h2>What I work on</h2>
-      <div class="focus" style="margin-top:20px">
-        <div><span class="n">01</span><h3>Agent operations</h3><p>Multi-step harnesses, context engineering and compaction, permissions and hooks, checkpoint/rollback, budgets, traces — the machinery that keeps long-running agents safe after the demo.</p></div>
-        <div><span class="n">02</span><h3>Evaluation &amp; machine-checkable oracles</h3><p>Deterministic verifiers as the ground truth: solver-based checking, golden datasets, regression gates, pass^k reliability — a model cannot exceed what its verifier can distinguish.</p></div>
-        <div><span class="n">03</span><h3>Post-training data engines</h3><p>Executable tasks, trajectory capture, dataset construction, SFT/LoRA on open-weight MoE models, RLVR-readiness — training signal as an engineering artifact, not labeling volume.</p></div>
-        <div><span class="n">04</span><h3>Inference systems</h3><p>SGLang/vLLM on customer NVIDIA GPUs, quantization, guided decoding, cache-aware serving — cost and latency treated as engineering constraints, not surprises.</p></div>
-        <div><span class="n">05</span><h3>Domain-specific implementation</h3><p>Deep integration as the proof: CAD/PLM agent tooling, hybrid retrieval with knowledge-graph grounding and per-tenant isolation, FastAPI/React full-stack product engineering.</p></div>
-      </div>
-    </section>
+<section id="writing">
+  <h2>Writing</h2>
 
-    <!-- STACK -->
-    <section id="stack">
-      <div class="sec-label">Stack</div>
-      <h2>Tools I use</h2>
-      <div style="margin-top:20px">
-        <div class="skill-group"><span class="k">Languages</span><span class="v"><b>Python</b> · <b>TypeScript</b> · <b>JavaScript</b> · <b>SQL</b> · Java</span></div>
-        <div class="skill-group"><span class="k">Backend</span><span class="v"><b>FastAPI</b> · <b>Node.js</b> · <b>Spring Boot</b> · <b>gRPC</b> · REST · WebSockets/SSE · <b>PostgreSQL</b> · Redis · Kafka</span></div>
-        <div class="skill-group"><span class="k">Frontend</span><span class="v"><b>React</b> · TypeScript · Tailwind · TanStack Query · Zustand</span></div>
-        <div class="skill-group"><span class="k">AI engineering</span><span class="v"><b>Agent harnesses</b> (multi-step loops, context compaction, guardrails, checkpoint/rollback) · <b>MCP tool use</b> · <b>solver-based verification</b> · <b>post-training</b> (SFT, LoRA, RLVR concepts) on open-weight MoE (Inkling 2) · dataset construction · <b>benchmarks &amp; evals</b> (golden datasets, regression gates, pass^k) · hybrid RAG/GraphRAG · knowledge graphs · vector DBs (Qdrant, pgvector) · on-prem serving (SGLang, vLLM, NVIDIA GPUs) · quantization · guided JSON decoding · Langfuse observability · guardrails</span></div>
-        <div class="skill-group"><span class="k">Agentic workflow</span><span class="v"><b>Devin</b> · <b>Claude Code</b> — AI coding agents as daily leverage in an AI-native workflow</span></div>
-        <div class="skill-group"><span class="k">Infra</span><span class="v"><b>Docker</b> · <b>Kubernetes</b> · <b>Terraform</b> · <b>AWS</b> · GCP · Cloudflare Workers (Durable Objects, D1, KV, R2) · BigQuery · CI/CD · OpenTelemetry · Prometheus · Sentry</span></div>
-      </div>
-    </section>
+  <a class="pub" href="/writing/manufacturing-ai-agents-verification.html">
+    <span class="meta">2026 · ANALYSIS</span>
+    <h3>Manufacturing doesn't need smarter AI. It needs AI that can be checked.</h3>
+    <p>Why the verification bottleneck — not model capability — decides whether agents enter physical industry.</p>
+  </a>
 
-    <!-- WRITING -->
-    <section id="writing">
-      <div class="sec-label">Writing</div>
-      <h2>Notes &amp; teardowns</h2>
-      <p class="lede">Build-in-public technical writing for applied AI teams: RL environments and post-training data engines, machine-checkable verifiers, evaluation, inference systems, and product-grade agent operations — with reproducible artifacts and explicit limitations. Start with the <a href="/writing/rl-environments-data-engines.html" style="color:var(--accent)">RL environments and data engines analysis</a>, the <a href="/writing/agent-operations-production.html" style="color:var(--accent)">agent operations field guide</a>, or the <a href="/writing/roadmap.html" style="color:var(--accent)">editorial roadmap</a>.</p>
-      <div class="idx" style="margin-top:24px">
-        <a class="idx-row" href="/writing/rl-environments-data-engines.html"><span class="d">2026</span><span class="t">Why frontier AI companies are hiring RL environment engineers<small>What the RL environments hiring wave reveals about post-training: verifiers as the bottleneck, data engines vs labeling shops, build-vs-buy guidance, and CTO business impact.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/agent-operations-production.html"><span class="d">2026</span><span class="t">AI agent operations: the engineering behind long-running Devin-class agents<small>Public-evidence field guide: context engineering and compaction, external state, subagents, permissions and hooks, inference cost and latency, evaluation gates, recovery, and human handoff.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/agent-harnesses-rlvr-engineering.html"><span class="d">2026</span><span class="t">Agent harnesses, RLVR, and post-training for physical engineering<small>Synthesizing Agent-RLVR, GVPO, BSR, CodeV-R1, and Codex/Hermes harness primitives for agents moving from code into CAD and mechanical engineering.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/agent-architecture-evals.html"><span class="d">2026</span><span class="t">Production AI agent architecture: cores, pass^k evals &amp; failure modes<small>Dissecting open-source agent runtimes, 5-layer reliability, UK Gov Redbox/Lex field lessons, Inspect AI pass^k grading, and harness failure modes.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/bounded-deterministic-simulation-patent.html"><span class="d">2026</span><span class="t">Bounded-time deterministic simulation under peak congestion (US 2026/0212314 A1)<small>Pending US patent application systems breakdown: constant per-interval compute across 50 to 50M events (CV 0.03179) and why Rust fits structure-bounded simulation engines.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/postgres-internals.html"><span class="d">2026</span><span class="t">PostgreSQL internals for multi-tenant backends<small>MVCC &amp; Visibility Map degradation, SSI serialization anomalies (40001), SKIP LOCKED queues, EXPLAIN BUFFERS, and RLS planner traps.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/multimodal-agent-architecture.html"><span class="d">2026</span><span class="t">Architecting a real-time multimodal agent SaaS<small>Production teardown: Durable Object session leases, persistent self-model cognition, AI Gateway routing, micro-USD atomic ledgers, OpenMeter + BigQuery metering, and 15-min payment reconciliation.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/onprem-llm.html"><span class="d">2026</span><span class="t">Running LLM inference on customer GPUs<small>Production field guide: vLLM vs SGLang internals, quantization on customer GPUs, guided decoding with JSON schemas, prefix caching economics, and when on-prem doesn't make sense.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/tenant-rag.html"><span class="d">2026</span><span class="t">Per-tenant RAG isolation<small>Multi-tenant AI SaaS retrieval as a security boundary: quota math, failure modes, and silo-to-pool migration paths.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/cad-agents-rust-benchmarks.html"><span class="d">2026</span><span class="t">Open-source Rust CAD tools and agent benchmarks: SolidCraft, CADCraft, CADBench &amp; CADAgentBench<small>Pure-Rust MCP-native CAD sandboxes and 2026 mechanical engineering benchmarks showing why in-loop checks fail unseen verifiers.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/agents.html"><span class="d">2026</span><span class="t">Running autonomous AI agents safely<small>devin-harness teardown: lifecycle hooks, deterministic guards, typed review gates, and why deterministic gates beat prompt rules.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/freightscaler.html"><span class="d">2026</span><span class="t">Building a real-time freight risk SaaS<small>Serverless-first across four architectural eras: 24 ADRs, OR-Tools optimization, and honest data boundaries.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/oss-stack.html"><span class="d">2026</span><span class="t">The production AI open-source stack<small>Field guide: SGLang, Langfuse, LangGraph, MCP, Qdrant, Ragas, LiteLLM, and what survives production.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/onprem-ai-services.html"><span class="d">2026</span><span class="t">On-prem AI is a services business<small>Opinion: why on-prem LLM deployments are operational relationships priced like software licenses, and what buyers should ask before signing.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/vericad-oracle-design.html"><span class="d">2026</span><span class="t">Designing a verification oracle for CAD-generating AI agents<small>vericad artifact teardown: geometric constraint checking, structured evaluation feedback, cautious RLVR reward design, verifier-verifying tests, and explicit limits.</small></span><span class="arr">→</span></a>
-        <a class="idx-row" href="/writing/graphrag-ecommerce.html"><span class="d">2026</span><span class="t">GraphRAG for e-commerce<small>Why catalogs break naive RAG, how hybrid BM25 + graph expansion answers relational queries, and what the reproducible graphrag-lab artifact does not yet prove.</small></span><span class="arr">→</span></a>
-      </div>
-    </section>
+  <a class="pub" href="/writing/agent-operations-production.html">
+    <span class="meta">2026 · FIELD GUIDE</span>
+    <h3>AI agent operations: the engineering behind long-running agents</h3>
+    <p>Context engineering and compaction, external state, permissions and hooks, evaluation gates, recovery — from public evidence.</p>
+  </a>
 
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="sec-label">Contact</div>
-      <h2>Get in touch</h2>
-      <div class="links" style="margin-top:20px">
-        <a href="https://github.com/signalgap9-del">GitHub</a>
-        <a href="https://www.linkedin.com/in/yunseop-im-207a7215a/">LinkedIn</a>
-        <a href="/about.html">About</a>
-        <a href="/resume.html">Resume</a>
-        <a href="mailto:signalgap9@gmail.com">signalgap9@gmail.com</a>
-      </div>
-      <p class="lede" style="margin-top:18px; font-size:0.9rem;">If your team works on problems like these, I would be glad to hear from you — email is the best way to reach me. I am authorized to work in the Netherlands under the orientation-year visa, and open to relocation across the EU, UK, and US.</p>
-    </section>
+  <a class="pub" href="/writing/rl-environments-data-engines.html">
+    <span class="meta">2026 · ANALYSIS</span>
+    <h3>RL environments and data engines</h3>
+    <p>How failures become training signal: environment design, dataset construction, and feedback loops.</p>
+  </a>
 
-    <footer>
-      <span>© 2026 Yunseop Im</span>
-      <span>South Korea · Georgia Tech, M.S. CS (AI)</span>
-    </footer>
+  <a class="pub" href="/writing/bounded-deterministic-simulation-patent.html">
+    <span class="meta">2026 · SYSTEMS BREAKDOWN</span>
+    <h3>Bounded deterministic simulation — US Patent Application 2026/0212314</h3>
+    <p>Structure-bounded simulation holding operations constant from 50 to 50M events.</p>
+  </a>
 
-  </main>
-</div>
+  <a class="pub" href="/writing/roadmap.html">
+    <span class="meta">2026 · EDITORIAL ROADMAP</span>
+    <h3>What I am writing next, and why</h3>
+    <p>The planned sequence of research notes and the questions each one answers.</p>
+  </a>
+</section>
+
+<section id="artifacts">
+  <h2>Open artifacts</h2>
+
+  <div class="artifact">
+    <a href="https://github.com/signalgap9-del/vericad">vericad</a>
+    <p>Machine-checkable physical validity for CAD-generating agents on a real CAD kernel — interference, coaxiality, clearance checks as structured verdicts for self-repair and RLVR reward pipelines.</p>
+  </div>
+
+  <div class="artifact">
+    <a href="https://github.com/signalgap9-del/practicum">practicum</a>
+    <p>Offline-first control plane for domain-specialized agents: independent oracles, replayable evidence bundles, post-training loop spine — verification-filtered datasets, SFT/QLoRA/DPO, vLLM serving, strict pass^k gates. Now includes the operational-ontology domain packs.</p>
+  </div>
+
+  <div class="artifact">
+    <a href="https://github.com/signalgap9-del/awesome-applied-ai-agents">awesome-applied-ai-agents</a>
+    <p>A maintained map of the applied agent stack — harnesses, MCP, post-training, evaluation, retrieval, inference — with schema-validated domain research.</p>
+  </div>
+
+  <div class="artifact">
+    <a href="https://github.com/signalgap9-del/graphrag-lab">graphrag-lab</a>
+    <p>Dependency-free GraphRAG in pure Python and SQLite, with explicit notes on what is verified versus prototype.</p>
+  </div>
+
+  <div class="artifact">
+    <a href="https://github.com/signalgap9-del/devin-harness">devin-harness</a>
+    <p>An operating layer for agentic repositories: deterministic pre-tool guards, lifecycle hooks, action ledgers, typed review gates.</p>
+  </div>
+</section>
+
+<section id="work">
+  <h2>Work</h2>
+
+  <div class="role-block">
+    <div class="org">2026 — PRESENT</div>
+    <h3>Lead AI Engineer — AI startup, manufacturing design software</h3>
+    <p>I own the applied AI layer: a multi-step agent harness operating engineering software directly, solver verification of every proposed change, and post-training served on customer GPUs in air-gapped environments. The research program above is independent of my employer — public artifacts use only synthetic data.</p>
+  </div>
+
+  <div class="role-block">
+    <div class="org">INDEPENDENT PRODUCT</div>
+    <h3>Fully autonomous video-input agent SaaS — built and operated solo</h3>
+    <p>Continuous visual perception driving a tool-using agent session in real time. Multi-tenant production system: per-tenant RAG isolation, public 12-tool MCP server, idempotent billing with verified webhooks, session cost cut from $12 to $8/hour via multi-provider routing.</p>
+  </div>
+
+  <div class="role-block">
+    <div class="org">EARLIER</div>
+    <h3>Samsung 5G cloud platform tooling · LLM support system (5,000+ users) · NVIDIA/NVSentinel contributor · US patent applicant</h3>
+  </div>
+</section>
+
+<footer>
+  <p>If your team works on problems like these, I would be glad to hear from you — <a href="mailto:signalgap9@gmail.com">email</a> is the best way to reach me. Also on <a href="https://github.com/signalgap9-del">GitHub</a> and <a href="https://www.linkedin.com/in/yunseop-im-207a7215a/">LinkedIn</a>.</p>
+</footer>
+
 </div>
 </body>
 </html>
