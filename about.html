@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About Yunseop Im | Applied AI Engineer (Agent Harnesses, Post-Training, Evals)</title>
-<meta name="description" content="About Yunseop Im: applied AI engineer building production agent harnesses operating 2D/3D CAD and PLM, Python solver verification loops, post-training pipelines (SFT, LoRA) on open-weight models, and golden-dataset evals, served on-premise on customer NVIDIA GPUs. M.S. CS (AI) at Georgia Tech. Open to relocation: NL, EU, UK, US.">
+<meta name="description" content="About Yunseop Im: applied AI engineer building neuro-symbolic agent systems for semiconductor equipment and automotive manufacturing — production agent harnesses operating 2D/3D CAD and PLM, solver verification loops, post-training (SFT/QLoRA, DPO, distillation), golden-dataset evals, served on-premise on customer NVIDIA GPUs. M.S. CS (AI) at Georgia Tech. Open to relocation: NL, EU, UK, US.">
 <link rel="canonical" href="https://signalgap9-del.github.io/about.html">
 <meta property="og:site_name" content="Yunseop Im">
 <meta property="og:url" content="https://signalgap9-del.github.io/about.html">
@@ -63,12 +63,13 @@ pipelines that verify interference, contact, and constraint integrity on agent-g
 engineering changes, wired back into the agent loop as structured failure diagnostics for
 iterative self-repair.</p>
 
-<p>Currently I'm an applied AI engineer at a manufacturing PLM startup, owning the AI layer end to end:
+<p>Currently I'm an applied AI engineer at a manufacturing software startup serving semiconductor equipment makers and automotive OEM factories, owning the AI layer end to end:
 a multi-step <strong>agent harness</strong> (MCP tool use, context compaction, pre/post-tool guardrails,
 checkpoint/rollback) that operates 2D/3D CAD tools and PLM workflows directly for design changes,
 structural change propagation, and revision control; <strong>post-training infrastructure</strong>
-(engineering dataset construction, SFT/LoRA fine-tuning of open-weight MoE models such as Thinking Machines'
-Inkling 2); <strong>golden-dataset benchmarks and regression evals</strong> gating releases; hybrid retrieval
+(engineering dataset construction from verified agent trajectories, SFT/QLoRA fine-tuning of open-weight MoE
+models such as Thinking Machines' Inkling 2 with TRL/PEFT, DPO preference pairs from failure/repair corrections,
+distillation toward on-prem-sized students); <strong>golden-dataset benchmarks and regression evals</strong> gating releases; hybrid retrieval
 with knowledge-graph grounding over 20,000+ engineering documents; and <strong>on-premise serving
 (SGLang, vLLM) on customer NVIDIA GPUs</strong> where engineering data cannot leave the site.</p>
 
@@ -88,16 +89,19 @@ toy sandboxes. Open-sourced harness primitives as
 <a href="https://github.com/signalgap9-del/awesome-applied-ai-agents">awesome-applied-ai-agents</a>,
 a map of the applied AI agent stack.</div>
 
-<div class="cap"><b>Solver-based verification.</b> Python verification pipelines that check
-geometric interference, contact, and constraint violations on agent-modified CAD assemblies,
-feeding structured failure diagnostics back into the harness for iterative self-repair.
-The oracle problem is the core bottleneck of engineering AI; this is the layer I am most
-invested in. Analysis: <a href="/writing/agent-harnesses-rlvr-engineering.html">agent harnesses, RLVR, and post-training</a>.</div>
+<div class="cap"><b>Neuro-symbolic verification.</b> Python solver pipelines that check geometric
+interference, contact, coaxiality, clearance, and constraint violations on agent-generated CAD
+assemblies, feeding structured failure diagnostics back into the harness for counterexample-guided
+self-repair. Generation is probabilistic; validity is decided by symbolic checkers that share none
+of the model&#39;s failure modes. The oracle problem is the core bottleneck of engineering AI —
+this is the layer I am most invested in. Analysis: <a href="/writing/agent-harnesses-rlvr-engineering.html">agent harnesses, RLVR, and post-training</a>.</div>
 
 <div class="cap"><b>Post-training, datasets &amp; evals.</b> End-to-end ownership of the
-post-training loop: engineering dataset construction, SFT and LoRA fine-tuning of open-weight
-MoE models (Thinking Machines' Inkling 2), golden-dataset benchmarks, and regression evals
-gating releases. Evals first; training is the last step, not the first.</div>
+post-training loop: engineering dataset construction from verified agent trajectories, SFT/QLoRA
+fine-tuning of open-weight MoE models (Thinking Machines' Inkling 2) with TRL/PEFT, DPO preference
+pairs built from failure/repair corrections, distillation toward on-prem-sized students, golden-dataset
+benchmarks, and strict pass^k regression evals gating releases. Evals first; training is the last
+step, not the first.</div>
 
 <div class="cap"><b>On-prem LLM serving &amp; inference.</b> Self-hosted inference on
 customer NVIDIA GPUs (SGLang, vLLM), quantization, KV-cache and prefix-cache tuning,
