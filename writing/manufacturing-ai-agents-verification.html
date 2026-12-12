@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufacturing Doesn't Need Smarter AI. It Needs AI That Can Be Checked. | Yunseop Im</title>
+<meta name="description" content="An opinion piece on industrial AI agents: why semiconductor and automotive manufacturing will be won on verification and ontologies, not model size — and why Europe's data-sovereignty culture and ontology heritage put it ahead of the hype.">
+<link rel="canonical" href="https://signalgap9-del.github.io/writing/manufacturing-ai-agents-verification.html">
+<meta property="og:site_name" content="Yunseop Im">
+<meta property="og:url" content="https://signalgap9-del.github.io/writing/manufacturing-ai-agents-verification.html">
+<meta property="og:title" content="Manufacturing Doesn't Need Smarter AI. It Needs AI That Can Be Checked.">
+<meta property="og:description" content="Industrial AI agents will be won on verification and ontologies, not model size. Why Europe's manufacturing culture is oddly well-positioned for what comes next.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OpinionEditorial",
+  "headline": "Manufacturing Doesn't Need Smarter AI. It Needs AI That Can Be Checked.",
+  "description": "Why industrial AI agents in semiconductor and automotive manufacturing will be won on verification and ontologies, not model size — and why Europe's data-sovereignty culture positions it well.",
+  "url": "https://signalgap9-del.github.io/writing/manufacturing-ai-agents-verification.html",
+  "author": { "@id": "https://signalgap9-del.github.io/#person", "@type": "Person", "name": "Yunseop Im", "url": "https://signalgap9-del.github.io/" },
+  "about": ["Industrial AI Agents", "Manufacturing AI", "Neuro-Symbolic Verification", "Manufacturing Ontologies", "Semiconductor Equipment", "On-Premise AI", "Industry 4.0"]
+}
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         line-height:1.75; color:#1a1a1a; max-width:780px; margin:0 auto; padding:48px 24px 80px; background:#fafafa; }
+  h1 { font-size:2em; letter-spacing:-0.02em; line-height:1.25; }
+  h2 { font-size:1.3em; margin:48px 0 14px; letter-spacing:-0.01em; }
+  h3 { font-size:1.05em; margin:28px 0 8px; }
+  .meta { color:#888; font-size:0.85em; margin:10px 0 26px; }
+  p, li { color:#333; font-size:0.95em; }
+  ul, ol { padding-left:24px; }
+  li { margin:6px 0; }
+  code { background:#eee; padding:1px 6px; border-radius:4px; font-size:0.86em; font-family:ui-monospace,Menlo,monospace; }
+  a { color:#1565c0; }
+  .back { display:inline-block; margin-bottom:24px; font-size:0.88em; color:#666; }
+  .cta { margin-top:48px; padding:18px 22px; background:#fff; border:1px solid #e0e0e0; border-radius:10px; font-size:0.92em; }
+  blockquote { border-left:3px solid #ddd; padding:4px 0 4px 16px; color:#555; margin:14px 0; font-style:italic; }
+  .toc { background:#fff; border:1px solid #e0e0e0; border-radius:10px; padding:18px 22px; margin:24px 0; font-size:0.9em; }
+  .toc strong { display:block; margin-bottom:8px; }
+  .toc a { display:block; padding:2px 0; color:#444; text-decoration:none; }
+  .toc a:hover { color:#1565c0; }
+</style>
+</head>
+<body>
+<a class="back" href="/writing/">← Writing</a>
+<h1>Manufacturing doesn't need smarter AI. It needs AI that can be checked.</h1>
+<p class="meta">Yunseop Im · Applied AI engineer · Opinion · 2026 · ~14 min read</p>
+
+<div class="toc">
+<strong>Contents</strong>
+<a href="#skeptic">1. The factory floor has heard this pitch before</a>
+<a href="#hard">2. Why manufacturing is the hardest environment for agents</a>
+<a href="#context">3. Missing layer one: context has a 30-year-old name</a>
+<a href="#verification">4. Missing layer two: verification, not vibes</a>
+<a href="#europe">5. Why Europe is oddly well-positioned</a>
+<a href="#building">6. What I'm building, and what I don't know yet</a>
+</div>
+
+<h2 id="skeptic">1. The factory floor has heard this pitch before</h2>
+
+<p>If you want to understand how manufacturing will adopt AI agents, don't start with the
+technology. Start with the skepticism — because it is earned.</p>
+
+<p>The people who run semiconductor equipment lines and automotive plants have sat through
+two decades of transformation pitches. ERP. IoT platforms. Industry 4.0. Digital twins that
+were mostly dashboards. Predictive maintenance pilots that died in the proof-of-concept
+graveyard because the vibration model didn't survive contact with a machine that was built
+in 1997 and modified twice since. Each wave left behind real improvements — and a deep,
+healthy instinct: <em>show me it works on my line, or don't waste my shift.</em></p>
+
+<p>I think that instinct is correct, and I say that as someone who builds AI agents for a
+living. The demo-driven culture of AI — impressive video, cherry-picked trajectory,
+"imagine what this means for your industry" — is precisely calibrated to fail in a place
+where a wrong action scraps a wafer lot worth more than the engineer watching it, or sends
+a robot arm into a fixture that costs a week of downtime. The people who work there know
+something the demo never mentions: <strong>in manufacturing, the error budget is physical.</strong></p>
+
+<p>So here is my opinion, stated plainly: the next wave of industrial AI will not be decided
+by who has the smartest model. It will be decided by who solves two boring-sounding layers
+that the hype cycle keeps skipping — context and verification. And the manufacturers and
+engineers who are most skeptical of AI hype are, whether they know it or not, already
+holding most of the pieces.</p>
+
+<h2 id="hard">2. Why manufacturing is the hardest environment for agents</h2>
+
+<p>Software agents became genuinely useful in the last two years for one reason: code is
+machine-checkable. A coding agent proposes a change, the compiler and test suite judge it,
+and the agent iterates against a signal it cannot argue with. The entire agentic wave —
+including the systems I work on — is downstream of that fact.</p>
+
+<p>Now look at what an industrial agent faces:</p>
+
+<ul>
+<li><strong>No public training data.</strong> The internet contains millions of lines of open-source
+code and almost nothing about how a specific deposition chamber behaves when its throttle
+valve drifts. Process knowledge lives in the heads of engineers, in tuning logs nobody
+digitized, in tribal knowledge that retires when people do.</li>
+<li><strong>The data can't leave the building.</strong> Equipment parameters, recipes, yields —
+this is the crown-jewel IP of every fab and plant. Sending it to a third-party API is not a
+security review item; it's a non-starter. Whatever AI runs here runs on-premise, on
+hardware the customer owns, often air-gapped.</li>
+<li><strong>The cost of a wrong answer is not a wrong answer.</strong> A chatbot hallucinating a
+fact is embarrassing. An agent hallucinating a torque spec, a recipe step, or a BOM
+substitution is a scrapped lot, a damaged tool, or a person hurt.</li>
+<li><strong>Everything is context.</strong> The same alarm means different things depending on the
+recipe running, the chamber's maintenance history, the lot in process, and which upstream
+tool the wafer came from. Raw telemetry without that structure is noise.</li>
+</ul>
+
+<p>This is why "just wrap GPT around your historian" demos die in a week. The model isn't the
+missing piece. The missing pieces are the two layers around it.</p>
+
+<h2 id="context">3. Missing layer one: context has a 30-year-old name</h2>
+
+<p>Ask an LLM a question about your factory and it fails in a specific way: it doesn't know
+what your things <em>are</em>. Not the words — the relationships. That this equipment is a
+chamber belonging to a tool, that the tool runs recipes, that a recipe is a versioned
+object with parameters and change history, that a lot traces through equipment and time,
+that a BOM revision propagates into work instructions downstream. Strip away the
+relationships and every query becomes a bag of keywords.</p>
+
+<p>The AI field is rediscovering this problem and calling it "ontologies" or "semantic layers"
+as if it were new. It is not new. Manufacturing has been building exactly this for thirty
+years: ISA-95's equipment/material/process models, the IOF Core ontology, OPC UA companion
+specifications, decades of painful semantic-integration work that never made headlines
+because it was plumbing. There is a whole discipline — with real theory, real standards,
+and real battle scars — that most AI engineers have never read.</p>
+
+<p>My strong opinion: the manufacturing ontology work of the last thirty years is about to
+become some of the most valuable infrastructure in industrial AI, because agents need
+exactly what it provides — a machine-readable statement of what exists, how it relates,
+and what actions are even meaningful. Not embeddings of PDFs. Structure. When we ground
+retrieval and agent actions in a manufacturing ontology rather than a vector soup, the
+difference isn't accuracy-on-a-benchmark. It's that the agent stops proposing actions that
+are semantically impossible — querying a lot genealogy that doesn't exist, propagating a
+change into a BOM view that shouldn't carry it.</p>
+
+<p>Europe, incidentally, knows this in its bones. Fraunhofer has been doing semantic
+interoperability since before most AI engineers were born. The German industry's obsessive
+precision about what things are called and how they relate — sometimes mocked as pedantry —
+turns out to be exactly the discipline this problem requires.</p>
+
+<h2 id="verification">4. Missing layer two: verification, not vibes</h2>
+
+<p>The second layer is the one I work on most directly, and the one I think matters most.</p>
+
+<p>An LLM is a probabilistic generator. It will produce a CAD modification, a parameter
+change, a maintenance procedure — fluent, plausible, and wrong in ways it cannot feel.
+In software we fixed this with compilers and tests. Manufacturing needs the equivalent,
+and it turns out the equivalent exists: <strong>solvers</strong>. Geometry kernels that can check
+whether two parts interfere. Constraint solvers that can decide whether a design change
+violates a physical or process rule. Physics that does not care how confident the model
+sounded.</p>
+
+<p>The architecture that works is not "bigger model." It's a loop: the neural side proposes,
+the symbolic side disposes. The agent generates a modification; a solver pipeline checks
+interference, contact, clearance, constraint integrity; failures go back into the agent as
+structured diagnostics it can repair against. Generation is probabilistic — validity is
+decided by checkers that share none of the model's failure modes. The literature is
+starting to call this neuro-symbolic AI, and the manufacturing version of it has a crisp
+property: <em>no unverified change reaches the physical world.</em></p>
+
+<p>And here is the part almost nobody talks about: once you have a checker, you have more
+than safety. You have a training signal. Verified-correct trajectories become fine-tuning
+data. Failure-repair pairs become preference data. The verifier is not just a guardrail —
+it is the data engine that lets a small on-premise model get genuinely better at your
+factory's specific work, on your own GPUs, without a byte leaving the site. Verification
+is how industrial AI compounds.</p>
+
+<h2 id="europe">5. Why Europe is oddly well-positioned</h2>
+
+<p>From the outside, the AI race looks like a story about two countries. I think industrial
+AI is where that story breaks.</p>
+
+<p>Consider what this domain actually demands: deep process knowledge (Europe's Mittelstand
+is dense with it); respect for craft and precision engineering; an installed base of the
+world's most advanced production equipment; ontology and semantics heritage (Fraunhofer,
+TU Dresden's knowledge representation school, decades of OPC UA work); and — the one
+American tech culture treats as a burden — a genuine insistence that critical data stays
+under your own control. In consumer AI, data sovereignty is friction. In industrial AI,
+it's simply the correct answer to "where does the inference run?" Eindhoven understands
+this. So does every automotive plant in Baden-Württemberg.</p>
+
+<p>The US will keep winning the model layer. But models are increasingly a commodity input —
+and open-weight models are already good enough to do useful work when the layers around
+them are right. The scarce assets in industrial AI are context and verification, and those
+are built close to the machines, by people who respect what the machines do. That is not
+a race Europe is losing. Honestly, as a Korean engineer who grew up watching a
+manufacturing-heavy economy turn process knowledge into export power, it looks to me like
+the most natural fit in the world.</p>
+
+<h2 id="building">6. What I'm building, and what I don't know yet</h2>
+
+<p>I work on exactly these two layers. I build agent harnesses that operate engineering
+software — CAD tools, PLM workflows — directly, and solver pipelines that verify what the
+agents propose before anything ships. I work on the post-training loop that turns verified
+outcomes into better small models, served on-premise because the data cannot leave. I am
+not neutral in this analysis; I've bet my career on it. But I've tried to argue it in a
+way you can check, because that's rather the point.</p>
+
+<p>In the spirit of the skepticism I praised at the top, some honesty about what I don't
+know: I don't know yet how well solver verification scales to the full messiness of
+process constraints, beyond the geometric checks that already work. I don't know how much
+of the thirty-year ontology tradition transfers cleanly versus how much needs rebuilding
+for agents. And I know that the hardest part of this work isn't any algorithm — it's
+sitting with the engineers who actually run the lines, and earning enough of their trust
+to learn what the machine really does when it vibrates that way. I'm early in that
+education. The senior process engineers I've had the luck to work with have been generous
+teachers, and I try to write software that is worthy of what they know.</p>
+
+<p>If you work on industrial AI in Europe or the US — especially if you're skeptical of most
+of what you read about it — I'd genuinely like to hear where you think this analysis is
+wrong. The factory floor has heard enough pitches. I'd rather have the argument.</p>
+
+<div class="cta">
+<strong>Yunseop Im</strong> builds verified agent systems for manufacturing — on-premise,
+solver-checked, ontology-grounded. Open to Applied AI / AI Systems roles in the EU/UK/US
+(Netherlands Zoekjaar visa holder, no sponsorship required).<br>
+<a href="mailto:signalgap9@gmail.com">signalgap9@gmail.com</a> ·
+<a href="https://www.linkedin.com/in/yunseop-im-207a7215a/">LinkedIn</a> ·
+<a href="https://github.com/signalgap9-del">GitHub</a>
+</div>
+
+<p style="margin-top:28px; font-size:0.85em; color:#888">Related writing:
+<a href="/writing/vericad-oracle-design.html">Designing a verification oracle for CAD-generating agents</a> ·
+<a href="/writing/agent-harnesses-rlvr-engineering.html">Agent harnesses, RLVR, and post-training for physical engineering</a> ·
+<a href="/writing/onprem-llm.html">Running LLM inference on customer GPUs</a> ·
+<a href="/writing/onprem-ai-services.html">On-prem AI is a services business</a></p>
+</body>
+</html>
