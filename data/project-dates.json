@@ -1,0 +1,23 @@
+{
+  "$comment": "Single source of truth for project date labels shown in projects/<slug>.html <p class=\"meta\"> lines. Edit here, then run `python tools/sync_dates.py` and `python tools/validate_site.py`. Format: 'Mon YYYY' for a start month; a range such as 'Sep 2026 – Present' is allowed for ongoing work. Never a bare year — year-only dates read as stale.",
+  "freightscaler": {
+    "label": "Jun 2026",
+    "evidence": "peachtree-dispatch repository created 2026-06-10, active through 2026-10-21 (GitHub API)"
+  },
+  "devin-harness": {
+    "label": "Oct 2026",
+    "evidence": "first public commit 2026-10-22 (GitHub API)"
+  },
+  "graphrag-lab": {
+    "label": "Nov 2026",
+    "evidence": "repository created 2026-11-16 (GitHub API)"
+  },
+  "production-starter": {
+    "label": "Nov 2026",
+    "evidence": "repository created 2026-11-17 (GitHub API)"
+  },
+  "ai-copilot-saas": {
+    "label": "Sep 2026 – Present",
+    "evidence": "LivePair independent product, in production since September 2026"
+  }
+}

@@ -11,7 +11,7 @@
     "validate": "python tools/validate_site.py",
     "migrate:writing": "node tools/migration/migrate-writing.mjs",
     "new:article": "node tools/new-article.mjs",
-    "publish:writing": "npm run build && node tools/sync-astro-output.mjs"
+    "publish:writing": "npm run build && node tools/sync-astro-output.mjs && python tools/sync_dates.py"
   },
   "repository": {
     "type": "git",

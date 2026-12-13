@@ -24,10 +24,10 @@ The program studies how LLM agents become dependable inside physical-industry so
 
 ## Primary artifacts
 
-- [practicum](https://github.com/signalgap9-del/practicum) — offline-first control plane for domain-specialized agents: domain packs, independent oracles, replayable evidence bundles, verifier-filtered datasets, SFT/QLoRA/DPO training, vLLM serving, and strict pass^k promotion gates.
+- [LISA — Laboratory for Industrial and Scientific Agents](https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents) — offline-first control plane for post-training agents on oracle-verified evidence: domain packs, independent oracles, replayable evidence bundles, verifier-filtered datasets, SFT/QLoRA/DPO training, vLLM serving, strict pass^k promotion gates, CAD geometric verification (OpenCASCADE kernel), MCP server for Claude Code/Codex integration.
 - [awesome-applied-ai-agents](https://github.com/signalgap9-del/awesome-applied-ai-agents) — maintained evidence map of agent harnesses, MCP, post-training, RL/RLVR, evaluation, retrieval, inference serving, engineering oracles, and operational ontologies.
 - [devin-harness](https://github.com/signalgap9-del/devin-harness) — deterministic operating layer for agentic repositories: lifecycle hooks, guards, action ledger, typed review gates, and dispatch contracts.
-- [vericad](https://github.com/signalgap9-del/vericad) — verification-oracle component for CAD-generating agents: geometric validity checks as structured feedback for repair and bounded RLVR experiments.
+- vericad (absorbed into LISA as `lisa.cad`) — verification-oracle component for CAD-generating agents: geometric validity checks as structured feedback for repair and bounded RLVR experiments.
 - [LivePair](https://signalgap9-del.github.io/projects/ai-copilot-saas.html) — independent autonomous video-input agent system with tenant-isolated knowledge access, MCP tools, metering, payment reconciliation, and production deployment gates.
 - [FreightScaler](https://github.com/signalgap9-del/peachtree-dispatch) — independent freight-risk intelligence system with serverless operations, OR-Tools optimization, Terraform, and architecture decision records.
 - [graphrag-lab](https://github.com/signalgap9-del/graphrag-lab) — dependency-light GraphRAG experiment in Python and SQLite.

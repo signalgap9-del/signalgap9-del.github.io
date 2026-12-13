@@ -6,7 +6,7 @@ Live: https://signalgap9-del.github.io
 
 ## Structure
 
-Static site — plain HTML/CSS, no build step, served by GitHub Pages.
+Static site served by GitHub Pages. Shell pages are hand-written HTML/CSS; writing articles are generated from `src/content/writing/*.md` frontmatter through the Astro pipeline (`npm run publish:writing`). Publication and project dates derive from single sources of truth and are propagated by `python tools/sync_dates.py` — see `AGENTS.md` for the workflow.
 
 | Path | Content |
 |---|---|

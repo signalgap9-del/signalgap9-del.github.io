@@ -4,7 +4,9 @@ import '../styles/article.css';
 
 const { entry } = Astro.props;
 const { title, description, pubDate, updatedDate, kind, evidence, topics, abstract, limitations, references } = entry.data;
-const date = pubDate.toISOString().slice(0, 10);
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const formatDate = (d: Date) => `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+const date = formatDate(pubDate);
 ---
 <BaseLayout title={`${title} | Yunseop Im`} description={description} current="Writing">
   <main class="article-shell">
@@ -14,7 +16,7 @@ const date = pubDate.toISOString().slice(0, 10);
     <article>
       <h1>{title}</h1>
       <p class="article-meta">
-        Yunseop Im · Research Engineer · {date}{updatedDate && ` · updated ${updatedDate.toISOString().slice(0, 10)}`} · {kind}
+        Yunseop Im · Research Engineer · {date}{updatedDate && ` · updated ${formatDate(updatedDate)}`} · {kind}
       </p>
       <div class="abstract">
         <div class="label">Abstract</div>
