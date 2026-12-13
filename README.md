@@ -12,7 +12,7 @@ Static site — plain HTML/CSS, no build step, served by GitHub Pages.
 |---|---|
 | `/` | Research-engineering home: position, contact, current platform work, selected evidence |
 | `/research/` | Research program: agent platforms, verification, post-training, operational ontologies |
-| `/artifacts/` | Canonical artifact inventory: practicum, research commons, production systems, upstream contributions |
+| `/artifacts/` | Canonical artifact inventory: LISA, research commons, production systems, upstream contributions |
 | `/experience/` | Career narrative and evidence-backed experience record |
 | `/writing/` | Publication-format technical notes with abstracts, limitations, and references |
 | `/projects/` | Detailed case studies behind selected production/open-source systems |

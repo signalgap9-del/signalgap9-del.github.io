@@ -32,7 +32,7 @@ references:
   - title: "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows"
     url: "https://arxiv.org/abs/2612.06015"
   - title: "vericad artifact"
-    url: "https://github.com/signalgap9-del/vericad"
+    url: "https://github.com/signalgap9-del/lisa"
 ---
 
 **Contents** [1\. The factory floor has heard this pitch before](#skeptic) [2\. Why manufacturing is the hardest environment for agents](#hard) [3\. Missing layer one: context has a 30-year-old name](#context) [4\. Missing layer two: verification, not model confidence](#verification) [5\. Why Europe is oddly well-positioned](#europe) [6\. What I'm building, and what I don't know yet](#building)

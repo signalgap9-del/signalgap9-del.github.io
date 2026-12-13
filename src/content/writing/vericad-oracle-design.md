@@ -22,23 +22,23 @@ limitations:
   - "No measured agent uplift yet. The next credible claim is not \"agents got better\"; it is a controlled comparison of repair success with and without structured oracle feedback."
 references:
   - title: "vericad repository"
-    url: "https://github.com/signalgap9-del/vericad"
+    url: "https://github.com/signalgap9-del/lisa"
   - title: "vericad checker implementation"
-    url: "https://github.com/signalgap9-del/vericad/blob/9d1de050c88f8138e5331b1d876b85dc928a1c69/vericad/verify.py"
+    url: "https://github.com/signalgap9-del/lisa/blob/9d1de050c88f8138e5331b1d876b85dc928a1c69/vericad/verify.py"
   - title: "vericad verifier tests"
-    url: "https://github.com/signalgap9-del/vericad/blob/9d1de050c88f8138e5331b1d876b85dc928a1c69/tests/test_verify.py"
+    url: "https://github.com/signalgap9-del/lisa/blob/9d1de050c88f8138e5331b1d876b85dc928a1c69/tests/test_verify.py"
   - title: "vericad reward boundary"
-    url: "https://github.com/signalgap9-del/vericad/blob/9d1de050c88f8138e5331b1d876b85dc928a1c69/vericad/reward.py"
+    url: "https://github.com/signalgap9-del/lisa/blob/9d1de050c88f8138e5331b1d876b85dc928a1c69/vericad/reward.py"
   - title: "CADAgentBench"
     url: "https://arxiv.org/abs/2612.06015"
 ---
 
 The CAD agent demo is convincing right up until you ask a harder question: *can the pin actually enter the hole?* A language model can emit build123d, CadQuery, or OpenSCAD code that produces a plausible rendering. But visual plausibility is not physical validity. Parts can overlap in volume, axes can miss each other by half a millimeter, a dimension can drift outside tolerance, or the final part can be impossible to insert along its own assembly path.
 
-Coding agents became useful because compilers and tests give them cheap, machine-checkable feedback. Physical engineering does not start with that oracle. [vericad](https://github.com/signalgap9-del/vericad) is my small, public attempt to build one: given a task specification and candidate CAD code, execute the geometry on a real CAD kernel, check explicit constraints, and return a structured verdict that an agent harness, evaluation gate, or RL environment can consume directly.
+Coding agents became useful because compilers and tests give them cheap, machine-checkable feedback. Physical engineering does not start with that oracle. [vericad](https://github.com/signalgap9-del/lisa) is my small, public attempt to build one: given a task specification and candidate CAD code, execute the geometry on a real CAD kernel, check explicit constraints, and return a structured verdict that an agent harness, evaluation gate, or RL environment can consume directly.
 
 **Artifact status.**  
-Repository: [github.com/signalgap9-del/vericad](https://github.com/signalgap9-del/vericad) (commit [`9d1de05`](https://github.com/signalgap9-del/vericad/tree/9d1de050c88f8138e5331b1d876b85dc928a1c69))  
+Repository: [github.com/signalgap9-del/lisa](https://github.com/signalgap9-del/lisa) (commit [`9d1de05`](https://github.com/signalgap9-del/lisa/tree/9d1de050c88f8138e5331b1d876b85dc928a1c69))  
 Validation at time of writing: `python tests/test_verify.py` → **9/9 verifier tests passed** locally on December 5, 2026.  
 Scope: early oracle core on a canonical peg-in-hole task. There are **no measured agent uplift, benchmark, or post-training results yet**.
 
