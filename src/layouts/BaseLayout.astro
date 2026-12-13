@@ -1,0 +1,45 @@
+---
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current = '' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, 'https://signalgap9-del.github.io').toString();
+const links = [
+  ['Research', '/research/'],
+  ['Writing', '/writing/'],
+  ['Artifacts', '/artifacts/'],
+  ['Experience', '/experience/'],
+  ['Resume', '/resume.html'],
+  ['About', '/about.html'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body>
+    <header class="site-top">
+      <div class="nav-inner">
+        <a class="brand" href="/"><strong>yunseop.im</strong> / research engineer</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          {links.map(([label, href]) => <a href={href} aria-current={current === label ? 'page' : undefined}>{label}</a>)}
+          <a href="mailto:signalgap9@gmail.com">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer>
+      <span>© 2026 Yunseop Im</span>
+      <span><a href="/">Home</a> · <a href="/research/">Research</a> · <a href="mailto:signalgap9@gmail.com">Contact</a></span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Program — Yunseop Im</title>
+  <meta name="description" content="Research program on verifiable LLM agent platforms, operational ontologies, machine-checkable feedback, and post-training for industrial AI.">
+  <link rel="canonical" href="https://signalgap9-del.github.io/research/">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-top">
+    <div class="nav-inner">
+      <a class="brand" href="../"><strong>yunseop.im</strong> / research engineer</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./" aria-current="page">Research</a>
+        <a href="../writing/">Writing</a>
+        <a href="../artifacts/">Artifacts</a>
+        <a href="../experience/">Experience</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../about.html">About</a>
+        <a href="mailto:signalgap9@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="kicker">Research program</p>
+      <h1>Verification-first agent systems for physical industry.</h1>
+      <p class="lede">The central question is not whether an LLM can produce a plausible answer. It is whether a complete system — harness, tools, ontology, verifier, evaluator, and post-training loop — can turn model behavior into checked engineering action.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="index">Position</div>
+        <div>
+          <h2>The model is not the system.</h2>
+          <p>Most agent failures are system failures: underspecified tools, missing provenance, weak state management, unverifiable output, no replay, no promotion gate, and no mechanism for turning failure into training signal. This program treats those seams as the research object.</p>
+          <p class="callout"><strong>Scope boundary:</strong> the industrial direction is equipment operations, manufacturing design software, and engineering workflows. It is not semiconductor device physics or materials research. Public independent artifacts use synthetic or open data only.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="agent-platforms">
+      <div class="section-head">
+        <div class="index">Thread 01</div>
+        <div>
+          <h2>Agent platforms and harnesses</h2>
+          <p>How should an agent execute long-running work inside real engineering software without losing state, provenance, or control?</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Research questions</h3>
+          <ul>
+            <li>Which parts of the harness should be deterministic infrastructure rather than model behavior?</li>
+            <li>How should durable execution, checkpointing, rollback, and compaction interact in multi-hour engineering tasks?</li>
+            <li>What tool contracts make CAD/PLM operations inspectable enough for verification and replay?</li>
+            <li>When does a multi-agent decomposition help, and when does it merely multiply uncontrolled state?</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Current evidence</h3>
+          <ul>
+            <li>Production engineering-agent platform for CAD/PLM workflows in my current role.</li>
+            <li><a href="https://github.com/signalgap9-del/practicum">practicum</a>: isolated execution, provider adapters, independent verification, and replayable evidence.</li>
+            <li><a href="../writing/agent-harnesses-rlvr-engineering.html">Agent harnesses are the real RLVR environment</a>.</li>
+            <li>LivePair: autonomous perception-to-action session architecture with production metering and isolation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="verification">
+      <div class="section-head">
+        <div class="index">Thread 02</div>
+        <div>
+          <h2>Verification, evaluation, and RLVR environments</h2>
+          <p>How can a system know whether an agent action is correct enough to execute, store as evidence, or use as training signal?</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Research questions</h3>
+          <ul>
+            <li>What belongs in a hard oracle, a soft rubric, a regression test, or a human review gate?</li>
+            <li>How should evidence bundles preserve enough state for replay without leaking private data?</li>
+            <li>Can pass^k and repair-loop metrics distinguish robust capability from lucky first-pass success?</li>
+            <li>Where are verifier rewards gameable, and what metadata is needed to detect reward hacking?</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Current evidence</h3>
+          <ul>
+            <li><a href="https://github.com/signalgap9-del/practicum">practicum</a>: independent oracles, replayable evidence, strict pass^k gates.</li>
+            <li><a href="https://github.com/signalgap9-del/vericad">vericad</a>: geometric validity checks as one oracle component, not the whole program.</li>
+            <li><a href="../writing/vericad-oracle-design.html">Verification oracle design for CAD-generating agents</a>.</li>
+            <li><a href="../writing/agent-architecture-evals.html">Agent architecture evaluation notes</a>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="post-training">
+      <div class="section-head">
+        <div class="index">Thread 03</div>
+        <div>
+          <h2>Post-training and data engines</h2>
+          <p>How do verified trajectories become model improvement rather than a pile of logs?</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Research questions</h3>
+          <ul>
+            <li>Which failures should become SFT examples, DPO correction pairs, or evaluation-only regressions?</li>
+            <li>How should trajectory filtering prevent plausible-but-wrong traces from contaminating training data?</li>
+            <li>What serving constraints matter for open-weight MoE models in customer-controlled or air-gapped environments?</li>
+            <li>How should training, evaluation, and promotion remain replayable across model versions?</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Current evidence</h3>
+          <ul>
+            <li>Production post-training infrastructure: verifier-filtered trajectories, TRL/PEFT SFT/QLoRA, DPO correction pairs, golden datasets, and pass^k gates.</li>
+            <li><a href="https://github.com/signalgap9-del/practicum">practicum</a>: evidence-to-dataset-to-promotion control-plane spine.</li>
+            <li><a href="../writing/rl-environments-data-engines.html">RL environments and data engines</a>.</li>
+            <li><a href="../writing/onprem-llm.html">On-premise LLM serving notes</a>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="ontology">
+      <div class="section-head">
+        <div class="index">Thread 04</div>
+        <div>
+          <h2>Operational ontologies for industrial AI</h2>
+          <p>How should objects, links, constraints, actions, provenance, and equipment context be represented so agents can retrieve and act with machine-checkable meaning?</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Research questions</h3>
+          <ul>
+            <li>Which ISA-95, IEC 62264, IOF, OPC UA, or AutomationML concepts are useful at the operations layer rather than as documentation vocabulary?</li>
+            <li>How should ontology constraints interact with solver checks, retrieval, and tool permissions?</li>
+            <li>What is the smallest operational knowledge graph that changes agent behavior measurably?</li>
+            <li>How can semiconductor-equipment operations be modeled without exposing customer or employer data?</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Current evidence</h3>
+          <ul>
+            <li>Hybrid retrieval with knowledge-graph grounding over engineering document corpora in production work.</li>
+            <li><a href="https://github.com/signalgap9-del/awesome-applied-ai-agents">awesome-applied-ai-agents</a>: industrial ontology research capture and machine-readable domain evidence.</li>
+            <li><a href="../writing/manufacturing-ai-agents-verification.html">Manufacturing agents need verification before autonomy</a>.</li>
+            <li>Planned practicum domain packs for equipment-operations contexts using synthetic fixtures.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="index">Method</div>
+        <div>
+          <h2>Claims have to survive inspection.</h2>
+          <p>The working method is consistent across research, production, and open source:</p>
+          <div class="grid-4">
+            <article class="card"><h3>Contract first</h3><p>Define the user-visible or machine-checkable contract before implementation.</p></article>
+            <article class="card"><h3>Independent check</h3><p>The solver or agent cannot mark its own work correct; verification is separate infrastructure.</p></article>
+            <article class="card"><h3>Replayable evidence</h3><p>Preserve enough artifacts and hashes to re-check claims without trusting the original model call.</p></article>
+            <article class="card"><h3>Limitations in public</h3><p>Separate measured results, implementation status, hypotheses, and non-claims in every artifact.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="index">Next milestones</div>
+        <div>
+          <h2>What would make the program stronger.</h2>
+          <p>These are concrete open directions, not broad aspirations:</p>
+          <ul>
+            <li>Fab-equipment operations domain pack in <a href="https://github.com/signalgap9-del/practicum">practicum</a> with ISA-95/SEMI-inspired synthetic fixtures, typed actions, and independent oracles.</li>
+            <li>Public measurement notes comparing harness variants under fixed tasks, fixed tools, and fixed evaluation gates.</li>
+            <li>Verifier-filtered post-training experiments on open-weight models with clear separation between wiring tests and model-quality claims.</li>
+            <li>Ontology-grounded retrieval evaluations that measure whether typed operational context reduces unsupported or unsafe agent actions.</li>
+          </ul>
+          <div class="link-strip"><a class="buttonlike" href="../artifacts/">Inspect artifacts</a><a class="buttonlike" href="../writing/">Read writing</a><a class="buttonlike" href="mailto:signalgap9@gmail.com">Discuss this work</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Yunseop Im</span>
+    <span><a href="../">Home</a> · <a href="../resume.html">Resume</a> · <a href="mailto:signalgap9@gmail.com">Contact</a></span>
+  </footer>
+</body>
+</html>

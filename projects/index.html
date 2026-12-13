@@ -1,78 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Projects: AI Agents, GraphRAG, Edge SaaS &amp; CI/CD | Yunseop Im</title>
-<meta name="description" content="Engineering case studies by Yunseop Im: real-time multimodal AI agent SaaS, graphrag-lab (GraphRAG retrieval), devin-harness (autonomous AI agent harness), production-starter, and FreightScaler.">
-<link rel="canonical" href="https://signalgap9-del.github.io/projects/">
-<meta property="og:site_name" content="Yunseop Im">
-<meta property="og:url" content="https://signalgap9-del.github.io/projects/">
-<meta property="og:title" content="Projects: AI Agents, GraphRAG &amp; Multi-Tenant SaaS | Yunseop Im">
-<meta property="og:description" content="Architecture case studies across real-time multimodal AI agents, GraphRAG retrieval, agent guardrails, and AWS/Cloudflare SaaS backends.">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "url": "https://signalgap9-del.github.io/projects/",
-  "name": "Engineering Case Studies by Yunseop Im",
-  "author": { "@id": "https://signalgap9-del.github.io/#person", "@type": "Person", "name": "Yunseop Im" }
-}
-</script>
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-         line-height:1.7; color:#1a1a1a; max-width:840px; margin:0 auto; padding:48px 24px 80px; background:#fafafa; }
-  h1 { font-size:2em; letter-spacing:-0.02em; }
-  .back { display:inline-block; margin-bottom:24px; font-size:0.88em; color:#666; }
-  .item { background:#fff; border:1px solid #e5e5e5; border-radius:10px; padding:20px 24px; margin-bottom:16px; }
-  .item .head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:baseline; }
-  .item h2 { font-size:1.1em; }
-  .item .date { font-size:0.8em; color:#888; font-family:ui-monospace,monospace; }
-  .item p { font-size:0.92em; color:#444; margin-top:8px; }
-  .tags { margin-top:10px; }
-  .tag { display:inline-block; background:#f0f0f0; border-radius:5px; padding:2px 9px;
-         font-size:0.75em; color:#555; margin:0 5px 4px 0; }
-  a { color:#1565c0; text-decoration:none; }
-  a:hover { text-decoration:underline; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Studies — Yunseop Im</title>
+  <meta name="description" content="Production and open-source case studies by Yunseop Im across agent platforms, retrieval, verification, and operational software.">
+  <link rel="canonical" href="https://signalgap9-del.github.io/projects/">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<a class="back" href="/">← Yunseop Im</a>
-<h1>Engineering Projects &amp; Case Studies</h1>
-<p style="color:#666; font-size:0.92em; margin:8px 0 28px;">Production systems and open-source repositories: architecture, trade-offs, and verification.</p>
+  <header class="site-top">
+    <div class="nav-inner">
+      <a class="brand" href="../"><strong>yunseop.im</strong> / research engineer</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../research/">Research</a>
+        <a href="../writing/">Writing</a>
+        <a href="../artifacts/">Artifacts</a>
+        <a href="../experience/">Experience</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../about.html">About</a>
+        <a href="mailto:signalgap9@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<div class="item">
-  <div class="head"><h2><a href="/projects/ai-copilot-saas.html">AI copilot SaaS — real-time multimodal assistant</a></h2><span class="date">Sep 2026 – Present</span></div>
-  <p>Production multi-tenant AI SaaS I designed, built, and operate — split-agent loop (video perception + tool-using agent), Cloudflare Workers/Durable Objects edge runtime, per-tenant isolation, usage metering, multi-provider billing. In production (stealth).</p>
-  <div class="tags"><span class="tag">TypeScript</span><span class="tag">Cloudflare Workers</span><span class="tag">Durable Objects</span><span class="tag">multi-tenant SaaS</span><span class="tag">LLM</span><span class="tag">production</span></div>
-</div>
+  <main>
+    <section class="page-hero">
+      <p class="kicker">Case studies</p>
+      <h1>Detailed system reports.</h1>
+      <p class="lede">These are longer case studies behind the artifact index. The canonical inventory lives in <a href="../artifacts/">Artifacts</a>; this section keeps implementation detail, operational trade-offs, and failure boundaries.</p>
+    </section>
 
-<div class="item">
-  <div class="head"><h2><a href="/projects/graphrag-lab.html">graphrag-lab — GraphRAG retrieval experiments</a></h2><span class="date">2026</span></div>
-  <p>Knowledge-graph-grounded retrieval in pure Python stdlib — hybrid BM25 + 1-hop graph expansion, runnable demo with tests. A clean-room study of how structure improves retrieval. <a href="https://github.com/signalgap9-del/graphrag-lab">GitHub ↗</a></p>
-  <div class="tags"><span class="tag">Python</span><span class="tag">GraphRAG</span><span class="tag">BM25</span><span class="tag">SQLite</span><span class="tag">information retrieval</span><span class="tag">open source</span></div>
-</div>
+    <section class="section">
+      <div class="evidence-list">
+        <article class="evidence-item">
+          <div class="kind">Independent product</div>
+          <div>
+            <h3><a href="ai-copilot-saas.html">LivePair — autonomous video-input agent system</a></h3>
+            <p>Split perception/action architecture, Cloudflare Workers and Durable Objects session authority, tenant-isolated knowledge access, MCP tools, usage metering, payment reconciliation, and deployment gates.</p>
+            <div class="meta-row"><span>TypeScript</span><span>Cloudflare Workers</span><span>Durable Objects</span><span>MCP</span><span>multi-tenant SaaS</span></div>
+          </div>
+        </article>
 
-<div class="item">
-  <div class="head"><h2><a href="/projects/devin-harness.html">devin-harness — operating system for agentic repos</a></h2><span class="date">2026</span></div>
-  <p>Lifecycle hooks, deterministic guards, action ledger, typed LLM review gates, and a dispatch contract — the harness I built for running autonomous coding agents safely in production. <a href="https://github.com/signalgap9-del/devin-harness">GitHub ↗</a> · <a href="/writing/agent-architecture-evals.html">Agent architecture &amp; evals →</a></p>
-  <div class="tags"><span class="tag">AI agents</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">guardrails</span><span class="tag">LLM evaluation</span><span class="tag">open source · MIT</span></div>
-</div>
+        <article class="evidence-item">
+          <div class="kind">Open source</div>
+          <div>
+            <h3><a href="devin-harness.html">devin-harness — operating layer for agentic repositories</a></h3>
+            <p>Lifecycle hooks, deterministic guards, action ledger, typed review gates, and dispatch contracts for autonomous coding-agent work in real repositories.</p>
+            <div class="meta-row"><span>agent operations</span><span>guards</span><span>review gates</span><span>MIT</span></div>
+          </div>
+        </article>
 
-<div class="item">
-  <div class="head"><h2><a href="/projects/production-starter.html">production-starter — supply-chain hardened service template</a></h2><span class="date">2026</span></div>
-  <p>Drop-in GitHub repository scaffolding for production services: SHA-pinned Actions, SLSA build provenance, OpenSSF Scorecard, CodeQL, TruffleHog secret scanning, Playwright smoke E2E, UK GDS operating standards, and ADR workflows. <a href="https://github.com/signalgap9-del/production-starter">GitHub ↗</a></p>
-  <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">SLSA</span><span class="tag">OpenSSF Scorecard</span><span class="tag">CodeQL</span><span class="tag">Playwright</span><span class="tag">SRE · MIT</span></div>
-</div>
+        <article class="evidence-item">
+          <div class="kind">Open source experiment</div>
+          <div>
+            <h3><a href="graphrag-lab.html">graphrag-lab — graph-grounded retrieval experiments</a></h3>
+            <p>Hybrid BM25 and graph expansion in dependency-light Python/SQLite, with tests and explicit boundaries around what the experiment verifies.</p>
+            <div class="meta-row"><span>Python</span><span>GraphRAG</span><span>BM25</span><span>SQLite</span></div>
+          </div>
+        </article>
 
-<div class="item">
-  <div class="head"><h2><a href="/projects/freightscaler.html">FreightScaler — real-time freight risk SaaS</a></h2><span class="date">2025–2026</span></div>
-  <p>Full-stack SaaS ranking freight routes by live weather risk — React/TypeScript frontend, AWS serverless backend, OR-Tools optimization, multi-tenant billing boundaries, 24 ADRs, live deployment. <a href="https://github.com/signalgap9-del/peachtree-dispatch">GitHub ↗</a> · <a href="/writing/freightscaler.html">Architecture writeup →</a></p>
-  <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">AWS</span><span class="tag">Lambda</span><span class="tag">DynamoDB</span><span class="tag">OR-Tools</span><span class="tag">SaaS</span><span class="tag">Terraform</span></div>
-</div>
+        <article class="evidence-item">
+          <div class="kind">Open source template</div>
+          <div>
+            <h3><a href="production-starter.html">production-starter — hardened service scaffolding</a></h3>
+            <p>SHA-pinned CI, SLSA build provenance, OpenSSF Scorecard, CodeQL, secret scanning, Playwright E2E, and ADR workflows for production services.</p>
+            <div class="meta-row"><span>GitHub Actions</span><span>SLSA</span><span>CodeQL</span><span>Playwright</span></div>
+          </div>
+        </article>
 
+        <article class="evidence-item">
+          <div class="kind">Independent system</div>
+          <div>
+            <h3><a href="freightscaler.html">FreightScaler — freight risk intelligence system</a></h3>
+            <p>React/TypeScript frontend, AWS serverless backend, OR-Tools optimization, weather-risk explanations, idempotency boundaries, Terraform, and architecture decision records.</p>
+            <div class="meta-row"><span>AWS</span><span>OR-Tools</span><span>Terraform</span><span>24 ADRs</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="index">Canonical inventory</div>
+        <div>
+          <h2>For the complete research-artifact map, use Artifacts.</h2>
+          <p><a href="../artifacts/">Artifacts</a> includes practicum, awesome-applied-ai-agents, vericad, upstream NVSentinel contributions, patent context, and the role each object plays in the larger research program.</p>
+          <div class="link-strip"><a class="buttonlike" href="../artifacts/">Open artifacts</a><a class="buttonlike" href="../research/">Open research program</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Yunseop Im</span>
+    <span><a href="../">Home</a> · <a href="../artifacts/">Artifacts</a> · <a href="mailto:signalgap9@gmail.com">Contact</a></span>
+  </footer>
 </body>
 </html>

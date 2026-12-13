@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Real-Time Multimodal AI Agent SaaS Case Study | Yunseop Im</title>
+<title>LivePair — Autonomous Video-Input Agent System | Yunseop Im</title>
 <meta name="description" content="Case study of a production multi-tenant real-time multimodal AI agent SaaS: split-agent loop, Cloudflare Workers and Durable Objects edge runtime, MCP server, per-tenant RAG isolation, and idempotent multi-provider billing.">
 <link rel="canonical" href="https://signalgap9-del.github.io/projects/ai-copilot-saas.html">
 <meta property="og:site_name" content="Yunseop Im">
 <meta property="og:url" content="https://signalgap9-del.github.io/projects/ai-copilot-saas.html">
-<meta property="og:title" content="Real-Time Multimodal AI Agent SaaS Case Study | Yunseop Im">
+<meta property="og:title" content="LivePair — Autonomous Video-Input Agent System | Yunseop Im">
 <meta property="og:description" content="Split-agent loop, Cloudflare Workers + Durable Objects, MCP tool server, per-tenant RAG, and atomic credit ledgers.">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary">
@@ -16,7 +16,7 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Real-Time Multimodal AI Agent SaaS: Architecture Case Study",
+  "headline": "LivePair: Autonomous Video-Input Agent System Architecture",
   "description": "Production multi-tenant real-time multimodal AI agent SaaS built on Cloudflare Workers and Durable Objects with MCP tool execution, per-tenant RAG isolation, and idempotent billing.",
   "url": "https://signalgap9-del.github.io/projects/ai-copilot-saas.html",
   "author": { "@id": "https://signalgap9-del.github.io/#person", "@type": "Person", "name": "Yunseop Im", "url": "https://signalgap9-del.github.io/" },
@@ -42,11 +42,16 @@
   a { color:#1565c0; }
   .back { display:inline-block; margin-bottom:24px; font-size:0.88em; color:#666; }
   .cta { margin-top:40px; padding:18px 22px; background:#fff; border:1px solid #e0e0e0; border-radius:10px; font-size:0.92em; }
+
+  .backnav { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:24px; font-size:0.82em; color:#666; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .backnav a { color:#666; text-decoration:none; }
+  .backnav a:hover { color:#111; text-decoration:underline; }
+  .backnav .sep { color:#aaa; }
 </style>
 </head>
 <body>
-<a class="back" href="/projects/">← All projects</a>
-<h1>AI copilot SaaS — real-time multimodal assistant</h1>
+<div class="backnav"><a href="/">Home</a><span class="sep">/</span><a href="/projects/">Case studies</a><span class="sep">·</span><a href="/artifacts/">Artifacts</a><span class="sep">·</span><a href="/research/">Research</a><span class="sep">·</span><a href="/experience/">Experience</a><span class="sep">·</span><a href="/resume.html">Resume</a></div>
+<h1>LivePair — autonomous video-input agent system</h1>
 <p class="meta">Yunseop Im · Sep 2026 – Present · independent product — live in production</p>
 <div class="tags">
   <span class="tag">TypeScript</span><span class="tag">Cloudflare Workers</span><span class="tag">Durable Objects</span>
@@ -54,7 +59,7 @@
 </div>
 
 <h2>The product</h2>
-<p>An independent AI startup in production (stealth): a real-time copilot that watches your screen and talks back — live
+<p>LivePair is an independent product in production: a real-time copilot that watches your screen and talks back — live
 multimodal sessions where a model sees rolling video of what you're doing while an
 agent session owns the tools and maintains persistent cognitive state. I designed, built, and operate it solo across product,
 backend, edge infrastructure, billing, and operations.</p>
@@ -94,7 +99,7 @@ backend, edge infrastructure, billing, and operations.</p>
   from LiteLLM's published rate table (the cost_calculator pattern) stages a
   <code>usage_event</code> row per call into OpenMeter + BigQuery: cost,
   latency, and token spend per user per session — which is what made the
-  $12→$8/session optimization measurable instead of vibes.</li>
+  $12→$8/session optimization measurable rather than anecdotal.</li>
   <li><strong>Deploy safety</strong> — a 12-step predeploy gate (diff scan for
   forbidden patterns, prod-truth checks on D1 tables and Durable Object migration
   monotonicity, typecheck, real <code>wrangler dev</code> boot of the built worker,
@@ -113,7 +118,7 @@ server-side metadata filters) for when user count outgrows per-user stores. Thes
 are written down in the repo's design docs, not hidden.</p>
 
 <div class="cta">
-<strong>Live product:</strong> in production (stealth) ·
+<strong>LivePair:</strong> independent product in production ·
 <a href="/writing/multimodal-agent-architecture.html">Full architecture teardown →</a> ·
 <a href="/">profile</a> ·
 <a href="https://www.linkedin.com/in/yunseop-im-207a7215a/">LinkedIn</a>

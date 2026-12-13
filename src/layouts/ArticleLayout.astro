@@ -1,0 +1,37 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/article.css';
+
+const { entry } = Astro.props;
+const { title, description, pubDate, updatedDate, kind, evidence, topics, abstract, limitations, references } = entry.data;
+const date = pubDate.toISOString().slice(0, 10);
+---
+<BaseLayout title={`${title} | Yunseop Im`} description={description} current="Writing">
+  <main class="article-shell">
+    <div class="backnav">
+      <a href="/">Home</a><span>/</span><a href="/writing/">Writing</a><span>·</span><a href="/research/">Research</a><span>·</span><a href="/artifacts/">Artifacts</a><span>·</span><a href="/experience/">Experience</a>
+    </div>
+    <article>
+      <h1>{title}</h1>
+      <p class="article-meta">
+        Yunseop Im · Research Engineer · {date}{updatedDate && ` · updated ${updatedDate.toISOString().slice(0, 10)}`} · {kind}
+      </p>
+      <div class="abstract">
+        <div class="label">Abstract</div>
+        <p>{abstract}</p>
+        <p class="article-meta">Evidence: {evidence.join(' · ')}<br />Topics: {topics.join(' · ')}</p>
+      </div>
+      <div class="article-body">
+        <slot />
+      </div>
+      <section class="article-block" id="limitations">
+        <h2>Limitations</h2>
+        <ul>{limitations.map((item) => <li>{item}</li>)}</ul>
+      </section>
+      <section class="article-block" id="references">
+        <h2>References</h2>
+        <ul>{references.map((ref) => <li><a href={ref.url}>{ref.title}</a></li>)}</ul>
+      </section>
+    </article>
+  </main>
+</BaseLayout>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artifacts — Yunseop Im</title>
+  <meta name="description" content="Public artifacts by Yunseop Im: agent control planes, verification infrastructure, research maps, production systems, and upstream open-source contributions.">
+  <link rel="canonical" href="https://signalgap9-del.github.io/artifacts/">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-top">
+    <div class="nav-inner">
+      <a class="brand" href="../"><strong>yunseop.im</strong> / research engineer</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../research/">Research</a>
+        <a href="../writing/">Writing</a>
+        <a href="./" aria-current="page">Artifacts</a>
+        <a href="../experience/">Experience</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../about.html">About</a>
+        <a href="mailto:signalgap9@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="kicker">Artifacts</p>
+      <h1>Public evidence, organized by function.</h1>
+      <p class="lede">The portfolio is not a list of repos. Each artifact plays a role in the larger system: agent execution, independent verification, research capture, production operations, or reproducible infrastructure.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="index">01 / Core research infrastructure</div>
+        <div>
+          <h2>The integrated agent-verification stack.</h2>
+          <p>These artifacts carry the main research program. They are deliberately consolidated rather than scattered across disconnected demos.</p>
+        </div>
+      </div>
+      <div class="evidence-list">
+        <article class="evidence-item">
+          <div class="kind">Control plane · primary artifact</div>
+          <div>
+            <h3><a href="https://github.com/signalgap9-del/practicum">practicum</a></h3>
+            <p>Offline-first control plane for domain-specialized agents. Domain packs define executable tasks and independent oracles; agent adapters run in isolated workspaces; evidence bundles make outcomes inspectable and replayable; verifier-filtered trajectories feed SFT/QLoRA/DPO and strict pass^k promotion gates.</p>
+            <div class="meta-row"><span>status: alpha v0.1 local slice</span><span>Python</span><span>replayable evidence</span><span>post-training control plane</span></div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="kind">Research commons</div>
+          <div>
+            <h3><a href="https://github.com/signalgap9-del/awesome-applied-ai-agents">awesome-applied-ai-agents</a></h3>
+            <p>Maintained evidence map of the applied agent stack: harnesses, MCP, post-training, RL/RLVR, evaluation, retrieval, inference serving, engineering oracles, operational ontologies, and domain-specific systems. Includes structured JSON, export pipelines, validation, and the Applied AI Engineering Observatory.</p>
+            <div class="meta-row"><span>evidence-first curation</span><span>machine-readable data</span><span>ontology research capture</span></div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="kind">Repository operating layer</div>
+          <div>
+            <h3><a href="https://github.com/signalgap9-del/devin-harness">devin-harness</a></h3>
+            <p>Operating layer for agentic repositories: deterministic pre-tool guards, lifecycle hooks, typed review gates, action ledgers, agent dispatch contracts, and a production engineering pattern corpus. Useful as evidence for agent governance and repository-scale execution control.</p>
+            <div class="meta-row"><span>agent operations</span><span>guards</span><span>typed review gates</span><span>MIT</span></div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="kind">Verification component</div>
+          <div>
+            <h3><a href="https://github.com/signalgap9-del/vericad">vericad</a></h3>
+            <p>Machine-checkable physical-validity oracle for CAD-generating agents: interference, coaxiality, clearance, dimension, and insertion checks on a real CAD kernel. Important as a verification component and RLVR experiment substrate — not as the center of the research identity.</p>
+            <div class="meta-row"><span>Python</span><span>CAD kernel</span><span>structured verdicts</span><span>bounded RLVR reward substrate</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="index">02 / Production systems</div>
+        <div>
+          <h2>Evidence that the work survives production constraints.</h2>
+          <p>Research credibility depends on operational judgment: isolation, metering, rollback, deployment gates, cost control, and explicit failure handling.</p>
+        </div>
+      </div>
+      <div class="evidence-list">
+        <article class="evidence-item">
+          <div class="kind">Current role · employer unnamed</div>
+          <div>
+            <h3>Engineering-agent platform for manufacturing design software</h3>
+            <p>Production platform work as Lead AI Engineer at an AI startup: coding-agent-class execution loops adapted to CAD/PLM workflows, durable orchestration, MCP tool surfaces, solver verification gates, proprietary PLM integration, trace capture, evaluation, post-training infrastructure, and customer-controlled model serving. Public details are limited deliberately.</p>
+            <div class="meta-row"><span>Lead AI Engineer</span><span>CAD / PLM</span><span>agent platform</span><span>verification and deployment gates</span></div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="kind">Independent product</div>
+          <div>
+            <h3><a href="../projects/ai-copilot-saas.html">LivePair</a></h3>
+            <p>Autonomous video-input agent system: continuous screen/audio perception, separate agent session for tools and user-facing action, tenant-isolated knowledge access, usage metering, payment reconciliation, and Cloudflare Workers/Durable Objects production architecture. Built and operated independently.</p>
+            <div class="meta-row"><span>autonomous agent system</span><span>multi-tenant SaaS</span><span>MCP</span><span>usage metering</span></div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="kind">Independent system</div>
+          <div>
+            <h3><a href="https://github.com/signalgap9-del/peachtree-dispatch">FreightScaler</a></h3>
+            <p>Multi-tenant freight-risk intelligence system with React/TypeScript frontend, AWS serverless backend, OR-Tools optimization, weather-risk explanations, idempotency boundaries, Terraform, CI/CD, and architecture decision records.</p>
+            <div class="meta-row"><span>serverless</span><span>optimization</span><span>Terraform</span><span>24 ADRs</span></div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="kind">Published patent application</div>
+          <div>
+            <h3><a href="https://patents.google.com/patent/US20260212314A1">US20260212314A1</a></h3>
+            <p>Published application on bounded-time freight-network simulation. Relevant here as evidence of formalizing operational systems and simulation boundaries, not as a substitute for engineering evidence.</p>
+            <div class="meta-row"><span>simulation</span><span>operations research</span><span>published application</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="index">03 / Upstream open-source contribution</div>
+        <div>
+          <h2>Small contributions, but real merged correctness work.</h2>
+          <p>Upstream contribution matters when it shows careful reading of production systems rather than badge collecting.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card dark">
+          <span class="tag">NVIDIA/NVSentinel · merged</span>
+          <h3><a href="https://github.com/NVIDIA/NVSentinel/pull/1533">#1533 — seek to boot start instead of tail after reboot</a></h3>
+          <p>Fixed a correctness bug in the syslog health monitor: after reboot, the monitor previously sought to the journal tail and could permanently skip GPU XID events emitted between boot and monitor startup. The fix seeks the start of the current boot journal with an explicit boot filter and includes tests across monitor abstractions.</p>
+        </article>
+        <article class="card">
+          <span class="tag">NVIDIA/NVSentinel · merged</span>
+          <h3><a href="https://github.com/NVIDIA/NVSentinel/pull/1535">#1535 — HealthEvent data model reference</a></h3>
+          <p>Consolidated the protobuf event contract used across the fault-detection and remediation pipeline: field semantics, remediation routing, processing strategy enforcement, overrides, and lifecycle. This is operational-interface documentation for a distributed system.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="index">04 / Supporting experiments</div>
+        <div>
+          <h2>Smaller artifacts with explicit scope.</h2>
+          <p>These are supporting evidence. They are useful because their boundaries are narrow and inspectable.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">Retrieval experiment</span>
+          <h3><a href="https://github.com/signalgap9-del/graphrag-lab">graphrag-lab</a></h3>
+          <p>Dependency-light GraphRAG experiment in Python and SQLite: hybrid retrieval, graph expansion, tests, and explicit notes separating verified behavior from prototype limits.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Infrastructure template</span>
+          <h3><a href="https://github.com/signalgap9-del/production-starter">production-starter</a></h3>
+          <p>Supply-chain-hardened service starter with pinned GitHub Actions, SLSA provenance, OpenSSF Scorecard, CodeQL, secret scanning, Playwright E2E, and ADR/intent workflows.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Writing index</span>
+          <h3><a href="../writing/">Research writing</a></h3>
+          <p>Publication-style notes connect the artifacts to claims, prior art, measured evidence, and limitations. The writing is part of the engineering record, not separate marketing.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Yunseop Im</span>
+    <span><a href="../">Home</a> · <a href="../research/">Research</a> · <a href="mailto:signalgap9@gmail.com">Contact</a></span>
+  </footer>
+</body>
+</html>

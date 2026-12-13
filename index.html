@@ -1,179 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yunseop Im — Applied AI Research</title>
-<meta name="description" content="Yunseop Im — independent applied AI researcher and lead AI engineer. Verifiable agent systems, post-training, operational ontologies. M.S. CS (AI), Georgia Institute of Technology.">
-<style>
-  :root { --ink:#111; --sub:#555; --line:#e3e3e3; --accent:#1a44c8; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:#fff; line-height:1.65; }
-  .wrap { max-width:780px; margin:0 auto; padding:0 28px; }
-  nav { display:flex; justify-content:space-between; align-items:baseline; padding:34px 0 22px; border-bottom:1px solid var(--line); font-family:-apple-system,'Segoe UI',sans-serif; }
-  nav .who { font-weight:600; font-size:1.02rem; letter-spacing:.01em; }
-  nav .links a { margin-left:22px; color:var(--sub); text-decoration:none; font-size:.86rem; }
-  nav .links a:hover { color:var(--ink); }
-  header.hero { padding:88px 0 64px; border-bottom:1px solid var(--line); }
-  h1 { font-size:2.7rem; font-weight:400; letter-spacing:-.015em; line-height:1.15; }
-  .hero p.mission { margin-top:26px; font-size:1.22rem; color:#333; max-width:640px; }
-  .hero .facts { margin-top:30px; font-family:-apple-system,'Segoe UI',sans-serif; font-size:.85rem; color:var(--sub); }
-  .hero .facts span { margin-right:26px; }
-  section { padding:56px 0 8px; }
-  h2 { font-family:-apple-system,'Segoe UI',sans-serif; font-size:.8rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--sub); margin-bottom:30px; }
-  .theme { margin-bottom:34px; }
-  .theme h3 { font-size:1.18rem; font-weight:400; margin-bottom:7px; }
-  .theme p { color:#333; font-size:.99rem; max-width:660px; }
-  .pub { display:block; text-decoration:none; color:inherit; padding:20px 0; border-top:1px solid var(--line); }
-  .pub:first-of-type { border-top:none; }
-  .pub .meta { font-family:-apple-system,'Segoe UI',sans-serif; font-size:.76rem; color:var(--sub); letter-spacing:.05em; }
-  .pub h3 { font-size:1.08rem; font-weight:400; margin:5px 0 4px; color:var(--ink); }
-  .pub:hover h3 { color:var(--accent); }
-  .pub p { font-size:.9rem; color:var(--sub); }
-  .artifact { padding:16px 0; border-top:1px solid var(--line); }
-  .artifact:first-of-type { border-top:none; }
-  .artifact a { color:var(--ink); font-size:1.02rem; text-decoration:none; border-bottom:1px solid var(--line); }
-  .artifact a:hover { color:var(--accent); border-color:var(--accent); }
-  .artifact p { font-size:.92rem; color:#444; margin-top:4px; }
-  .role-block { font-size:.97rem; color:#333; max-width:680px; }
-  .role-block .org { font-family:-apple-system,'Segoe UI',sans-serif; font-size:.8rem; color:var(--sub); margin-bottom:6px; }
-  .role-block h3 { font-size:1.08rem; font-weight:400; margin-bottom:8px; }
-  .role-block { margin-bottom:34px; }
-  footer { margin-top:70px; padding:34px 0 50px; border-top:1px solid var(--line); font-size:.92rem; color:var(--sub); font-family:-apple-system,'Segoe UI',sans-serif; }
-  footer a { color:var(--sub); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yunseop Im — Research Engineer, Verifiable Agent Systems</title>
+  <meta name="description" content="Yunseop Im is a research engineer building verifiable LLM agent platforms, post-training infrastructure, and operational ontologies for industrial AI.">
+  <link rel="canonical" href="https://signalgap9-del.github.io/">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yunseop Im",
+    "url": "https://signalgap9-del.github.io/",
+    "jobTitle": "Research Engineer",
+    "email": "mailto:signalgap9@gmail.com",
+    "sameAs": [
+      "https://github.com/signalgap9-del",
+      "https://www.linkedin.com/in/yunseop-im-207a7215a/"
+    ],
+    "knowsAbout": [
+      "LLM agents",
+      "machine learning",
+      "deep learning",
+      "reinforcement learning",
+      "agent harnesses",
+      "reinforcement learning from verifiable rewards",
+      "post-training",
+      "operational ontologies",
+      "industrial AI",
+      "CAD and PLM systems"
+    ]
+  }
+  </script>
 </head>
 <body>
-<div class="wrap">
+  <header class="site-top">
+    <div class="nav-inner">
+      <a class="brand" href="/"><strong>yunseop.im</strong> / research engineer</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="research/">Research</a>
+        <a href="writing/">Writing</a>
+        <a href="artifacts/">Artifacts</a>
+        <a href="experience/">Experience</a>
+        <a href="resume.html">Resume</a>
+        <a href="about.html">About</a>
+        <a href="mailto:signalgap9@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<nav>
-  <span class="who">Yunseop Im</span>
-  <span class="links">
-    <a href="#research">Research</a>
-    <a href="#writing">Writing</a>
-    <a href="#artifacts">Artifacts</a>
-    <a href="#work">Work</a>
-    <a href="mailto:signalgap9@gmail.com">Contact</a>
-  </span>
-</nav>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="kicker">Verifiable agents · post-training · industrial AI</p>
+        <h1>Dependable LLM agents for physical industry.</h1>
+        <p class="lede">I am Yunseop Im, a research engineer building the systems that make agent behavior measurable: execution harnesses for real engineering software, ontology- and solver-backed verification, evaluation infrastructure, and post-training loops that convert verified traces into model improvement.</p>
+        <div class="link-strip" aria-label="Primary actions">
+          <a class="buttonlike" href="mailto:signalgap9@gmail.com">signalgap9@gmail.com</a>
+          <a class="buttonlike" href="https://github.com/signalgap9-del">GitHub</a>
+          <a class="buttonlike" href="https://www.linkedin.com/in/yunseop-im-207a7215a/">LinkedIn</a>
+          <a class="buttonlike" href="resume.html">Resume</a>
+        </div>
+      </div>
+      <aside class="contact-card" aria-label="Current position">
+        <div class="label">Now</div>
+        <h3>Lead AI Engineer at an AI startup building manufacturing design software.</h3>
+        <p>I own the production agent platform: multi-step execution loops, durable workflow orchestration, MCP tool surfaces, CAD/PLM integration, solver verification gates, trace capture, evaluation, and customer-controlled model serving.</p>
+        <div class="contact-links">
+          <span>Seoul, South Korea</span>
+          <span>Open to EU / UK / US research-engineering roles</span>
+          <span>English writing · public artifacts are reproducible</span>
+        </div>
+        <p class="rule-note"><strong>Boundary:</strong> employer and customer details stay private. Independent research uses synthetic or open data only.</p>
+      </aside>
+    </section>
 
-<header class="hero">
-  <h1>Dependable AI agents,<br>verified by construction.</h1>
-  <p class="mission">I am an applied AI engineer and independent researcher. I build the machinery that makes agents measurable — harnesses, machine-checkable verification, post-training with verifiable rewards — and I study what happens when that machinery meets physical industry.</p>
-  <div class="facts">
-    <span>M.S. CS (AI), Georgia Institute of Technology</span>
-    <span>Netherlands orientation-year visa — no sponsorship required</span>
-    <span>Open to EU · UK · US</span>
-  </div>
-</header>
+    <section class="section" id="program">
+      <div class="section-head">
+        <div class="index">01 / Research program</div>
+        <div>
+          <h2>From plausible output to checked engineering action.</h2>
+          <p>The program treats the model as one component inside a larger verification system. The work spans LLM systems, machine learning and deep learning evaluation, reinforcement-style post-training, operational ontologies, and industrial software — not as separate interests, but as one pipeline for dependable agent behavior.</p>
+        </div>
+      </div>
+      <div class="grid-4">
+        <article class="card">
+          <span class="tag">Agent platforms</span>
+          <h3>Harnesses that operate real software</h3>
+          <p>Execution loops, tool contracts, durable orchestration, context compaction, checkpointing, rollback, and trace capture for agents that act inside CAD, PLM, infrastructure, and operations systems.</p>
+          <p><a href="writing/agent-harnesses-rlvr-engineering.html">Harness architecture</a> · <a href="research/#agent-platforms">Research thread</a></p>
+        </article>
+        <article class="card">
+          <span class="tag">Verification</span>
+          <h3>Machine-checkable feedback</h3>
+          <p>Independent oracles, solver checks, schema constraints, pass^k gates, and evidence bundles that separate a plausible answer from a checked engineering action.</p>
+          <p><a href="writing/vericad-oracle-design.html">Oracle design</a> · <a href="research/#verification">Research thread</a></p>
+        </article>
+        <article class="card">
+          <span class="tag">Post-training</span>
+          <h3>Verified traces as training signal</h3>
+          <p>SFT/QLoRA/DPO pipelines, verifier-filtered trajectory datasets, correction pairs, replayable evaluation, and serving constraints for open-weight models in controlled environments.</p>
+          <p><a href="writing/rl-environments-data-engines.html">Data engines</a> · <a href="research/#post-training">Research thread</a></p>
+        </article>
+        <article class="card">
+          <span class="tag">Industrial ontology</span>
+          <h3>Operational context for agents</h3>
+          <p>Typed objects, links, actions, constraints, and provenance for manufacturing operations — including independent research toward semiconductor equipment operations, not device or materials research.</p>
+          <p><a href="writing/manufacturing-ai-agents-verification.html">Manufacturing agents</a> · <a href="research/#ontology">Research thread</a></p>
+        </article>
+      </div>
+    </section>
 
-<section id="research">
-  <h2>Research program</h2>
+    <section class="section" id="evidence">
+      <div class="section-head">
+        <div class="index">02 / Evidence</div>
+        <div>
+          <h2>Selected artifacts and contributions.</h2>
+          <p>These are the public objects behind the claims: integrated repositories, production systems, merged upstream work, and writing with explicit limitations. Verification is treated as part of the artifact, not as marketing copy around it.</p>
+        </div>
+      </div>
+      <div class="evidence-list">
+        <article class="evidence-item">
+          <div class="kind">Open source / control plane</div>
+          <div>
+            <h3><a href="https://github.com/signalgap9-del/practicum">practicum</a></h3>
+            <p>Vendor-neutral control plane for domain-specialized agents: domain packs, isolated execution, independent oracles, replayable evidence bundles, verifier-filtered datasets, SFT/QLoRA/DPO training, vLLM serving, and strict pass^k promotion gates. This is the integrated home for the agent, verification, ontology, and post-training program.</p>
+            <div class="meta-row"><span>Python</span><span>offline-first</span><span>evidence replay</span><span>post-training loop</span></div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="kind">Production platform / current role</div>
+          <div>
+            <h3>Engineering-agent platform for manufacturing design software</h3>
+            <p>Production work on a coding-agent-class platform for CAD/PLM workflows: durable multi-step execution, MCP tool orchestration, context management, solver verification, proprietary PLM integration, evaluation gates, and customer-controlled deployment. Employer and customer details are intentionally omitted; the public research artifacts use synthetic data.</p>
+            <div class="meta-row"><span>Lead AI Engineer</span><span>CAD / PLM</span><span>MCP</span><span>verification gates</span></div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="kind">Independent product</div>
+          <div>
+            <h3><a href="projects/ai-copilot-saas.html">LivePair</a></h3>
+            <p>Autonomous video-input agent system with continuous perception, tool-using sessions, tenant-isolated knowledge access, usage metering, payment reconciliation, and production deployment controls. It is evidence for end-to-end system ownership rather than a research centerpiece.</p>
+            <div class="meta-row"><span>Cloudflare Workers</span><span>Durable Objects</span><span>multi-tenant RAG</span><span>12-tool MCP server</span></div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="kind">Upstream contribution</div>
+          <div>
+            <h3><a href="https://github.com/NVIDIA/NVSentinel/pull/1533">NVIDIA/NVSentinel #1533</a> and <a href="https://github.com/NVIDIA/NVSentinel/pull/1535">#1535</a></h3>
+            <p>Merged a reboot-path correctness fix in the syslog health monitor — preserving GPU XID events emitted between boot and monitor startup — and authored the consolidated HealthEvent data-model reference for the fault-detection pipeline. The first contribution is distributed-systems correctness work; the second makes an operational event contract inspectable.</p>
+            <div class="meta-row"><span>Go</span><span>Kubernetes</span><span>journald</span><span>fault remediation pipeline</span></div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="kind">Research commons</div>
+          <div>
+            <h3><a href="https://github.com/signalgap9-del/awesome-applied-ai-agents">awesome-applied-ai-agents</a></h3>
+            <p>A maintained map of the applied agent stack: harnesses, MCP, post-training, RL/RLVR, evaluation, retrieval, inference serving, physical oracles, and domain-specific engineering systems. Includes the Applied AI Engineering Observatory and machine-readable evidence layers.</p>
+            <div class="meta-row"><span>research capture</span><span>machine-readable data</span><span>evidence-first curation</span></div>
+          </div>
+        </article>
+        <article class="evidence-item">
+          <div class="kind">Supporting artifacts</div>
+          <div>
+            <h3><a href="artifacts/">Repository portfolio</a></h3>
+            <p>Supporting artifacts include <a href="https://github.com/signalgap9-del/devin-harness">devin-harness</a> for agentic-repository controls, <a href="https://github.com/signalgap9-del/vericad">vericad</a> as one verification-oracle component, <a href="https://github.com/signalgap9-del/graphrag-lab">graphrag-lab</a> for graph-grounded retrieval experiments, and <a href="https://github.com/signalgap9-del/production-starter">production-starter</a> for hardened service scaffolding.</p>
+            <div class="meta-row"><span>artifact index</span><span>explicit scope</span><span>limitations stated</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-  <div class="theme">
-    <h3>Verification for agent systems</h3>
-    <p>Coding agents became dependable because compilers and test suites make output machine-checkable. Most domains have no such oracle. My work builds them: solver pipelines that check agent-proposed engineering changes — interference, contact, constraint integrity — and return structured failure diagnostics the agent can repair against.</p>
-  </div>
+    <section class="section" id="writing-preview">
+      <div class="section-head">
+        <div class="index">03 / Writing</div>
+        <div>
+          <h2>Research notes with claims, evidence, and limits.</h2>
+          <p>The writing is organized as a public research record: problem definition, prior art, mechanism, evidence, and limitations. It is not a stream of disconnected tutorials.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="card dark">
+          <span class="tag">Core argument</span>
+          <h3><a href="writing/agent-harnesses-rlvr-engineering.html">Agent harnesses are the real RLVR environment</a></h3>
+          <p>Why execution loops, verifier feedback, and trace capture determine whether post-training can improve agent behavior.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Industrial AI</span>
+          <h3><a href="writing/manufacturing-ai-agents-verification.html">Manufacturing agents need verification before autonomy</a></h3>
+          <p>A source-grounded argument for ontology, solver checks, and constrained actions in equipment operations.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Post-training</span>
+          <h3><a href="writing/rl-environments-data-engines.html">RL environments and data engines</a></h3>
+          <p>How verified trajectories become datasets, correction pairs, evaluation gates, and deployment decisions.</p>
+        </article>
+      </div>
+      <div class="link-strip"><a class="buttonlike" href="writing/">Browse all writing</a><a class="buttonlike" href="research/">Read the research program</a></div>
+    </section>
 
-  <div class="theme">
-    <h3>Post-training with verifiable rewards</h3>
-    <p>Verification-filtered trajectory SFT, correction-pair preference learning, and RLVR mechanics — with strict pass^k promotion gates so no regression ships. The oracle is the product: reward quality is bounded by the depth of mechanical checking, which is why verification comes first.</p>
-  </div>
+    <section class="section" id="trajectory">
+      <div class="section-head">
+        <div class="index">04 / Trajectory</div>
+        <div>
+          <h2>Production systems first, then agent systems.</h2>
+          <p>The through-line is operational truth: carrier cloud operations, production LLM systems, autonomous agents, and now engineering-agent platforms for manufacturing design software.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="when">Now · AI startup</div>
+          <h3>Lead AI Engineer — manufacturing design software</h3>
+          <p>Building a production engineering-agent platform for CAD/PLM workflows: durable execution, tool orchestration, verification, post-training, evaluation, and controlled deployment.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="when">Independent · LivePair</div>
+          <h3>Autonomous video-input agent system</h3>
+          <p>Designed and operated a real-time perception-to-action agent product with tenant isolation, metering, MCP tools, payment reconciliation, and deployment gates.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="when">2025–2026 · Contract systems</div>
+          <h3>LLM support system at production scale</h3>
+          <p>Built and operated an LLM customer-support system serving 5,000+ members; added product-grounded verification that reduced unsupported claims from 25% to 10% in sampled evaluations.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="when">2023 · Samsung 5G cloud network platform</div>
+          <h3>OpenStack operations and observability</h3>
+          <p>Diagnosed carrier-cloud dashboard slowdowns across Elasticsearch, MySQL, connection pools, and OpenStack health signals; automated operational checks and documented runbooks.</p>
+        </div>
+      </div>
+      <div class="link-strip"><a class="buttonlike" href="experience/">Full experience record</a><a class="buttonlike" href="resume.html">Resume</a></div>
+    </section>
 
-  <div class="theme">
-    <h3>Operational ontologies for industrial agents — independent research</h3>
-    <p>An independent research program on knowledge-grounded agents for semiconductor equipment manufacturing: ISA-95/SEMI-aligned schemas, constraint validation over knowledge graphs, MCP-served access, and the inverse problems underneath equipment inference — parameter estimation, optimization, surrogate models. Fully synthetic data; everything published as open source.</p>
-  </div>
-</section>
+    <section class="section" id="contact">
+      <div class="section-head">
+        <div class="index">05 / Contact</div>
+        <div>
+          <h2>Best fit: research engineering for agent systems that have to be checked.</h2>
+          <p>I am most useful where LLM agents meet real software, measurable evaluation, post-training, and industrial constraints. If your team works on agent platforms, RLVR environments, ontology-grounded industrial AI, or engineering-software automation, email is the fastest path.</p>
+          <div class="link-strip">
+            <a class="buttonlike" href="mailto:signalgap9@gmail.com">Email</a>
+            <a class="buttonlike" href="https://github.com/signalgap9-del">GitHub</a>
+            <a class="buttonlike" href="https://www.linkedin.com/in/yunseop-im-207a7215a/">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<section id="writing">
-  <h2>Writing</h2>
-
-  <a class="pub" href="/writing/manufacturing-ai-agents-verification.html">
-    <span class="meta">2026 · ANALYSIS</span>
-    <h3>Manufacturing doesn't need smarter AI. It needs AI that can be checked.</h3>
-    <p>Why the verification bottleneck — not model capability — decides whether agents enter physical industry.</p>
-  </a>
-
-  <a class="pub" href="/writing/agent-operations-production.html">
-    <span class="meta">2026 · FIELD GUIDE</span>
-    <h3>AI agent operations: the engineering behind long-running agents</h3>
-    <p>Context engineering and compaction, external state, permissions and hooks, evaluation gates, recovery — from public evidence.</p>
-  </a>
-
-  <a class="pub" href="/writing/rl-environments-data-engines.html">
-    <span class="meta">2026 · ANALYSIS</span>
-    <h3>RL environments and data engines</h3>
-    <p>How failures become training signal: environment design, dataset construction, and feedback loops.</p>
-  </a>
-
-  <a class="pub" href="/writing/bounded-deterministic-simulation-patent.html">
-    <span class="meta">2026 · SYSTEMS BREAKDOWN</span>
-    <h3>Bounded deterministic simulation — US Patent Application 2026/0212314</h3>
-    <p>Structure-bounded simulation holding operations constant from 50 to 50M events.</p>
-  </a>
-
-  <a class="pub" href="/writing/roadmap.html">
-    <span class="meta">2026 · EDITORIAL ROADMAP</span>
-    <h3>What I am writing next, and why</h3>
-    <p>The planned sequence of research notes and the questions each one answers.</p>
-  </a>
-</section>
-
-<section id="artifacts">
-  <h2>Open artifacts</h2>
-
-  <div class="artifact">
-    <a href="https://github.com/signalgap9-del/vericad">vericad</a>
-    <p>Machine-checkable physical validity for CAD-generating agents on a real CAD kernel — interference, coaxiality, clearance checks as structured verdicts for self-repair and RLVR reward pipelines.</p>
-  </div>
-
-  <div class="artifact">
-    <a href="https://github.com/signalgap9-del/practicum">practicum</a>
-    <p>Offline-first control plane for domain-specialized agents: independent oracles, replayable evidence bundles, post-training loop spine — verification-filtered datasets, SFT/QLoRA/DPO, vLLM serving, strict pass^k gates. Now includes the operational-ontology domain packs.</p>
-  </div>
-
-  <div class="artifact">
-    <a href="https://github.com/signalgap9-del/awesome-applied-ai-agents">awesome-applied-ai-agents</a>
-    <p>A maintained map of the applied agent stack — harnesses, MCP, post-training, evaluation, retrieval, inference — with schema-validated domain research.</p>
-  </div>
-
-  <div class="artifact">
-    <a href="https://github.com/signalgap9-del/graphrag-lab">graphrag-lab</a>
-    <p>Dependency-free GraphRAG in pure Python and SQLite, with explicit notes on what is verified versus prototype.</p>
-  </div>
-
-  <div class="artifact">
-    <a href="https://github.com/signalgap9-del/devin-harness">devin-harness</a>
-    <p>An operating layer for agentic repositories: deterministic pre-tool guards, lifecycle hooks, action ledgers, typed review gates.</p>
-  </div>
-</section>
-
-<section id="work">
-  <h2>Work</h2>
-
-  <div class="role-block">
-    <div class="org">2026 — PRESENT</div>
-    <h3>Lead AI Engineer — AI startup, manufacturing design software</h3>
-    <p>I own the applied AI layer: a multi-step agent harness operating engineering software directly, solver verification of every proposed change, and post-training served on customer GPUs in air-gapped environments. The research program above is independent of my employer — public artifacts use only synthetic data.</p>
-  </div>
-
-  <div class="role-block">
-    <div class="org">INDEPENDENT PRODUCT</div>
-    <h3>Fully autonomous video-input agent SaaS — built and operated solo</h3>
-    <p>Continuous visual perception driving a tool-using agent session in real time. Multi-tenant production system: per-tenant RAG isolation, public 12-tool MCP server, idempotent billing with verified webhooks, session cost cut from $12 to $8/hour via multi-provider routing.</p>
-  </div>
-
-  <div class="role-block">
-    <div class="org">EARLIER</div>
-    <h3>Samsung 5G cloud platform tooling · LLM support system (5,000+ users) · NVIDIA/NVSentinel contributor · US patent applicant</h3>
-  </div>
-</section>
-
-<footer>
-  <p>If your team works on problems like these, I would be glad to hear from you — <a href="mailto:signalgap9@gmail.com">email</a> is the best way to reach me. Also on <a href="https://github.com/signalgap9-del">GitHub</a> and <a href="https://www.linkedin.com/in/yunseop-im-207a7215a/">LinkedIn</a>.</p>
-</footer>
-
-</div>
+  <footer>
+    <span>© 2026 Yunseop Im</span>
+    <span>Research Engineer · verifiable agent systems · industrial AI</span>
+  </footer>
 </body>
 </html>
