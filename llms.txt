@@ -1,6 +1,6 @@
 # Yunseop Im
 
-> Research engineer working on verifiable LLM agent systems, post-training infrastructure, operational ontologies, and industrial AI. Currently Lead AI Engineer at an AI startup building manufacturing design software; employer and customer details are intentionally omitted. Semiconductor equipment operations are an independent research direction focused on agents, equipment context, verification, and synthetic/open artifacts — not semiconductor device or materials research and not employer work.
+> Research engineer working on verifiable LLM agent systems, post-training infrastructure, operational ontologies, and industrial AI. Currently Lead AI Engineer at an AI startup building manufacturing design software. Semiconductor equipment operations are an independent research direction focused on agents, equipment context, verification, and synthetic/open artifacts.
 
 - Email: signalgap9@gmail.com
 - GitHub: https://github.com/signalgap9-del
@@ -15,7 +15,7 @@
 
 ## Research program
 
-The program studies how LLM agents become dependable inside physical-industry software:
+The program treats the model as one component inside a larger verification system, across four threads:
 
 1. Agent platforms and harnesses — durable execution, tool contracts, context management, trace capture, checkpointing, rollback.
 2. Verification and evaluation — independent oracles, solver checks, schema constraints, pass^k gates, replayable evidence.
@@ -55,7 +55,3 @@ Build-in-public technical writing for applied AI and research-engineering teams.
 - [Open-source Rust CAD tools and agent benchmarks](https://signalgap9-del.github.io/writing/cad-agents-rust-benchmarks.html): SolidCraft, CADCraft, CADBench, and CADAgentBench as evidence for verifier design.
 - [Building an operating system for autonomous coding agents](https://signalgap9-del.github.io/writing/agents.html): devin-harness artifact report.
 - [Building a real-time freight risk intelligence SaaS](https://signalgap9-del.github.io/writing/freightscaler.html): FreightScaler architecture report.
-
-## Employment and independence boundary
-
-Current employed work is at an AI startup building manufacturing design software. Public materials may describe the technical layer — agent platforms, CAD/PLM integration, verification, evaluation, post-training, and controlled deployment — but must not name the employer or customers. Independent research and open-source artifacts use synthetic or open data only.

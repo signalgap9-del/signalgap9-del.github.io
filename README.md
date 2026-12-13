@@ -16,7 +16,7 @@ Static site served by GitHub Pages. Shell pages are hand-written HTML/CSS; writi
 | `/experience/` | Career narrative and evidence-backed experience record |
 | `/writing/` | Publication-format technical notes with abstracts, limitations, and references |
 | `/projects/` | Detailed case studies behind selected production/open-source systems |
-| `/about.html` | Position, employment/independence boundary, evidence map, and current limits |
+| `/about.html` | Position, current work, evidence map, and current limits |
 | `/resume.html` | Concise credential view derived from the public evidence trail |
 | `/llms.txt` | Machine-readable site summary for LLM consumers |
 
@@ -34,7 +34,7 @@ The site is written for skeptical AI engineers, researchers, and technical recru
 
 ## Author
 
-**Yunseop Im** — Research Engineer. Currently Lead AI Engineer at an AI startup building manufacturing design software; employer name intentionally omitted in public materials.
+**Yunseop Im** — Research Engineer. Currently Lead AI Engineer at an AI startup building manufacturing design software.
 
 - GitHub: [github.com/signalgap9-del](https://github.com/signalgap9-del)
 - LinkedIn: [linkedin.com/in/yunseop-im-207a7215a](https://linkedin.com/in/yunseop-im-207a7215a)
