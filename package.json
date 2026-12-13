@@ -1,0 +1,36 @@
+{
+  "name": "signalgap9-del.github.io",
+  "version": "1.0.0",
+  "description": "Public research-engineering portfolio for **Yunseop Im**: verifiable LLM agent systems, post-training infrastructure, operational ontologies, and industrial AI.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "astro build",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "validate": "python tools/validate_site.py",
+    "migrate:writing": "node tools/migration/migrate-writing.mjs",
+    "new:article": "node tools/new-article.mjs",
+    "publish:writing": "npm run build && node tools/sync-astro-output.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/signalgap9-del/signalgap9-del.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/signalgap9-del/signalgap9-del.github.io/issues"
+  },
+  "homepage": "https://github.com/signalgap9-del/signalgap9-del.github.io#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.14",
+    "cheerio": "1.2.0",
+    "turndown": "7.2.5",
+    "turndown-plugin-gfm": "1.0.2",
+    "zod": "4.6.7"
+  }
+}

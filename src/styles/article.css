@@ -1,0 +1,24 @@
+.article-shell { max-width: 820px; margin: 0 auto; padding: 48px 24px 80px; }
+.article-shell h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 500; margin: 0; }
+.article-meta { color: var(--muted); font-family: var(--mono); font-size: 12px; margin: 14px 0 28px; }
+.abstract { border: 1px solid var(--line); background: var(--white); padding: 20px 22px; margin: 24px 0 34px; }
+.abstract .label, .article-block .label { color: var(--accent); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+.abstract p { margin: 0; color: #303b38; }
+.article-body { font-size: 1rem; }
+.article-body h2 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.65rem; line-height: 1.15; margin: 42px 0 14px; letter-spacing: -.02em; }
+.article-body h3 { font-size: 1.12rem; margin: 26px 0 10px; }
+.article-body p, .article-body li { color: #303b38; }
+.article-body ul, .article-body ol { padding-left: 24px; }
+.article-body li { margin: 7px 0; }
+.article-body code { background: rgba(17,24,22,.07); padding: 1px 5px; border-radius: 4px; font-family: var(--mono); font-size: .86em; }
+.article-body pre { background: #111816; color: #e7ece9; padding: 18px; overflow-x: auto; border-radius: 0; font-size: .84rem; line-height: 1.55; }
+.article-body pre code { background: none; color: inherit; padding: 0; }
+.article-body table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: .9rem; background: var(--white); }
+.article-body th, .article-body td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+.article-body blockquote { border-left: 3px solid var(--accent); margin: 20px 0; padding: 8px 18px; color: #34413e; background: rgba(37,95,77,.07); }
+.article-block { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 24px; }
+.article-block h2 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.35rem; margin: 0 0 14px; }
+.article-block li { margin: 8px 0; color: #303b38; }
+.backnav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 28px; font-size: .82rem; color: var(--muted); font-family: var(--mono); }
+.backnav a { color: var(--muted); text-decoration: none; }
+.backnav a:hover { color: var(--ink); text-decoration: underline; }

@@ -1,189 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Building an Operating System for Autonomous AI Coding Agents | Yunseop Im</title>
-<meta name="description" content="Deep dive into devin-harness: lifecycle hook guards, deterministic exec/file gates, action ledger, typed LLM review gates, and dispatch contracts for running autonomous AI agents safely in production.">
-<link rel="canonical" href="https://signalgap9-del.github.io/writing/agents.html">
-<meta property="og:site_name" content="Yunseop Im">
-<meta property="og:url" content="https://signalgap9-del.github.io/writing/agents.html">
-<meta property="og:title" content="Building an Operating System for Autonomous AI Coding Agents | Yunseop Im">
-<meta property="og:description" content="Lifecycle hooks, deterministic exec/file guards, action ledgers, and typed review gates in devin-harness.">
-<meta property="og:type" content="article">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "Building an Operating System for Autonomous AI Coding Agents",
-  "description": "Lifecycle hooks, deterministic exec/file gates, action ledgers, and typed LLM review gates for running autonomous AI coding agents safely.",
-  "url": "https://signalgap9-del.github.io/writing/agents.html",
-  "author": { "@id": "https://signalgap9-del.github.io/#person", "@type": "Person", "name": "Yunseop Im", "url": "https://signalgap9-del.github.io/" },
-  "about": ["AI Agents", "Autonomous Coding Agents", "Agent Guardrails", "devin-harness"]
-}
-</script>
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-         line-height:1.75; color:#1a1a1a; max-width:780px; margin:0 auto; padding:48px 24px 80px; background:#fafafa; }
-  h1 { font-size:2em; letter-spacing:-0.02em; line-height:1.25; }
-  h2 { font-size:1.3em; margin:44px 0 14px; letter-spacing:-0.01em; }
-  h3 { font-size:1.05em; margin:26px 0 8px; }
-  .meta { color:#888; font-size:0.88em; margin:10px 0 30px; }
-  p, li { color:#333; font-size:0.97em; }
-  ul, ol { padding-left:24px; }
-  li { margin:6px 0; }
-  code { background:#eee; padding:1px 6px; border-radius:4px; font-size:0.88em;
-         font-family:ui-monospace,Menlo,monospace; }
-  pre { background:#1e1e1e; color:#d4d4d4; padding:18px 20px; border-radius:8px;
-        overflow-x:auto; font-size:0.82em; margin:16px 0; line-height:1.55; }
-  pre code { background:none; padding:0; color:inherit; }
-  a { color:#1565c0; }
-  .back { display:inline-block; margin-bottom:26px; font-size:0.88em; color:#666; }
-  .cta { margin-top:48px; padding:20px 22px; background:#fff; border:1px solid #e0e0e0;
-         border-radius:10px; }
-  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:0.9em; }
-  th, td { border:1px solid #ddd; padding:8px 12px; text-align:left; }
-  th { background:#f0f0f0; }
-</style>
-</head>
-<body>
-<a class="back" href="/writing/">← Writing</a>
-<h1>Building an operating system for autonomous coding agents</h1>
-<p class="meta">Yunseop Im · Georgia Tech M.S. Computer Science · AI agents / LLM systems engineering</p>
-
-<p>Everyone talks about giving an AI agent a better prompt. After months of running
-autonomous agents on a production multi-tenant SaaS, I'm convinced the prompt is the
-<em>least</em> important layer. What actually determines whether an agent is safe to leave
-unsupervised is the <strong>harness around it</strong> — the deterministic machinery that
-decides what the agent is allowed to do, records what it did, and judges whether the
-result is real.</p>
-
-<p>This post is a teardown of
-<a href="https://github.com/signalgap9-del/devin-harness">devin-harness</a>, the open-source
-harness I extracted from that production work. It is not a prompt collection and it is
-not a wrapper. It is an operating system for agentic repos: lifecycle hooks, review
-gates, a dispatch contract, a skills library, and a written pattern corpus.</p>
-
-<h2>1. The failure mode nobody talks about: gray failures</h2>
-
-<p>Most agent disasters are not crashes. A crash is loud and recoverable. The dangerous
-class is the <strong>gray failure</strong>: the session ends "successfully" while a queue
-silently stops draining, a deploy reports green while a migration never ran, an edit
-touches a secret file and nothing notices. A diff review cannot catch these, because the
-damage is not in the diff — it is in what the agent <em>didn't</em> do.</p>
-
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Building an operating system for autonomous coding agents | Yunseop Im</title><meta name="description" content="Deep dive into devin-harness: lifecycle hook guards, deterministic exec/file gates, action ledger, typed LLM review gates, and dispatch contracts for running autonomous AI agents safely in production."><link rel="canonical" href="https://signalgap9-del.github.io/writing/agents.html"><link rel="stylesheet" href="/_astro/BaseLayout.ul0ARzHZ.css"><style>.article-shell{max-width:820px;margin:0 auto;padding:48px 24px 80px}.article-shell h1{letter-spacing:-.035em;margin:0;font-family:Georgia,Times New Roman,serif;font-size:clamp(2.1rem,5vw,3.5rem);font-weight:500;line-height:1.05}.article-meta{color:var(--muted);font-family:var(--mono);margin:14px 0 28px;font-size:12px}.abstract{border:1px solid var(--line);background:var(--white);margin:24px 0 34px;padding:20px 22px}.abstract .label,.article-block .label{color:var(--accent);font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;font-size:11px}.abstract p{color:#303b38;margin:0}.article-body{font-size:1rem}.article-body h2{letter-spacing:-.02em;margin:42px 0 14px;font-family:Georgia,Times New Roman,serif;font-size:1.65rem;line-height:1.15}.article-body h3{margin:26px 0 10px;font-size:1.12rem}.article-body p,.article-body li{color:#303b38}.article-body ul,.article-body ol{padding-left:24px}.article-body li{margin:7px 0}.article-body code{font-family:var(--mono);background:#11181612;border-radius:4px;padding:1px 5px;font-size:.86em}.article-body pre{color:#e7ece9;background:#111816;border-radius:0;padding:18px;font-size:.84rem;line-height:1.55;overflow-x:auto}.article-body pre code{color:inherit;background:0 0;padding:0}.article-body table{border-collapse:collapse;background:var(--white);width:100%;margin:20px 0;font-size:.9rem}.article-body th,.article-body td{border:1px solid var(--line);text-align:left;vertical-align:top;padding:9px 11px}.article-body blockquote{border-left:3px solid var(--accent);color:#34413e;background:#255f4d12;margin:20px 0;padding:8px 18px}.article-block{border-top:1px solid var(--line);margin-top:40px;padding-top:24px}.article-block h2{margin:0 0 14px;font-family:Georgia,Times New Roman,serif;font-size:1.35rem}.article-block li{color:#303b38;margin:8px 0}.backnav{color:var(--muted);font-size:.82rem;font-family:var(--mono);flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:28px;display:flex}.backnav a{color:var(--muted);text-decoration:none}.backnav a:hover{color:var(--ink);text-decoration:underline}
+</style></head><body><header class="site-top"><div class="nav-inner"><a class="brand" href="/"><strong>yunseop.im</strong> / research engineer</a><nav class="nav-links" aria-label="Primary navigation"><a href="/research/">Research</a><a href="/writing/" aria-current="page">Writing</a><a href="/artifacts/">Artifacts</a><a href="/experience/">Experience</a><a href="/resume.html">Resume</a><a href="/about.html">About</a><a href="mailto:signalgap9@gmail.com">Contact</a></nav></div></header><main class="article-shell"><div class="backnav"><a href="/">Home</a><span>/</span><a href="/writing/">Writing</a><span>·</span><a href="/research/">Research</a><span>·</span><a href="/artifacts/">Artifacts</a><span>·</span><a href="/experience/">Experience</a></div><article><h1>Building an operating system for autonomous coding agents</h1><p class="article-meta">Yunseop Im · Research Engineer · 2026-12-04 · artifact-report</p><div class="abstract"><div class="label">Abstract</div><p>Artifact report for devin-harness, an operating layer for autonomous coding agents. The article describes the implemented hook, guard, ledger, review-gate, and dispatch mechanisms; the evidence is the open-source repository itself, not an independent evaluation of agent safety.</p><p class="article-meta">Evidence: migrated legacy article; evidence status remains as stated in the text<br>Topics: AI Agents · Autonomous Coding Agents · Agent Guardrails · devin-harness</p></div><div class="article-body"><p>Everyone talks about giving an AI agent a better prompt. After months of running autonomous agents on a production multi-tenant SaaS, I’m convinced the prompt is the <em>least</em> important layer. What actually determines whether an agent is safe to leave unsupervised is the <strong>harness around it</strong> — the deterministic machinery that decides what the agent is allowed to do, records what it did, and judges whether the result is real.</p>
+<p>This post is a teardown of <a href="https://github.com/signalgap9-del/devin-harness">devin-harness</a>, the open-source harness I extracted from that production work. It is not a prompt collection and it is not a wrapper. It is an operating system for agentic repos: lifecycle hooks, review gates, a dispatch contract, a skills library, and a written pattern corpus.</p>
+<h2 id="1-the-failure-mode-nobody-talks-about-gray-failures">1. The failure mode nobody talks about: gray failures</h2>
+<p>Most agent disasters are not crashes. A crash is loud and recoverable. The dangerous class is the <strong>gray failure</strong>: the session ends “successfully” while a queue silently stops draining, a deploy reports green while a migration never ran, an edit touches a secret file and nothing notices. A diff review cannot catch these, because the damage is not in the diff — it is in what the agent <em>didn’t</em> do.</p>
 <p>The design consequence is the core thesis of the harness:</p>
-
 <blockquote>
-A rule enforced at the tool-call boundary beats a rule the agent might remember from a
-prompt.
+<p>A rule enforced at the tool-call boundary beats a rule the agent might remember from a prompt.</p>
 </blockquote>
-
-<p>Every component below exists to move a class of failure from "the model might avoid it"
-to "the model cannot do it."</p>
-
-<h2>2. Lifecycle hooks: checkpoints at every transition</h2>
-
-<p>Modern agent harnesses expose lifecycle events — moments where the host can inject
-code around the agent's actions. devin-harness wires five of them:</p>
-
+<p>Every component below exists to move a class of failure from “the model might avoid it” to “the model cannot do it.”</p>
+<h2 id="2-lifecycle-hooks-checkpoints-at-every-transition">2. Lifecycle hooks: checkpoints at every transition</h2>
+<p>Modern agent harnesses expose lifecycle events — moments where the host can inject code around the agent’s actions. devin-harness wires five of them:</p>
 <table>
-<tr><th>Hook</th><th>Event</th><th>What runs</th></tr>
-<tr><td><code>session-start.mjs</code></td><td>SessionStart</td><td>Dirty-tree detection, stale locks, open review obligations, incident index — the session begins already informed about repo state.</td></tr>
-<tr><td><code>agent-guard.mjs</code></td><td>PreToolUse</td><td>Exec guard: deterministic regex rules that <em>block</em> dangerous shell commands before they run. Sub-50ms, zero model calls.</td></tr>
-<tr><td><code>file-guard.mjs</code></td><td>PreToolUse (edit/write)</td><td>Blocks writes to secret files, migration files, and runtime-state files at the boundary.</td></tr>
-<tr><td><code>agent-ledger.mjs</code></td><td>PostToolUse</td><td>Appends every tool call — secrets redacted — to <code>action-log.jsonl</code>. The session becomes auditable as a trace, not just a diff.</td></tr>
-<tr><td><code>prompt-guard.mjs</code></td><td>UserPromptSubmit</td><td>Detects questions that require external knowledge and injects a mandatory source-verification instruction.</td></tr>
-<tr><td><code>claim-guard.mjs</code></td><td>Stop</td><td>If files changed but no test ran afterward, the session ends with a loud "unverified" advisory instead of a silent green.</td></tr>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Event</th>
+<th>What runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session-start.mjs</code></td>
+<td>SessionStart</td>
+<td>Dirty-tree detection, stale locks, open review obligations, incident index — the session begins already informed about repo state.</td>
+</tr>
+<tr>
+<td><code>agent-guard.mjs</code></td>
+<td>PreToolUse</td>
+<td>Exec guard: deterministic regex rules that <em>block</em> dangerous shell commands before they run. Sub-50ms, zero model calls.</td>
+</tr>
+<tr>
+<td><code>file-guard.mjs</code></td>
+<td>PreToolUse (edit/write)</td>
+<td>Blocks writes to secret files, migration files, and runtime-state files at the boundary.</td>
+</tr>
+<tr>
+<td><code>agent-ledger.mjs</code></td>
+<td>PostToolUse</td>
+<td>Appends every tool call — secrets redacted — to <code>action-log.jsonl</code>. The session becomes auditable as a trace, not just a diff.</td>
+</tr>
+<tr>
+<td><code>prompt-guard.mjs</code></td>
+<td>UserPromptSubmit</td>
+<td>Detects questions that require external knowledge and injects a mandatory source-verification instruction.</td>
+</tr>
+<tr>
+<td><code>claim-guard.mjs</code></td>
+<td>Stop</td>
+<td>If files changed but no test ran afterward, the session ends with a loud “unverified” advisory instead of a silent green.</td>
+</tr>
+</tbody>
 </table>
-
-<p>Two design choices matter here. First, the guards are <strong>deterministic</strong>:
-regex and path rules, not model judgments. They cost microseconds and cannot be
-persuaded. Second, they fail <strong>closed</strong> — a blocked command produces an
-error the agent must route around legitimately, not a warning it can ignore.</p>
-
-<h2>3. The review gate stack: from diff to judgment</h2>
-
-<p>Prevention is only half the system. The other half is <em>judgment</em> — deciding
-whether what the agent produced is actually good. The gate stack runs in escalating
-cost order:</p>
-
+<p>Two design choices matter here. First, the guards are <strong>deterministic</strong>: regex and path rules, not model judgments. They cost microseconds and cannot be persuaded. Second, they fail <strong>closed</strong> — a blocked command produces an error the agent must route around legitimately, not a warning it can ignore.</p>
+<h2 id="3-the-review-gate-stack-from-diff-to-judgment">3. The review gate stack: from diff to judgment</h2>
+<p>Prevention is only half the system. The other half is <em>judgment</em> — deciding whether what the agent produced is actually good. The gate stack runs in escalating cost order:</p>
 <ol>
-<li><strong><code>gate.mjs</code></strong> — deterministic suppression and secret scanning
-across the diff. Free, instant, catches the mechanical failures.</li>
-<li><strong><code>dep-audit.mjs</code></strong> — npm supply-chain audit on dependency
-changes. Catches the "agent added a typosquatted package" failure class.</li>
-<li><strong><code>jev-gate.mjs</code></strong> — a typed LLM judgment over the diff:
-14 typed constraints, plan-drift aware, backed by a persistent <code>state.json</code>
-so findings the author already resolved never re-block. This is the interesting piece:
-the judge has <em>memory</em>, which turns review from a stateless opinion into a
-tracked obligation.</li>
-<li><strong><code>predeploy.example.mjs</code></strong> — the deploy-gate skeleton that
-composes the above into a promotion check.</li>
+<li><strong><code>gate.mjs</code></strong> — deterministic suppression and secret scanning across the diff. Free, instant, catches the mechanical failures.</li>
+<li><strong><code>dep-audit.mjs</code></strong> — npm supply-chain audit on dependency changes. Catches the “agent added a typosquatted package” failure class.</li>
+<li><strong><code>jev-gate.mjs</code></strong> — a typed LLM judgment over the diff: 14 typed constraints, plan-drift aware, backed by a persistent <code>state.json</code> so findings the author already resolved never re-block. This is the interesting piece: the judge has <em>memory</em>, which turns review from a stateless opinion into a tracked obligation.</li>
+<li><strong><code>predeploy.example.mjs</code></strong> — the deploy-gate skeleton that composes the above into a promotion check.</li>
 </ol>
-
-<p>The pattern worth stealing: <strong>cheap deterministic checks first, expensive model
-judgment last, and persistent state so judgment accumulates instead of repeating.</strong></p>
-
-<h2>4. The dispatch contract: agents that can spawn agents</h2>
-
-<p><code>ops/dispatch/</code> contains <code>devin-session.mjs</code> and
-<code>dispatch-rules.md</code> — a contract for delegating work to autonomous sessions.
-This is where the harness stops being "guardrails for one agent" and becomes an
-orchestration layer: rules for when a task is dispatchable, what context the child
-session receives, and how results are verified before merging.</p>
-
-<h2>5. Skills and the knowledge corpus</h2>
-
-<p>The repo ships eleven domain skills under <code>.devin/skills/</code> — SEO, ads-ops,
-copywriting, landing pages, CRO, ICP research, audience research, quality judging, and
-<code>verify-with-sources</code>, which forces primary-source research before answering
-external-knowledge questions. Skills are the harness's answer to "the agent doesn't know
-my domain": packaged, versioned expertise the agent auto-invokes.</p>
-
-<p>Alongside them sits <code>docs/</code> — roughly thirty pattern documents covering
-agent orchestration, agent memory, agent perception, context engineering, decision
-models, observability, on-call playbooks, release engineering, security-and-CI,
-testing strategy, OSS adoption, and harness-vs-labs comparisons. The skills teach the
-agent <em>how to do a task</em>; the docs teach it <em>how this organization thinks</em>.</p>
-
-<h2>6. Templates: the doctrine as files</h2>
-
-<p><code>templates/</code> ships <code>AGENTS.root.template.md</code>,
-<code>AGENTS.subtree.template.md</code>, an ADR template, and an incident template —
-the organizational memory of how work gets specified, decided, and reviewed. Combined
-with <code>AGENTS.example.md</code> (the multi-tenant data rules, gray-failure doctrine,
-secret registry, deploy-gate rule), the harness encodes <em>operating doctrine</em>, not
-just tooling.</p>
-
-<h2>7. Why this architecture wins</h2>
-
+<p>The pattern worth stealing: <strong>cheap deterministic checks first, expensive model judgment last, and persistent state so judgment accumulates instead of repeating.</strong></p>
+<h2 id="4-the-dispatch-contract-agents-that-can-spawn-agents">4. The dispatch contract: agents that can spawn agents</h2>
+<p><code>ops/dispatch/</code> contains <code>devin-session.mjs</code> and <code>dispatch-rules.md</code> — a contract for delegating work to autonomous sessions. This is where the harness stops being “guardrails for one agent” and becomes an orchestration layer: rules for when a task is dispatchable, what context the child session receives, and how results are verified before merging.</p>
+<h2 id="5-skills-and-the-knowledge-corpus">5. Skills and the knowledge corpus</h2>
+<p>The repo ships eleven domain skills under <code>.devin/skills/</code> — SEO, ads-ops, copywriting, landing pages, CRO, ICP research, audience research, quality judging, and <code>verify-with-sources</code>, which forces primary-source research before answering external-knowledge questions. Skills are the harness’s answer to “the agent doesn’t know my domain”: packaged, versioned expertise the agent auto-invokes.</p>
+<p>Alongside them sits <code>docs/</code> — roughly thirty pattern documents covering agent orchestration, agent memory, agent perception, context engineering, decision models, observability, on-call playbooks, release engineering, security-and-CI, testing strategy, OSS adoption, and harness-vs-labs comparisons. The skills teach the agent <em>how to do a task</em>; the docs teach it <em>how this organization thinks</em>.</p>
+<h2 id="6-templates-the-doctrine-as-files">6. Templates: the doctrine as files</h2>
+<p><code>templates/</code> ships <code>AGENTS.root.template.md</code>, <code>AGENTS.subtree.template.md</code>, an ADR template, and an incident template — the organizational memory of how work gets specified, decided, and reviewed. Combined with <code>AGENTS.example.md</code> (the multi-tenant data rules, gray-failure doctrine, secret registry, deploy-gate rule), the harness encodes <em>operating doctrine</em>, not just tooling.</p>
+<h2 id="7-why-this-architecture-wins">7. Why this architecture wins</h2>
 <p>Three properties make it hold up in production:</p>
-
 <ul>
-<li><strong>Deterministic before stochastic.</strong> Every check that can be a regex is a
-regex. Model calls are reserved for judgment calls that genuinely need them.</li>
-<li><strong>Auditability by default.</strong> The action ledger means a human can review
-the session, not just the output — the difference between trusting an agent and
-<em>verifying</em> one.</li>
-<li><strong>State that accumulates.</strong> Persistent gate state, incident templates,
-and layered AGENTS.md files mean the system gets smarter about <em>this repo</em> over
-time instead of starting cold every session.</li>
+<li><strong>Deterministic before stochastic.</strong> Every check that can be a regex is a regex. Model calls are reserved for judgment calls that genuinely need them.</li>
+<li><strong>Auditability by default.</strong> The action ledger means a human can review the session, not just the output — the difference between trusting an agent and <em>verifying</em> one.</li>
+<li><strong>State that accumulates.</strong> Persistent gate state, incident templates, and layered AGENTS.md files mean the system gets smarter about <em>this repo</em> over time instead of starting cold every session.</li>
 </ul>
-
-<p>The repo is MIT-licensed and installs in one command:
-<code>node setup.mjs /path/to/your/repo</code>. The bet I'm making is that the next
-generation of engineering leverage doesn't come from better models alone — it comes
-from better <em>harnesses</em> around them.</p>
-
-<div class="cta">
-<strong>Repo:</strong> <a href="https://github.com/signalgap9-del/devin-harness">github.com/signalgap9-del/devin-harness</a><br>
-<strong>Related:</strong> <a href="/writing/freightscaler.html">How I built a real-time freight risk SaaS</a> ·
-<a href="/">profile &amp; projects</a> ·
-<a href="https://www.linkedin.com/in/yunseop-im-207a7215a/">LinkedIn</a>
-</div>
-
-</body>
-</html>
+<p>The repo is MIT-licensed and installs in one command: <code>node setup.mjs /path/to/your/repo</code>. The bet I’m making is that the next generation of engineering leverage doesn’t come from better models alone — it comes from better <em>harnesses</em> around them.</p>
+</div><section class="article-block" id="limitations"><h2>Limitations</h2><ul><li>The artifact shows that deterministic controls can be implemented, not that they prevent every unsafe or incorrect agent action.</li><li>There is no controlled comparison against uninstrumented agent operation in this article.</li><li>The corpus and review gates reflect the author&#39;s operating model and need external use before broader claims are justified.</li></ul></section><section class="article-block" id="references"><h2>References</h2><ul><li><a href="https://github.com/signalgap9-del/devin-harness">devin-harness repository</a></li><li><a href="https://code.claude.com/docs/en/permissions">Claude Code permissions documentation</a></li><li><a href="https://developers.openai.com/api/docs/guides/agents/running-agents">OpenAI Agents documentation</a></li><li><a href="https://modelcontextprotocol.io/introduction">Model Context Protocol introduction</a></li></ul></section></article></main><footer><span>© 2026 Yunseop Im</span><span><a href="/">Home</a> · <a href="/research/">Research</a> · <a href="mailto:signalgap9@gmail.com">Contact</a></span></footer></body></html>

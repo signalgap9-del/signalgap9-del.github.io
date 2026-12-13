@@ -1,47 +1,52 @@
 # signalgap9-del.github.io
 
-**Personal engineering portfolio** — projects, technical writing, and resume.
-Full-stack + AI systems.
+Public research-engineering portfolio for **Yunseop Im**: verifiable LLM agent systems, post-training infrastructure, operational ontologies, and industrial AI.
 
 Live: https://signalgap9-del.github.io
 
----
+## Structure
 
-## What's inside
-
-Static site — plain HTML/CSS/JS, no build step, served by GitHub Pages.
+Static site — plain HTML/CSS, no build step, served by GitHub Pages.
 
 | Path | Content |
 |---|---|
-| `/` | Profile overview — selected work, stack, writing index |
-| `/projects/` | Case studies — AI copilot SaaS, GraphRAG lab, FreightScaler, agent harness |
-| `/writing/` | Technical writing — agent systems, RAG isolation, on-prem LLM serving, OSS stack |
-| `/resume.html` | Engineering resume (web version) |
-| `/about.html` | Background and approach |
+| `/` | Research-engineering home: position, contact, current platform work, selected evidence |
+| `/research/` | Research program: agent platforms, verification, post-training, operational ontologies |
+| `/artifacts/` | Canonical artifact inventory: practicum, research commons, production systems, upstream contributions |
+| `/experience/` | Career narrative and evidence-backed experience record |
+| `/writing/` | Publication-format technical notes with abstracts, limitations, and references |
+| `/projects/` | Detailed case studies behind selected production/open-source systems |
+| `/about.html` | Position, employment/independence boundary, evidence map, and current limits |
+| `/resume.html` | Concise credential view derived from the public evidence trail |
+| `/llms.txt` | Machine-readable site summary for LLM consumers |
 
-## Writing
+## Editorial standard
 
-Build-in-public technical writing for applied AI teams: machine-checkable
-verifiers, evaluation, RL environments and post-training data engines,
-inference systems, scientific simulation, GraphRAG, and product-grade agent
-operations. Posts aim to link reproducible artifacts and state limitations
-explicitly rather than offer generic AI commentary.
+The site is written for skeptical AI engineers, researchers, and technical recruiters. Public copy must:
 
-Start with the [editorial roadmap](https://signalgap9-del.github.io/writing/roadmap.html)
-or the [vericad verification-oracle teardown](https://signalgap9-del.github.io/writing/vericad-oracle-design.html).
+- separate implemented, measured, inferred, and planned claims;
+- use established terminology rather than coined buzzwords;
+- state limitations explicitly;
+- cite primary sources where external claims depend on them;
+- label personal work as independent research, independent product/project, or open source;
+- keep employer and customer details private;
+- never tie independent semiconductor-equipment operations research to the user's employer.
 
 ## Author
 
-**Yunseop Im** — software engineer, Georgia Tech MSCS (in progress)
+**Yunseop Im** — Research Engineer. Currently Lead AI Engineer at an AI startup building manufacturing design software; employer name intentionally omitted in public materials.
 
 - GitHub: [github.com/signalgap9-del](https://github.com/signalgap9-del)
 - LinkedIn: [linkedin.com/in/yunseop-im-207a7215a](https://linkedin.com/in/yunseop-im-207a7215a)
 - Writing: [signalgap9-del.github.io/writing](https://signalgap9-del.github.io/writing/)
 - Resume: [signalgap9-del.github.io/resume.html](https://signalgap9-del.github.io/resume.html)
 
-Open to relocation — Netherlands, EU, UK, and US. Zoekjaar visa holder (NL: no sponsorship required, HSM-eligible).
+Open to EU, UK, and US research-engineering roles. Netherlands orientation-year visa holder; no sponsorship required in the Netherlands.
 
----
+## Validation
 
-*Independent AI startup work is presented under a stealth framing — product
-names and domains are intentionally omitted.*
+```bash
+python tools/validate_site.py
+```
+
+The validation script checks internal links, required metadata, forbidden employer/domain phrasing, and the publication-format blocks required for writing articles.
