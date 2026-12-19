@@ -33,7 +33,7 @@ Scope: early oracle core on a canonical peg-in-hole task. There are <strong>no m
 <span class="line"><span>        ▼</span></span>
 <span class="line"><span>verification failures are data, not exceptions</span></span></code></pre>
 <p>The candidate must expose two things at module scope: <code>parts</code>, a dictionary of solids in final assembly positions, and <code>datums</code>, named geometric references such as axes and planes. That second requirement is intentional. vericad does not try to infer that a cylindrical face is “the pin axis” from raw B-rep geometry; feature recognition is a separate research-grade problem. Requiring the agent to declare its datums makes the verification contract exact, and declaring what you built is part of engineering rigor.</p>
-<p>The stable output object is a <code>Verdict</code>: task id, solved flag, weighted score, per-constraint results, optional execution error, and metrics. It is machine-readable first because the primary consumer is not a human reading a report — it is a harness deciding what to do next.</p>
+<p>The stable output object is a <code>Verdict</code>: task id, solved flag, weighted score, per-constraint results, optional execution error, and metrics. It is machine-readable first because the primary consumer is not a human reading a report. It is a harness deciding what to do next.</p>
 <h2 id="3-what-vericad-checks">3. What vericad checks</h2>
 <p>The current checker set is small but covers the canonical failure modes of assembly generation:</p>
 <table>
@@ -81,7 +81,7 @@ Scope: early oracle core on a canonical peg-in-hole task. There are <strong>no m
 <h2 id="4-machine-first-failure-feedback">4. Machine-first failure feedback</h2>
 <p>Failure feedback is written for a machine consumer. It carries the measured value, the violated bound, and the direction of repair in as few tokens as practical:</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>INTERFERENCE: 'pin' overlaps 'plate' by 8.412 mm³ (limit 0.001 mm³). Rigid parts</span></span>
-<span class="line"><span>cannot occupy the same volume — shrink the inserted feature, enlarge the receiving</span></span>
+<span class="line"><span>cannot occupy the same volume, shrink the inserted feature, enlarge the receiving</span></span>
 <span class="line"><span>feature, or correct placement.</span></span></code></pre>
 <p>This is different from a human design review. A human can interpret ambiguity, inspect a model, and infer intent. An agent loop needs a compact, structured contradiction between requirement and artifact: which constraint failed, by how much, and which geometric direction might repair it. The text rendering is only a projection of the underlying structured result; downstream systems can consume the measured values directly.</p>
 <h2 id="5-design-decisions-that-matter">5. Design decisions that matter</h2>

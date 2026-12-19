@@ -15,7 +15,7 @@ abstract: "System report for LivePair, an independent autonomous video-input age
 limitations:
   - "D1 single-primary write serialization: SQLite-on-the-edge makes atomic batches trivial and cheap, but write throughput is bounded by a single primary database. High-rate per-chunk telemetry must be aggregated inside the session's Durable Object and flushed at teardown rather than written per frame."
   - "Dual runtime surface: maintaining a Node sidecar container alongside workerd solves SDK incompatibility cleanly, but adds cold-start and health-probe surface area that pure Worker code doesn't have."
-  - "Solo-operator bus factor: automated reconciliation, kill switches (APP_KV dynamic caps and session wind-down flags), and strict deploy gates substitute for an ops team — they reduce operational pages near zero, but they don't replace multi-region provider redundancy when an upstream multimodal model degrades globally."
+  - "Solo-operator bus factor: automated reconciliation, kill switches (APP_KV dynamic caps and session wind-down flags), and strict deploy gates substitute for an ops team. They reduce operational pages near zero, but they don't replace multi-region provider redundancy when an upstream multimodal model degrades globally."
 references:
   - title: "Cloudflare Durable Objects WebSocket documentation"
     url: "https://developers.cloudflare.com/durable-objects/best-practices/websockets/"
@@ -35,7 +35,7 @@ references:
     url: "https://docs.cloud.google.com/bigquery/docs/write-api-intro"
 ---
 
-Most "production AI agent" writeups stop at prompt chains and tool schemas. When you run a multi-tenant, real-time multimodal AI product solo — where live video segments stream in every five seconds, agents drive external tools over MCP, and users prepay in fiat, crypto, or agent wallets — the prompt is maybe 10% of the engineering surface.
+Most "production AI agent" writeups stop at prompt chains and tool schemas. When you run a multi-tenant, real-time multimodal AI product solo, where live video segments stream in every five seconds, agents drive external tools over MCP, and users prepay in fiat, crypto, or agent wallets, the prompt is maybe 10% of the engineering surface.
 
 The other 90% is state authority, provider failure semantics, financial invariants, and catching gray failures before users do. This post tears down the actual backend and AI architecture of an independent multimodal copilot SaaS I designed, built, and operate in production.
 
@@ -65,7 +65,7 @@ Browser / CLI / MCP Host
 
 Two architectural boundaries paid for themselves immediately:
 
--   **Split-agent session loop:** a perception model watches rolling screen/audio windows while a separate agency session owns the [MCP](https://modelcontextprotocol.io/introduction) tool surface and persistent cognitive state. A slow or failed tool call never stalls visual perception, and model routing can price the two lanes independently — which is how per-session inference cost dropped from **$12 to $8 per session-hour** without degrading responsiveness.
+-   **Split-agent session loop:** a perception model watches rolling screen/audio windows while a separate agency session owns the [MCP](https://modelcontextprotocol.io/introduction) tool surface and persistent cognitive state. A slow or failed tool call never stalls visual perception, and model routing can price the two lanes independently, which is how per-session inference cost dropped from **$12 to $8 per session-hour** without degrading responsiveness.
 -   **Node SDK sidecar container:** edge runtimes (`workerd`) reject several official Node SDKs at startup (for example, proxy/auth dependencies throwing deploy error `10021`). Instead of forking vendor SDKs, incompatible clients (`google-auth-library`, Vertex AI, PayPal server SDK) run inside an isolated sidecar container bound over Durable Objects, with a pure REST fallback if the container is cold or unhealthy.
 
 ## 2\. Stateful edge sessions: Durable Objects as lease authorities
@@ -94,7 +94,7 @@ Multi-provider routing breaks down when every upstream HTTP failure is treated a
 export class ProviderError extends Error {
   status: number;
   fatal: boolean;
-  /** Provider-side content/guardrail refusal — never retry. */
+  /** Provider-side content/guardrail refusal, never retry. */
   blocked: boolean;
 }
 
@@ -158,7 +158,7 @@ Instead, we implement the LiteLLM [`cost_calculator` pattern](https://github.com
 
 -   **Vendored rate table:** token costs are computed from a version-stamped provider rate table (`PRICING_VERSION`). If a model is missing from the table or an upstream response omits token counts, `TurnMeter` still writes a `usage_event` row with `priced = false` or `usageMissing = true` so reconciliation flags the anomaly instead of silently charging $0.
 -   **Auxiliary call deduplication:** helper calls receive deterministic child keys (`${requestId}:aux:${seq++}`) so retries never double-count sibling operations.
--   **Off-path CloudEvents export:** D1 is the source of truth. Downstream analytics fan out inside `ctx.waitUntil()` — never blocking user latency and never throwing into the request path. [OpenMeter](https://openmeter.io/docs/metering/events/usage-events) receives `application/cloudevents-batch+json` events with `id = requestId` (replay-safe) and strictly disjoint token buckets (`input_text_uncached`, `input_text_cached`, `output_text`, `thinking`) so cached prompts are never double-summed. [BigQuery](https://docs.cloud.google.com/bigquery/docs/write-api-intro) receives parallel streaming rows for margin and cohort analysis.
+-   **Off-path CloudEvents export:** D1 is the source of truth. Downstream analytics fan out inside `ctx.waitUntil()`, never blocking user latency and never throwing into the request path. [OpenMeter](https://openmeter.io/docs/metering/events/usage-events) receives `application/cloudevents-batch+json` events with `id = requestId` (replay-safe) and strictly disjoint token buckets (`input_text_uncached`, `input_text_cached`, `output_text`, `thinking`) so cached prompts are never double-summed. [BigQuery](https://docs.cloud.google.com/bigquery/docs/write-api-intro) receives parallel streaming rows for margin and cohort analysis.
 
 ## 7\. Payment webhooks & the 15-minute reconciliation engine
 
@@ -168,7 +168,7 @@ The product accepts fiat (PayPal), crypto invoices (NOWPayments, verified via HM
 
 Every checkout writes a `pending` purchase row *before* redirecting the buyer. Two state-machine rules prevent classic webhook bugs:
 
-1.  **Payment capture ≠ entitlement grant:** when a webhook reports upstream payment completion, we transition the row to non-terminal `captured` — *not* `finished` — until `fulfillPaidOrder()` commits the credit batch. If fulfillment fails mid-flight, the row stays visible to the sweeper.
+1.  **Payment capture ≠ entitlement grant:** when a webhook reports upstream payment completion, we transition the row to non-terminal `captured` (*not* `finished`) until `fulfillPaidOrder()` commits the credit batch. If fulfillment fails mid-flight, the row stays visible to the sweeper.
 2.  **Terminal refund-lane protection:** states like `refund_requested`, `refunded`, and `hold` are immune to late or replayed payment webhooks, so a delayed IPN can never resurrect a refunded order or clobber its audit trail.
 
 Every 15 minutes, a scheduled Worker cron runs a `go-reconcile`\-style sweep over non-terminal rows aged between `10 minutes` (giving normal webhooks time to land) and `7 days` (bounded batches of 25), queries upstream provider truth via official SDKs/REST, runs the exact same idempotent `fulfillPaidOrder()` path, and audits global ledger invariants (`Σ credit_transaction.deltaMicro == credit_balance`, `usedMinutes <= grantedMinutes`), paging the operator via deduplicated SMS if any invariant drifts.

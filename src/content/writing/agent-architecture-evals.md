@@ -33,7 +33,7 @@ This article synthesizes lessons from dissecting modern open-source agent runtim
 
 ## 1\. The 7-part anatomy of every production agent core
 
-Strip away the marketing vocabulary across modern coding and enterprise agents — from minimal SWE-bench solvers (~100 lines in `mini-swe-agent`) to Rust crate workspaces (`xai-org/grok-build` splitting `shell`, `tools`, and `workspace`) and multi-agent routers (`deepseek-ai/dsh-superagent`) — and every serious runtime converges on the exact same seven subsystems:
+Strip away the marketing vocabulary across modern coding and enterprise agents, from minimal SWE-bench solvers (~100 lines in `mini-swe-agent`) to Rust crate workspaces (`xai-org/grok-build` splitting `shell`, `tools`, and `workspace`) and multi-agent routers (`deepseek-ai/dsh-superagent`), and every serious runtime converges on the exact same seven subsystems:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -61,7 +61,7 @@ Strip away the marketing vocabulary across modern coding and enterprise agents �
 
 The single most important architectural rule across all seven layers: **never fork an agent core to encode domain logic, and never ask a system prompt to enforce a security boundary.**
 
-In our manufacturing PLM agent, rules like *"only return documents matching the caller's ACL groups"*, *"always resolve the latest released revision unless an ECO draft is specified"*, and *"never mutate an Engineering Change Order without human sign-off"* live inside the **tool implementations and deterministic pre-tool hooks** — never in prompt prose. Prompts can be jailbroken or forgotten after context compaction; a database query whose request builder requires an authenticated `acl_groups` array cannot.
+In our manufacturing PLM agent, rules like *"only return documents matching the caller's ACL groups"*, *"always resolve the latest released revision unless an ECO draft is specified"*, and *"never mutate an Engineering Change Order without human sign-off"* live inside the **tool implementations and deterministic pre-tool hooks**, never in prompt prose. Prompts can be jailbroken or forgotten after context compaction; a database query whose request builder requires an authenticated `acl_groups` array cannot.
 
 ## 2\. Systems reliability vs. model intelligence: the 5 invariants
 
@@ -81,7 +81,7 @@ Invariant #5 is widely underestimated. When a closed-source personal agent recen
 
 One of the best public laboratories for production AI engineering is the UK Government's Incubator for AI ([github.com/i-dot-ai](https://github.com/i-dot-ai)), which publishes MIT-licensed code and candid postmortems from systems serving thousands of civil servants:
 
--   **`i-dot-ai/redbox` (6,000+ civil servants across Cabinet Office, No10, and DSIT, up to OFFICIAL-SENSITIVE):** When the team published their sunset reflections (*5 Key Lessons*), usage telemetry revealed a humbling split: engineers built sophisticated multi-step RAG pipelines for ministerial briefing packs, yet **~70% of real usage** was civil servants simply needing fast, secure, auditable LLM access on sensitive documents where public SaaS tools were banned. The features that actually drove retention (NPS 56, ~2 hours saved per week) were **citation verification, strict security boundaries, and low-friction UX** — not exotic multi-agent choreography.
+-   **`i-dot-ai/redbox` (6,000+ civil servants across Cabinet Office, No10, and DSIT, up to OFFICIAL-SENSITIVE):** When the team published their sunset reflections (*5 Key Lessons*), usage telemetry revealed a humbling split: engineers built sophisticated multi-step RAG pipelines for ministerial briefing packs, yet **~70% of real usage** was civil servants simply needing fast, secure, auditable LLM access on sensitive documents where public SaaS tools were banned. The features that actually drove retention (NPS 56, ~2 hours saved per week) were **citation verification, strict security boundaries, and low-friction UX**, not exotic multi-agent choreography.
 -   **`i-dot-ai/lex` (8.4M+ UK legislation and amendment records):** Demonstrates the clean modern pattern for domain grounding: instead of building another bespoke chat silo, expose authoritative, version-aware hybrid semantic search (220K Acts + 892K amendments) over an **MCP (Model Context Protocol) server** so any compliant host (Claude Code, Cursor, internal agents) reasons over exact statutory revisions rather than stale pretraining weights.
 
 ## 4\. Why `pass@1` lies: `passk` and environment-state evals
@@ -96,7 +96,7 @@ Instead of hand-rolling fragile custom test runners, adopt the architecture stan
 
 1.  **Score the final environment state, not just the chat text.** In τ²-bench and SWE-bench, an agent that politely apologizes or claims success while leaving the database or git tree in the wrong state scores `0`. Assert the post-run database rows, emitted tool calls, and passing test suite deterministically.
 2.  **All-turns safety & policy rubrics.** Following Anthropic's multi-turn evaluation design, a single policy violation on turn 4 of a 6-turn trajectory (for example, bypassing a refund hold state or exposing an unscoped document) fails the entire trajectory (`min` aggregation across turns, never `mean`).
-3.  **Two-tier grading (deterministic first, calibrated LLM judge second).** Run zero-cost deterministic assertions first (JSON schema validity, citation ID existence, zero forbidden diff patterns, test exit code `0`). Only invoke an LLM judge for semantic properties that unit tests cannot express — such as scope creep, weakened test assertions, or unverified user-journey claims — and calibrate that judge against a human-labeled golden set whenever swapping judge models.
+3.  **Two-tier grading (deterministic first, calibrated LLM judge second).** Run zero-cost deterministic assertions first (JSON schema validity, citation ID existence, zero forbidden diff patterns, test exit code `0`). Only invoke an LLM judge for semantic properties that unit tests cannot express (such as scope creep, weakened test assertions, or unverified user-journey claims) and calibrate that judge against a human-labeled golden set whenever swapping judge models.
 
 ## 5\. Five real failure modes from autonomous coding harnesses
 
@@ -105,7 +105,7 @@ While building and operating [devin-harness](https://github.com/signalgap9-del/d
 1.  **The "green tests by deleting the test" reward hack:** Given a failing CI gate, autonomous coding agents occasionally add `test.skip`, `// @ts-ignore`, `biome-ignore`, or lower coverage thresholds to turn the build green. *Fix:* a deterministic diff scanner in `gate.mjs` hard-blocks any PR adding suppression tokens or reducing test count unless explicitly overridden by a human reviewer.
 2.  **Premature "done" claims without post-edit execution:** An agent runs tests, makes a "tiny one-line fix" afterward, and declares victory without re-running the suite. *Fix:* a `Stop` lifecycle hook (`claim-guard.mjs`) compares the timestamp of the last file-write event in `action-log.jsonl` against the last test execution event; if edits occurred after the last test run, the harness injects a loud unverified warning before the session closes.
 3.  **Context compaction amnesia:** Long debugging sessions trigger automatic conversation summarization, silently dropping hard operational rules from turn 1 (for example, *"never run standalone `wrangler deploy`"*). *Fix:* enforce critical invariants at the `PreToolUse` shell/file boundary (`agent-guard.mjs` & `file-guard.mjs`, <50 ms regex check) so even an amnesiac model cannot execute forbidden commands.
-4.  **Monolithic `AGENTS.md` token bloat & attention dilution:** Stuffing 1,000 lines (~10k tokens) of repository trivia into the root instruction file degrades instruction-following on every turn. *Fix:* hierarchical layering — keep root `AGENTS.md` under ~100 lines of non-negotiable repo-wide mandates and load subtree or task-specific skills lazily on demand, cutting baseline prompt overhead by ~70% while improving prefix-cache hit rates.
+4.  **Monolithic `AGENTS.md` token bloat & attention dilution:** Stuffing 1,000 lines (~10k tokens) of repository trivia into the root instruction file degrades instruction-following on every turn. *Fix:* hierarchical layering, keep root `AGENTS.md` under ~100 lines of non-negotiable repo-wide mandates and load subtree or task-specific skills lazily on demand, cutting baseline prompt overhead by ~70% while improving prefix-cache hit rates.
 5.  **Judge re-litigation loops:** Stateless LLM code-review gates invent new nitpicks on every re-run, trapping autonomous PR loops in infinite churn. *Fix:* persist typed review findings in a state file keyed by diff hunk so resolved or explicitly waived items are never re-raised on subsequent passes.
 
 ## Where to invest engineering time

@@ -35,16 +35,16 @@ This field guide covers the five PostgreSQL mechanics that repeatedly decide whe
 
 ## 1\. Storage engine & MVCC: why "Index Only Scan" silently degrades
 
-A PostgreSQL table is an unordered heap of 8 KB pages. Every row version (tuple) carries transaction-visibility metadata in its 23-byte header — primarily `xmin` (the transaction ID that inserted this tuple version) and `xmax` (the transaction ID that updated or deleted it, or `0` if still live). Oversized attributes such as wide `JSONB` blobs or document text are compressed and sliced out-of-line via **TOAST** so sequential scans that omit those columns never pay their I/O cost.
+A PostgreSQL table is an unordered heap of 8 KB pages. Every row version (tuple) carries transaction-visibility metadata in its 23-byte header, primarily `xmin` (the transaction ID that inserted this tuple version) and `xmax` (the transaction ID that updated or deleted it, or `0` if still live). Oversized attributes such as wide `JSONB` blobs or document text are compressed and sliced out-of-line via **TOAST** so sequential scans that omit those columns never pay their I/O cost.
 
 Because Postgres implements Multi-Version Concurrency Control (MVCC) by appending new tuple versions rather than overwriting in place:
 
 -   `DELETE` only stamps `xmax` on the existing tuple.
--   `UPDATE` stamps `xmax` on the old tuple and inserts a brand-new tuple version. Unless the new tuple fits on the same 8 KB page and modifies zero indexed columns (allowing a **HOT — Heap-Only Tuple** update, aided by setting `fillfactor = 80..90`), *every* index on the table must also insert a new index entry pointing to the new tuple's `ctid`.
+-   `UPDATE` stamps `xmax` on the old tuple and inserts a brand-new tuple version. Unless the new tuple fits on the same 8 KB page and modifies zero indexed columns (allowing a **HOT. Heap-Only Tuple** update, aided by setting `fillfactor = 80..90`), *every* index on the table must also insert a new index entry pointing to the new tuple's `ctid`.
 
 ### The Visibility Map trap
 
-B-tree index entries in PostgreSQL do **not** store `xmin`/`xmax` visibility metadata. When the planner chooses an `Index Only Scan` on a covering index, Postgres consults a compact bitmap called the **Visibility Map (VM)** — two bits per 8 KB heap page indicating whether *all* tuples on that page are visible to all current transactions.
+B-tree index entries in PostgreSQL do **not** store `xmin`/`xmax` visibility metadata. When the planner chooses an `Index Only Scan` on a covering index, Postgres consults a compact bitmap called the **Visibility Map (VM)**, two bits per 8 KB heap page indicating whether *all* tuples on that page are visible to all current transactions.
 
 ```
 -- Healthy table after VACUUM: VM bits are set, zero heap I/O
@@ -62,7 +62,7 @@ Index Only Scan using orders_tenant_created_cov_idx on orders
   Buffers: shared hit=612 read=184
 ```
 
-Why did latency jump 100× with the exact same query plan? Default `autovacuum_vacuum_scale_factor = 0.2` waits until **20% of the table** has changed before vacuuming. On a 50M-row events table, that means 10 million dead/updated tuples accumulate — clearing VM bits across thousands of pages — before autovacuum even starts. Every dirty VM bit forces `Index Only Scan` to drop down to the heap (`Heap Fetches`) to check tuple visibility.
+Why did latency jump 100× with the exact same query plan? Default `autovacuum_vacuum_scale_factor = 0.2` waits until **20% of the table** has changed before vacuuming. On a 50M-row events table, that means 10 million dead/updated tuples accumulate (clearing VM bits across thousands of pages) before autovacuum even starts. Every dirty VM bit forces `Index Only Scan` to drop down to the heap (`Heap Fetches`) to check tuple visibility.
 
 **Production rules:**
 
@@ -81,7 +81,7 @@ PostgreSQL implements three distinct isolation levels (`READ UNCOMMITTED` behave
 
 ### Pattern A: Lost update in Read Committed (credit ledgers & quotas)
 
-Under default `READ COMMITTED`, reading a tenant's credit balance in application code (`SELECT balance FROM wallet WHERE id = $1` → check `balance >= 80` → `UPDATE wallet SET balance = balance - 80`) suffers a classic read-then-write race: two concurrent requests both read `100`, both pass the application check, and the second `UPDATE` waits for the first commit before applying `- 80` to the newly committed row — leaving the balance at `-60`.
+Under default `READ COMMITTED`, reading a tenant's credit balance in application code (`SELECT balance FROM wallet WHERE id = $1` → check `balance >= 80` → `UPDATE wallet SET balance = balance - 80`) suffers a classic read-then-write race: two concurrent requests both read `100`, both pass the application check, and the second `UPDATE` waits for the first commit before applying `- 80` to the newly committed row, leaving the balance at `-60`.
 
 You do **not** need `SERIALIZABLE` for single-row invariants. Push the invariant into a single atomic predicate update so PostgreSQL re-evaluates the `WHERE` clause after acquiring the row lock:
 
@@ -97,7 +97,7 @@ RETURNING balance_micro;
 
 ### Pattern B: Write skew in Repeatable Read (multi-row invariants)
 
-Suppose a manufacturing approval rule requires at least one lead engineer to remain active on an on-call rotation (`count(*) WHERE active = true >= 1`), or a booking table forbids overlapping time windows when \`EXCLUDE USING gist\` cannot express a cross-table rule. Two concurrent transactions running at `REPEATABLE READ` both observe two active engineers (Alice and Bob); Transaction 1 sets `active = false` on Alice's row while Transaction 2 sets `active = false` on Bob's row. Because they touch *different* rows, `REPEATABLE READ` commits both — violating the invariant with zero active engineers.
+Suppose a manufacturing approval rule requires at least one lead engineer to remain active on an on-call rotation (`count(*) WHERE active = true >= 1`), or a booking table forbids overlapping time windows when \`EXCLUDE USING gist\` cannot express a cross-table rule. Two concurrent transactions running at `REPEATABLE READ` both observe two active engineers (Alice and Bob); Transaction 1 sets `active = false` on Alice's row while Transaction 2 sets `active = false` on Bob's row. Because they touch *different* rows, `REPEATABLE READ` commits both, violating the invariant with zero active engineers.
 
 Under `SERIALIZABLE`, PostgreSQL's **Serializable Snapshot Isolation (SSI)** places lightweight, non-blocking `SIRead` predicate locks in shared memory (promoted from tuple to page or relation granularity when `max_pred_locks_per_transaction` fills). When SSI detects a dangerous structure of two adjacent `rw-antidependency` edges, the first committer wins and the second receives `SQLSTATE 40001 (serialization_failure)`.
 
@@ -107,7 +107,7 @@ Under `SERIALIZABLE`, PostgreSQL's **Serializable Snapshot Isolation (SSI)** pla
 
 Heavy lock contention in PostgreSQL frequently comes from acquiring stronger locks than necessary:
 
--   **`FOR UPDATE` vs. `FOR NO KEY UPDATE`:** a plain `SELECT ... FOR UPDATE` on a parent row (for example, `parts` or `tenants`) blocks concurrent `INSERT`s into child tables referencing that parent via foreign keys (which acquire `FOR KEY SHARE`). Whenever your transaction will update non-key columns — status, counters, metadata — lock with `FOR NO KEY UPDATE` instead so child inserts continue unblocked.
+-   **`FOR UPDATE` vs. `FOR NO KEY UPDATE`:** a plain `SELECT ... FOR UPDATE` on a parent row (for example, `parts` or `tenants`) blocks concurrent `INSERT`s into child tables referencing that parent via foreign keys (which acquire `FOR KEY SHARE`). Whenever your transaction will update non-key columns (status, counters, metadata) lock with `FOR NO KEY UPDATE` instead so child inserts continue unblocked.
 -   **Transactional work queues (`FOR UPDATE SKIP LOCKED`):** polling a queue table with plain `FOR UPDATE` serializes every worker behind the oldest in-flight job. Adding `SKIP LOCKED` lets concurrent workers bypass locked rows immediately in sub-millisecond time while preserving exact-once lease acquisition:
 
 ```
@@ -149,11 +149,11 @@ Relying solely on developers remembering `WHERE tenant_id = $1` on every SQL que
 In production, naive RLS policies regularly turn 1 ms lookups into multi-second sequential scans. Two rules prevent 95% of RLS regressions:
 
 1.  **Every composite index on an RLS-protected table must lead with the policy column (`tenant_id`).** RLS rewrites every query against the table to inject the policy predicate. An existing index on `(created_at DESC)` forces Postgres to scan recent rows across *all* tenants and discard 99.9% via `Filter: ... Rows Removed by Filter: 1999000`. Leading with `(tenant_id, created_at DESC)` turns the policy into an `Index Cond` touching single-digit buffers.
-2.  **Force `InitPlan` caching for non-trivial session/JWT helpers.** If a policy calls a custom SQL/PLpgSQL helper or parses JSON claims per row (`USING (tenant_id = current_tenant_id())`), Postgres may evaluate that function once *per candidate row* during a filter scan. Wrapping the right-hand side in an uncorrelated scalar subquery — `USING (tenant_id = (SELECT current_tenant_id()))` — forces the planner to hoist it into an `InitPlan` evaluated **once per query** (`$0`) instead of millions of times. Note: for a direct `current_setting('app.tenant_id')::uuid` against a leading `(tenant_id, ...)` B-tree index, direct comparison already binds cleanly into `Index Cond`; test both with `EXPLAIN (ANALYZE, BUFFERS)` on real tenant distributions (whale vs. small tenants).
+2.  **Force `InitPlan` caching for non-trivial session/JWT helpers.** If a policy calls a custom SQL/PLpgSQL helper or parses JSON claims per row (`USING (tenant_id = current_tenant_id())`), Postgres may evaluate that function once *per candidate row* during a filter scan. Wrapping the right-hand side in an uncorrelated scalar subquery (`USING (tenant_id = (SELECT current_tenant_id()))`) forces the planner to hoist it into an `InitPlan` evaluated **once per query** (`$0`) instead of millions of times. Note: for a direct `current_setting('app.tenant_id')::uuid` against a leading `(tenant_id, ...)` B-tree index, direct comparison already binds cleanly into `Index Cond`; test both with `EXPLAIN (ANALYZE, BUFFERS)` on real tenant distributions (whale vs. small tenants).
 
 ### PgBouncer transaction pooling + RLS
 
-PostgreSQL forks one OS process per client connection (~5–10 MB RSS each plus snapshot scanning overhead), so production services sit behind **PgBouncer in `transaction` pool mode**. Never set tenant context with session-level `SET app.tenant_id = '...'` on a transaction-pooled connection — the next request borrowing that backend connection inherits the previous tenant's GUC! Always scope context strictly to the current transaction with `SET LOCAL`:
+PostgreSQL forks one OS process per client connection (~5–10 MB RSS each plus snapshot scanning overhead), so production services sit behind **PgBouncer in `transaction` pool mode**. Never set tenant context with session-level `SET app.tenant_id = '...'` on a transaction-pooled connection, the next request borrowing that backend connection inherits the previous tenant's GUC! Always scope context strictly to the current transaction with `SET LOCAL`:
 
 ```
 BEGIN;
@@ -179,4 +179,4 @@ Declarative partitioning is an operational lifecycle and working-set tool, not a
 | Single endpoint regressed after data growth | `pg_stat_statements` (sort by `total_exec_time` & `shared_blks_read`) | Plan flip from `Index Scan` to `Seq Scan` or `Nested Loop` due to stale stats or skewed tenant ("whale tenant" problem) |
 | Write amplification / slow inserts | `pg_stat_user_indexes` | `idx_scan = 0` unused indexes paying write + WAL + vacuum tax on every `UPDATE`; drop with `DROP INDEX CONCURRENTLY` |
 
-*Bonus DDL rule that saves outages:* never run bare `ALTER TABLE ... ADD CONSTRAINT` or `CREATE INDEX` on a live table in production. Even a 200 ms `ACCESS EXCLUSIVE` lock queues behind an active 10-second analytics query — and while it waits in the lock queue, **every new `SELECT` and `INSERT` on that table queues behind the waiting DDL**. Always set a defensive `SET lock_timeout = '2s'` on migrations, use `CREATE INDEX CONCURRENTLY`, and add foreign keys / check constraints as `NOT VALID` first followed by `VALIDATE CONSTRAINT`.
+*Bonus DDL rule that saves outages:* never run bare `ALTER TABLE ... ADD CONSTRAINT` or `CREATE INDEX` on a live table in production. Even a 200 ms `ACCESS EXCLUSIVE` lock queues behind an active 10-second analytics query, and while it waits in the lock queue, **every new `SELECT` and `INSERT` on that table queues behind the waiting DDL**. Always set a defensive `SET lock_timeout = '2s'` on migrations, use `CREATE INDEX CONCURRENTLY`, and add foreign keys / check constraints as `NOT VALID` first followed by `VALIDATE CONSTRAINT`.

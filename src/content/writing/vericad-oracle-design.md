@@ -79,7 +79,7 @@ verification failures are data, not exceptions
 
 The candidate must expose two things at module scope: `parts`, a dictionary of solids in final assembly positions, and `datums`, named geometric references such as axes and planes. That second requirement is intentional. vericad does not try to infer that a cylindrical face is "the pin axis" from raw B-rep geometry; feature recognition is a separate research-grade problem. Requiring the agent to declare its datums makes the verification contract exact, and declaring what you built is part of engineering rigor.
 
-The stable output object is a `Verdict`: task id, solved flag, weighted score, per-constraint results, optional execution error, and metrics. It is machine-readable first because the primary consumer is not a human reading a report — it is a harness deciding what to do next.
+The stable output object is a `Verdict`: task id, solved flag, weighted score, per-constraint results, optional execution error, and metrics. It is machine-readable first because the primary consumer is not a human reading a report. It is a harness deciding what to do next.
 
 ## 3\. What vericad checks
 
@@ -102,7 +102,7 @@ Failure feedback is written for a machine consumer. It carries the measured valu
 
 ```
 INTERFERENCE: 'pin' overlaps 'plate' by 8.412 mm³ (limit 0.001 mm³). Rigid parts
-cannot occupy the same volume — shrink the inserted feature, enlarge the receiving
+cannot occupy the same volume, shrink the inserted feature, enlarge the receiving
 feature, or correct placement.
 ```
 

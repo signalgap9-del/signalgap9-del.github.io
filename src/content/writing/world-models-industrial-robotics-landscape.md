@@ -11,7 +11,7 @@ topics:
   - "Industrial Robotics"
   - "Reinforcement Learning"
   - "Model Predictive Control"
-abstract: "Maps the end-to-end architecture connecting learned models to physical industrial robots — from perception and world models to bounded controller interfaces (Position Registers, external offsets, and ROS 2 drivers). Surveys commercial 2026 deployments alongside the four open-source world-model families (V-JEPA 2, TD-MPC2, Cosmos-Policy, PhysicsNeMo) and GPU physics simulators (MuJoCo Playground 1.0, Newton, Genesis), and reports our first reproducible benchmark in LISA comparing 1-step teacher-forcing against multi-step latent rollout consistency."
+abstract: "Maps the end-to-end architecture connecting learned models to physical industrial robots, from perception and world models to bounded controller interfaces (Position Registers, external offsets, and ROS 2 drivers). Surveys commercial 2026 deployments alongside the four open-source world-model families (V-JEPA 2, TD-MPC2, Cosmos-Policy, PhysicsNeMo) and GPU physics simulators (MuJoCo Playground 1.0, Newton, Genesis), and reports our first reproducible benchmark in LISA comparing 1-step teacher-forcing against multi-step latent rollout consistency."
 limitations:
   - "Commercial company architectures are synthesized from public technical documentation, interviews, and job descriptions as of December 2026, not proprietary source inspection."
   - "The LISA world-model benchmark runs on a deterministic 2-DOF planar manipulator (RK4 Lagrangian dynamics) on CPU; scaling to 6-DOF industrial arms and contact-rich molten-pool physics requires GPU simulation and site-specific safety validation."
@@ -52,8 +52,8 @@ When engineers ask *"what model do you actually train to control an industrial w
 | Role | Trained on | Concrete model family | What it outputs |
 |---|---|---|---|
 | **1. Perception / Metrology** | Synchronized camera frames (with semi-automated SAM 2 masks) + laser line scans | `YOLOv11-seg` / `SegFormer` (TensorRT, 10–15 ms) + deterministic geometry extractor | Low-dimensional physical state (seam center, root gap, molten-pool width, arc length, wire angle) |
-| **2. World Model / Physics Surrogate** | Pre/during/post process transitions `(state_t, action_t) → state_{t+1}` and offline FEM/CFD rollouts | Latent dynamics (`V-JEPA 2-AC`, `TD-MPC2`), video diffusion (`Cosmos-Policy`), or mesh GNN (`PhysicsNeMo` MeshGraphNet / Transolver) | Predicted next physical state, thermal distortion, bead geometry, or cumulative reward value — **1,000x faster than FEM** |
-| **3. Control Policy** | Trained **inside the world model** (RL) or on operator joystick-delta demonstrations (IL / Offline RL) | `PPO` / `TD3` / `IQL` residual policy, `CEM`/`MPPI` planner, or `LeRobot ACT` / `SPOT` | **Bounded residual deltas** `(Δy, Δz, Δangle, Δcurrent, Δspeed, Δweave)` — never unconstrained joint torques |
+| **2. World Model / Physics Surrogate** | Pre/during/post process transitions `(state_t, action_t) → state_{t+1}` and offline FEM/CFD rollouts | Latent dynamics (`V-JEPA 2-AC`, `TD-MPC2`), video diffusion (`Cosmos-Policy`), or mesh GNN (`PhysicsNeMo` MeshGraphNet / Transolver) | Predicted next physical state, thermal distortion, bead geometry, or cumulative reward value. **1,000x faster than FEM** |
+| **3. Control Policy** | Trained **inside the world model** (RL) or on operator joystick-delta demonstrations (IL / Offline RL) | `PPO` / `TD3` / `IQL` residual policy, `CEM`/`MPPI` planner, or `LeRobot ACT` / `SPOT` | **Bounded residual deltas** `(Δy, Δz, Δangle, Δcurrent, Δspeed, Δweave)`, never unconstrained joint torques |
 | **4. Supervisory Reasoning Agent** | CAD/STEP geometry, WPS specifications, operational ontology, simulator verdicts | Local or frontier LLM + MCP tools + deterministic simulation gate | Job selection, offline seam sequence, parameter bounds, recovery diagnosis, and audit evidence |
 
 ## 2. How AI outputs physically move an industrial robot
@@ -70,9 +70,9 @@ Instead, the AI stack connects through **narrow, hardware-clamped industrial int
 
 Public technical disclosures and engineering job specifications from December 2026 show remarkable convergence across the companies actually shipping robots onto factory floors:
 
-- **Path Robotics (`Obsidian`, US — tens of millions of welded inches):** Uses 2 cameras + 4 lasers around the torch for sub-millimeter point clouds, trains a **Weld World Model** of solid-liquid-solid welding physics, and trains an **RL agent inside that world model** for edge seam-by-seam welding. Notably, Path's own hiring structure splits **World Models** and **RL** (welding) from **Robot Learning / VLA** (part manipulation, fit-up, and assembly).
+- **Path Robotics (`Obsidian`, US, tens of millions of welded inches):** Uses 2 cameras + 4 lasers around the torch for sub-millimeter point clouds, trains a **Weld World Model** of solid-liquid-solid welding physics, and trains an **RL agent inside that world model** for edge seam-by-seam welding. Notably, Path's own hiring structure splits **World Models** and **RL** (welding) from **Robot Learning / VLA** (part manipulation, fit-up, and assembly).
 - **Novarc Technologies (`NovAI`, pipe welding):** Places an optical sensor milliseconds ahead of the arc and runs high-speed computer vision + neural networks to modulate arc voltage, wire feed speed, weave amplitude, and travel speed in real time, bootstrapped with operator pendant/joystick offset recording.
-- **Factory VLA deployments (HD Hyundai Robotics, FAW, Trener Robotics, Boston Dynamics):** Consistently target **manipulation** — kitting, bin picking, part loading, machine tending, and assembly — where 5–20 mm vision-language generalization is the bottleneck rather than sub-millimeter thermal-process physics.
+- **Factory VLA deployments (HD Hyundai Robotics, FAW, Trener Robotics, Boston Dynamics):** Consistently target **manipulation** (kitting, bin picking, part loading, machine tending, and assembly) where 5–20 mm vision-language generalization is the bottleneck rather than sub-millimeter thermal-process physics.
 
 ## 4. The 2026 open-source world-model and simulator stack
 
@@ -93,11 +93,11 @@ On a controlled 160-episode benchmark (120 train / 20 val / 20 test split strict
 
 | Model / Planner | 1-step RMSE | 20-step Rollout RMSE | 20-step EE Error | MPC Success Rate | Collisions |
 |---|---:|---:|---:|---:|---:|
-| Random baseline | — | — | — | 0% (0/4) | 0 |
+| Random baseline | (|) |. | 0% (0/4) | 0 |
 | `wm-1step` (teacher forcing only, $K=1$) | **0.172** | 1.482 | 40.6 cm | 25% (1/4) | 0 |
 | `wm-multistep` (latent consistency, $K=8$) | 0.258 | **0.876 (-41%)** | **31.0 cm** | **50% (2/4)** | 0 |
 | `oracle-cem` (ground-truth RK4 simulator) | 0.000 | 0.000 | 0.0 cm | 50% (2/4) | 0 |
 
 Two findings stand out even on this small CPU baseline:
 1. **1-step loss lies about control quality.** The 1-step teacher-forcing model achieved lower 1-step error (`0.172` vs `0.258`) yet suffered severe autoregressive drift by step 20 (`1.482` vs `0.876`), cutting downstream MPC success in half (`25%` vs `50%`).
-2. **Independent simulation oracles keep evaluation honest.** Because the oracle grades final goal tolerance, obstacle clearance, and joint limits strictly outside the learned model, both the multi-step improvement and the remaining ceiling of CEM horizon length (`50%` even under the exact oracle) remain immediately visible — establishing the exact baseline before scaling to GPU simulators (`MuJoCo Playground` / `Newton`) and longer-horizon learned value functions (`TD-MPC2`).
+2. **Independent simulation oracles keep evaluation honest.** Because the oracle grades final goal tolerance, obstacle clearance, and joint limits strictly outside the learned model, both the multi-step improvement and the remaining ceiling of CEM horizon length (`50%` even under the exact oracle) remain immediately visible, establishing the exact baseline before scaling to GPU simulators (`MuJoCo Playground` / `Newton`) and longer-horizon learned value functions (`TD-MPC2`).
