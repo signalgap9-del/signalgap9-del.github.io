@@ -27,6 +27,8 @@ python tools/sync_dates.py
 python tools/validate_site.py
 ```
 
+Sitemap freshness: after any content change, run `python tools/update_sitemap.py` before committing — it regenerates `sitemap.xml` lastmod values from git history (the honest freshness signal Google uses for crawl priority). Never hand-edit sitemap lastmod. Note: there is no legitimate API for periodic indexing requests — sitemap accuracy is the real lever.
+
 `sync_dates.py` rewrites: `writing/index.html` card badges, `writing/<slug>.html` byline tokens (so committed HTML stays correct even if a rebuild was skipped), and `projects/<slug>.html` meta dates from the registry. It is deterministic and idempotent; `--check` exits 1 when anything is out of sync. Machine-readable ISO dates in meta tags/JSON-LD are not badges and stay ISO. Career and education dates in `experience/`, `resume.html`, and the homepage timeline are content, not publication badges — do not sync them.
 
 ## Public-fact constraints
