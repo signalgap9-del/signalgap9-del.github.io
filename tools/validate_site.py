@@ -19,7 +19,7 @@ TEXT_FILES = sorted(
 
 FORBIDDEN = [
     (re.compile(r"\bainx\b", re.I), "employer name must never appear in public artifacts"),
-    (re.compile(r"\bingkle\b", re.I), "ingkle must not be used as portfolio positioning evidence"),
+    # ingkle rule retired 2026-12-21: user joined ingkle as AI Engineer.
     (re.compile(r"Applied AI\s*(?:&amp;|&)\s*Full-Stack", re.I), "compound slash-style title is banned"),
     (re.compile(r"semiconductor equipment makers?", re.I), "do not tie semiconductor equipment customers to the employer"),
     (re.compile(r"automotive OEM", re.I), "do not tie automotive OEM customers to the employer"),
