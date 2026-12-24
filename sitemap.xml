@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
@@ -22,87 +22,92 @@
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/agent-architecture-evals.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/agent-harnesses-rlvr-engineering.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/agent-operations-production.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/agents.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://signalgap9-del.github.io/writing/asset-administration-shell-agents.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/bounded-deterministic-simulation-patent.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/cad-agents-rust-benchmarks.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/freightscaler.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/graphrag-ecommerce.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/manufacturing-ai-agents-verification.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/multimodal-agent-architecture.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/onprem-ai-services.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/onprem-llm.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/oss-stack.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/physical-ai-control-boundaries.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/physical-ai-instrumentation.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/postgres-internals.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/rl-environments-data-engines.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
@@ -112,22 +117,22 @@
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/tenant-rag.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/vericad-oracle-design.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/verification-ladder-agents.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/world-models-industrial-robotics-landscape.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
@@ -163,6 +168,16 @@
   <url>
     <loc>https://signalgap9-del.github.io/about.html</loc>
     <lastmod>2026-12-18</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://signalgap9-del.github.io/de/writing.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://signalgap9-del.github.io/de/writing/asset-administration-shell-agents.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
