@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writingDe', ({ data }) => !data.draft);
+  const enPosts = await getCollection('writing', ({ data }) => !data.draft);
+  const enSlugs = new Set(enPosts.map((p) => p.id.replace(/\.mdx?$/, '')));
+  return posts.map((post) => {
+    const slug = post.id.replace(/\.mdx?$/, '');
+    return {
+      params: { slug },
+      props: {
+        post,
+        alternateUrl: enSlugs.has(slug)
+          ? `https://signalgap9-del.github.io/writing/${slug}.html`
+          : undefined,
+      },
+    };
+  });
+}
+
+const { post, alternateUrl } = Astro.props;
+const { Content } = await render(post);
+---
+<ArticleLayout entry={post} lang="de" alternateUrl={alternateUrl}>
+  <Content />
+</ArticleLayout>

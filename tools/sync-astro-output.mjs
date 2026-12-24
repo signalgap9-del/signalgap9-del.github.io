@@ -16,4 +16,9 @@ for (const file of fs.readdirSync(distWriting)) {
 if (fs.existsSync(path.join('dist', '_astro'))) {
   fs.cpSync(path.join('dist', '_astro'), '_astro', { recursive: true });
 }
+const distDe = path.join('dist', 'de');
+if (fs.existsSync(distDe)) {
+  fs.cpSync(distDe, 'de', { recursive: true });
+  console.log('synced de/ tree');
+}
 console.log(`copied ${copied} generated writing pages into writing/ and synced _astro assets`);

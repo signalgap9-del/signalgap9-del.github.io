@@ -4,15 +4,25 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('writing', ({ data }) => !data.draft);
-  return posts.map((post) => ({
-    params: { slug: post.id.replace(/\.mdx?$/, '') },
-    props: { post },
-  }));
+  const dePosts = await getCollection('writingDe', ({ data }) => !data.draft);
+  const deSlugs = new Set(dePosts.map((p) => p.id.replace(/\.mdx?$/, '')));
+  return posts.map((post) => {
+    const slug = post.id.replace(/\.mdx?$/, '');
+    return {
+      params: { slug },
+      props: {
+        post,
+        alternateUrl: deSlugs.has(slug)
+          ? `https://signalgap9-del.github.io/de/writing/${slug}.html`
+          : undefined,
+      },
+    };
+  });
 }
 
-const { post } = Astro.props;
+const { post, alternateUrl } = Astro.props;
 const { Content } = await render(post);
 ---
-<ArticleLayout entry={post}>
+<ArticleLayout entry={post} lang="en" alternateUrl={alternateUrl}>
   <Content />
 </ArticleLayout>

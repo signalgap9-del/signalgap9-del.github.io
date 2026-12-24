@@ -2,13 +2,17 @@
 import BaseLayout from './BaseLayout.astro';
 import '../styles/article.css';
 
-const { entry } = Astro.props;
+const { entry, lang = 'en', alternateUrl } = Astro.props;
 const { title, description, pubDate, updatedDate, kind, evidence, topics, abstract, limitations, references } = entry.data;
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const formatDate = (d: Date) => `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 const date = formatDate(pubDate);
+const selfUrl = new URL(Astro.url.pathname, 'https://signalgap9-del.github.io').toString();
 ---
-<BaseLayout title={`${title} | Yunseop Im`} description={description} current="Writing">
+<BaseLayout title={`${title} | Yunseop Im`} description={description} current="Writing" lang={lang}>
+  <link slot="head" rel="alternate" hreflang={lang} href={selfUrl} />
+  <link slot="head" rel="alternate" hreflang="x-default" href={lang === 'en' ? selfUrl : selfUrl.replace('/de/writing/', '/writing/')} />
+  {alternateUrl && <link slot="head" rel="alternate" hreflang={lang === 'en' ? 'de' : 'en'} href={alternateUrl} />}
   <main class="article-shell">
     <div class="backnav">
       <a href="/">Home</a><span>/</span><a href="/writing/">Writing</a><span>·</span><a href="/research/">Research</a><span>·</span><a href="/artifacts/">Artifacts</a><span>·</span><a href="/experience/">Experience</a>
@@ -16,7 +20,7 @@ const date = formatDate(pubDate);
     <article>
       <h1>{title}</h1>
       <p class="article-meta">
-        Yunseop Im · Lead AI Engineer · {date}{updatedDate && ` · updated ${formatDate(updatedDate)}`} · {kind}
+        Yunseop Im · AI Engineer · {date}{updatedDate && ` · updated ${formatDate(updatedDate)}`} · {kind}
       </p>
       <div class="abstract">
         <div class="label">Abstract</div>

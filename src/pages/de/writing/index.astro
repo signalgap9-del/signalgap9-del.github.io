@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const formatDate = (d: Date) => `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+const posts = (await getCollection('writingDe', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+<BaseLayout title="Writing (Deutsch) — Yunseop Im" description="Technische Analysen auf Deutsch: Industrie-KI-Agenten, Verifikation, Asset Administration Shell und industrielle Ontologien." current="Writing" lang="de">
+  <main>
+    <section class="page-hero">
+      <p class="kicker">Writing — Deutsch</p>
+      <h1>Technische Analysen mit Behauptungen, Evidenz und Grenzen.</h1>
+      <p class="lede">Deutschsprachige Fassungen ausgewählter Artikel zu industriellen KI-Agenten, Verifikation und standardisierten Maschinendaten. Die vollständige englische Bibliothek liegt unter <a href="/writing/">/writing/</a>.</p>
+    </section>
+    <section class="section">
+      <div class="evidence-list">
+        {posts.map((post) => (
+          <article class="evidence-item">
+            <div class="kind">{formatDate(post.data.pubDate)} · {post.data.kind}</div>
+            <div>
+              <h3><a href={`/de/writing/${post.id.replace(/\.mdx?$/, '')}.html`}>{post.data.title}</a></h3>
+              <p>{post.data.description}</p>
+              <div class="meta-row">{post.data.topics.map((topic) => <span>{topic}</span>)}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
