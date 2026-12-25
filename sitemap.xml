@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
@@ -133,6 +133,11 @@
   <url>
     <loc>https://signalgap9-del.github.io/writing/world-models-industrial-robotics-landscape.html</loc>
     <lastmod>2026-12-24</lastmod>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://signalgap9-del.github.io/writing/z3-solver-agent-verification.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.90</priority>
   </url>
   <url>

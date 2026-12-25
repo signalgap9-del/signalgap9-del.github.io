@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Resume. Yunseop Im</title>
-<meta name="description" content="Resume of Yunseop Im, a lead AI engineer working on LLM agent systems, machine learning post-training, verification, and industrial AI.">
+<meta name="description" content="Resume of Yunseop Im, an AI engineer working on LLM agent systems, machine learning post-training, verification, and industrial AI.">
 <link rel="canonical" href="https://signalgap9-del.github.io/resume.html">
 <meta property="og:site_name" content="Yunseop Im">
 <meta property="og:url" content="https://signalgap9-del.github.io/resume.html">
 <meta property="og:title" content="Resume. Yunseop Im">
-<meta property="og:description" content="Research engineer working on LLM agent systems, machine learning post-training, verification, and industrial AI.">
+<meta property="og:description" content="AI engineer working on LLM agent systems, machine learning post-training, verification, and industrial AI.">
 <meta property="og:type" content="profile">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
@@ -109,14 +109,14 @@
 
 <section>
   <h2>Summary</h2>
-  <p class="summary">Research engineer building production agent systems whose outputs can be checked: multi-step harnesses operating engineering software, solver- and simulation-backed verification loops, verifier-filtered post-training data, evaluation gates, and on-premise inference. Current domain focus is physical AI for semiconductor equipment operations under national government-funded R&amp;D programs — fault detection and classification, predictive maintenance, and equipment-health estimation over equipment sensor traces; solver-verified control actions; and evaluation infrastructure for production industrial systems.</p>
+  <p class="summary">AI engineer building production agent systems whose outputs can be checked: multi-step harnesses operating engineering software, solver- and simulation-backed verification loops, verifier-filtered post-training data, evaluation gates, and on-premise inference. Domain focus is physical AI for semiconductor equipment operations under Korean national government-funded R&amp;D programs — fault detection and classification, predictive maintenance, and equipment-health estimation over equipment sensor traces; solver-verified control actions; and evaluation infrastructure for production industrial systems. Independent open-source research (LISA) on verification oracles and post-training infrastructure for industrial agents, including a literature-grounded research program on semiconductor equipment AI.</p>
 </section>
 
 <section>
   <h2>Experience</h2>
 
   <div class="item">
-    <div class="head"><h3>AI Engineer, ingkle</h3><span class="when">Jan 2027 – Present</span></div>
+    <div class="head"><h3>AI Engineer, ingkle</h3><span class="when">Starting Jan 2027</span></div>
     <div class="sub">Full-time · South Korea</div>
     <ul>
       <li>Develop physical AI for semiconductor equipment operations under Korean national government-funded R&amp;D programs: fault detection and classification, predictive maintenance, and remaining-useful-life estimation over multivariate equipment sensor traces — chamber pressure, RF power, temperature, gas flow.</li>
@@ -168,17 +168,13 @@
   </div>
 
   <div class="item">
-    <div class="head"><h3>LISA, control plane for domain-specialized agents</h3><span class="when">Open source</span></div>
+    <div class="head"><h3>LISA — Laboratory for Industrial and Scientific Agents, verification control plane for post-training industrial agents</h3><span class="when">Open source · creator &amp; maintainer</span></div>
+    <div class="sub"><a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents</a></div>
     <ul>
-      <li>Offline-first control plane for domain packs, independent oracles, replayable evidence bundles, verifier-filtered datasets, SFT/QLoRA/DPO training, vLLM serving, and strict pass^k promotion gates.</li>
-      <li>Active Physical AI &amp; world-model track: world models, simulation-gated reinforcement learning, and three-frequency control boundaries for precision industrial robotics (<a href="/writing/physical-ai-control-boundaries.html">technical analysis</a>).</li>
-    </ul>
-  </div>
-
-  <div class="item">
-    <div class="head"><h3>vericad, verification oracle for CAD-generating agents</h3><span class="when">Open source</span></div>
-    <ul>
-      <li>Machine-checkable interference, coaxiality, clearance, dimension, and insertion checks return structured verdicts for agent self-repair and carefully bounded RLVR reward experiments.</li>
+      <li>Offline-first verification control plane: independent verifiers decide correctness of agent-generated work, evidence bundles are hash-chained and replayable offline, and training datasets are verifier-filtered (SFT/QLoRA/DPO on TRL/PEFT, vLLM serving). A recursive improvement loop promotes a candidate checkpoint only when measured performance strictly improves over baseline on held-out tasks; train/eval contamination is a hard error, and regression terminates the recursion. Ships an MCP server so Claude Code and Codex call verification as a native tool.</li>
+      <li>Verification contracts for infrastructure configuration (Dockerfile, Kubernetes, OpenTofu, GitHub Actions) plus a geometric oracle built on the OpenCASCADE CAD kernel — machine-checkable interference, coaxiality, clearance, dimension, and insertion verdicts feeding agent self-repair loops and bounded RLVR reward experiments.</li>
+      <li>Literature-grounded research program (36 working documents, primary sources) toward semiconductor-equipment domain packs: SECS/GEM and SEMI EDA as a standards-first data plane; analysis of where learned control enters equipment control hierarchies — endpoint detection, run-to-run correction, supervisory tuning — versus where it must not; latent world-model architectures (JEPA family) for multivariate equipment sensor traces, including their documented failure modes and verification-gated defenses.</li>
+      <li>Physical AI control-boundary analysis: world models, simulation-gated reinforcement learning, and three-frequency control separation for precision industrial systems (<a href="/writing/physical-ai-control-boundaries.html">technical analysis</a>).</li>
     </ul>
   </div>
 
@@ -216,11 +212,11 @@
 <section>
   <h2>Education</h2>
   <div class="item">
-    <div class="head"><h3>Georgia Institute of Technology, M.S. Computer Science, AI specialization</h3><span class="when">2023. Expected 2027</span></div>
+    <div class="head"><h3>Georgia Institute of Technology, M.S. Computer Science, AI specialization</h3><span class="when">Aug 2023 – Expected Mar 2027</span></div>
     <ul><li>Graduate coursework includes machine learning, operating systems, computer networks, software architecture, and distributed systems.</li></ul>
   </div>
   <div class="item">
-    <div class="head"><h3>Tech University of Korea, B.S. Mechanical Engineering</h3><span class="when">2015, 2022</span></div>
+    <div class="head"><h3>Tech University of Korea, B.S. Mechanical Engineering</h3><span class="when">2015 – 2022</span></div>
   </div>
 </section>
 
@@ -228,7 +224,7 @@
   <h2>Technical skills</h2>
   <p><b>Agent systems:</b> multi-step harnesses, MCP, context compaction, guardrails, checkpoint/rollback, trajectory capture, verifier-guided repair, agent evaluation, stateful property-based testing (Hypothesis), invariant verification with SMT solvers (Z3).</p>
   <p><b>ML, DL, RL, and inference:</b> machine learning, deep learning, reinforcement learning/RLVR, world models, verifier-filtered datasets, SFT/QLoRA, DPO, TRL/PEFT, golden datasets, pass^k gates, vLLM, SGLang, quantization, structured outputs.</p>
-  <p><b>Industrial AI:</b> CAD/PLM automation, solver verification, engineering retrieval, manufacturing ontologies, ISA-95/SEMI-aligned modeling, synthetic domain packs.</p>
+  <p><b>Industrial AI:</b> semiconductor equipment sensor traces (fault detection and classification, predictive maintenance, remaining-useful-life estimation), SECS/GEM and SEMI EDA standards, CAD/PLM automation, solver verification, engineering retrieval, manufacturing ontologies, ISA-95-aligned modeling, synthetic domain packs.</p>
   <p><b>Software:</b> Python, TypeScript, Java, SQL, FastAPI, React, Spring Boot, PostgreSQL, Redis, Kafka, AWS, Google Cloud, Cloudflare Workers, Docker, Terraform, CI/CD.</p>
 </section>
 
