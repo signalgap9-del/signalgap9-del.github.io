@@ -111,8 +111,48 @@
 </header>
 
 <section>
-  <h2>Summary</h2>
-  <p class="summary">AI engineer building verification-first agent systems for physical and industrial engineering environments. When an agent proposes a change to an industrial system — a design, a configuration, or an equipment parameter — an independent proof gate, not model confidence, decides whether the change is valid. Joining ingkle in January 2027 to work on physical AI for semiconductor equipment operations under Korean national government-funded R&amp;D programs, and developing the underlying verification and post-training infrastructure openly in LISA.</p>
+  <h2>Research interests</h2>
+  <p class="summary">Verifiable agent systems for physical and industrial AI: proof-gated execution, post-training, and solver-backed verification over real equipment and engineering data.</p>
+</section>
+
+<section>
+  <h2>Selected artifacts &amp; publications</h2>
+
+  <div class="item">
+    <div class="head"><h3>CPU-Only Reproduction of InSpatio-R2S2R &amp; Latency-Gate Analysis</h3><span class="when">Dec 2026</span></div>
+    <div class="sub">alphaXiv ml-paper-audits community post + system report &nbsp;·&nbsp; <a href="https://www.alphaxiv.org/communities/ml-paper-audits/posts/inspatio-r2s2r-s-max-step-latency-ms-gate-checks-only-p95-step-ms-1-399-ms-act">Post</a> <a href="https://signalgap9-del.github.io/writing/r2s2r-cpu-reproduction.html">Write-up</a></div>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Reproduced both public headless MuJoCo suites on 8-vCPU CPU-only compute — 4/4 dual-arm PiPER episodes (p95 step 0.013 ms, 0.0 N unwanted contact) and 2/2 6-DoF episodes — and showed the published gate passes 1,399 ms single-step spikes (108,475&times; p95) with zero warnings.</p>
+  </div>
+
+  <div class="item">
+    <div class="head"><h3>LISA — Laboratory for Industrial and Scientific Agents</h3><span class="when">Open source</span></div>
+    <div class="sub">Verification control plane + post-training harness &nbsp;·&nbsp; <a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">Code</a> <a href="https://signalgap9-del.github.io/writing/vericad-oracle-design.html">Oracle</a> <a href="https://signalgap9-del.github.io/writing/z3-solver-agent-verification.html">Z3 guide</a></div>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">OpenCASCADE geometric oracle (6 constraint checkers, 9/9 deterministic unit tests), Z3 SMT coupled-envelope gates, hash-chained replayable evidence, MCP server, verifier-filtered SFT/QLoRA/DPO pipeline.</p>
+  </div>
+
+  <div class="item">
+    <div class="head"><h3>LivePair — Autonomous video-input agent system</h3><span class="when">Aug 2026 – Present</span></div>
+    <div class="sub">Independent product, solo-built and operated &nbsp;·&nbsp; <a href="https://signalgap9-del.github.io/projects/ai-copilot-saas.html">Case study</a> <a href="https://signalgap9-del.github.io/writing/multimodal-agent-architecture.html">Architecture</a></div>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Real-time perception-to-action agent on Cloudflare Workers + Durable Objects: split 2 fps perception / tool-action lanes, per-tenant RAG isolation, 12-tool MCP server, lock-free micro-USD billing ledgers — session cost cut $12 &rarr; $8/hour, 12-stage predeploy verification gate.</p>
+  </div>
+
+  <div class="item">
+    <div class="head"><h3>NVIDIA/NVSentinel — GPU fault-detection fixes (2 merged PRs)</h3><span class="when">2026</span></div>
+    <div class="sub">Upstream open source, Go/Kubernetes &nbsp;·&nbsp; <a href="https://github.com/NVIDIA/NVSentinel/pull/1533">PR #1533</a> <a href="https://github.com/NVIDIA/NVSentinel/pull/1535">PR #1535</a></div>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Fixed syslog health monitor to seek boot start rather than journal tail after node reboots (preserving GPU XID events emitted before monitor startup); authored the consolidated HealthEvent data-model reference.</p>
+  </div>
+
+  <div class="item">
+    <div class="head"><h3>FreightScaler — weather-aware freight routing SaaS</h3><span class="when">Jun 2026</span></div>
+    <div class="sub">Independent project, full-stack / optimization &nbsp;·&nbsp; <a href="https://github.com/signalgap9-del/peachtree-dispatch">Code</a> <a href="https://signalgap9-del.github.io/projects/freightscaler.html">Case study</a></div>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Multi-tenant AWS serverless SaaS: NL2Opt 3-agent pipeline (natural language &rarr; VRP constraints &rarr; OR-Tools &rarr; explanation), pgvector hybrid RAG + cross-encoder reranking, ML delay model behind four fail-closed promotion gates, 24 ADRs.</p>
+  </div>
+
+  <div class="item">
+    <div class="head"><h3>Bounded-Time Deterministic Simulation — US 2026/0212314 A1</h3><span class="when">Published 2026</span></div>
+    <div class="sub">US patent application &nbsp;·&nbsp; <a href="https://signalgap9-del.github.io/writing/bounded-deterministic-simulation-patent.html">Note</a></div>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Deterministic bounded-time simulation execution with verifiable state-transition guarantees under strict step-latency constraints.</p>
+  </div>
 </section>
 
 <section>
@@ -121,38 +161,25 @@
   <div class="item">
     <div class="head"><h3>AI Engineer, ingkle</h3><span class="when">Starting Jan 2027</span></div>
     <div class="sub">Full-time · South Korea · manufacturing data/AI software</div>
-    <ul>
-      <li>Incoming mandate under Korean national government-funded R&amp;D programs: physical AI for semiconductor equipment operations over multivariate equipment sensor traces and high-rate PLC/CNC telemetry — fault detection and classification, predictive maintenance, and remaining-useful-life estimation.</li>
-      <li>Build solver- and envelope-verified execution: agent-proposed recipe and parameter adjustments checked against operating envelopes, safety interlocks, and equipment-state models before commit, paired with regression gates on frozen equipment-trace fixtures.</li>
-    </ul>
+    <ul><li>Incoming mandate under Korean national government-funded R&amp;D programs: physical AI for semiconductor equipment operations — fault detection, predictive maintenance, and RUL estimation over multivariate equipment sensor traces, with solver- and envelope-verified execution gating agent-proposed recipe/parameter adjustments before commit.</li></ul>
   </div>
 
   <div class="item">
     <div class="head"><h3>AI Engineer, AI startup (manufacturing design software)</h3><span class="when">Nov 2026 – Dec 2026</span></div>
     <div class="sub">Full-time · South Korea</div>
-    <ul>
-      <li>Co-developed a mechanical-design AI agent platform in joint research with the mechanical design engineering team: a multi-agent system orchestrated on Temporal durable execution — agents executing engineering changes across 3D CAD assemblies, 2D drawings, and CAE configurations over MCP tools, plus a vision-language drawing-recognition pipeline over 2D engineering drawings.</li>
-      <li>Grounded execution in a typed operational ontology of revision states and BOM structures, with geometric interference, clearance, and constraint checks gating agent-proposed changes before commit; deployed on customer-controlled infrastructure in network-isolated environments, with permission policies and checkpoint/rollback on every mutation.</li>
-    </ul>
+    <ul><li>Co-developed a Temporal-orchestrated multi-agent platform for mechanical design — agents executing engineering changes across 3D CAD assemblies, 2D drawings, and CAE configurations over MCP tools, with geometric interference/clearance checks gating every mutation on customer-controlled, network-isolated infrastructure.</li></ul>
   </div>
 
   <div class="item">
-    <div class="head"><h3>Software Engineer, AI Systems, independent contractor</h3><span class="when">2025 – 2026</span></div>
+    <div class="head"><h3>Software Engineer, AI Systems — independent contractor</h3><span class="when">2025 – 2026</span></div>
     <div class="sub">Contract · South Korea</div>
-    <ul>
-      <li>Built and operated an LLM customer-support system serving 5,000+ members across 10+ communities.</li>
-      <li>Designed an answer-verification layer grounded in product data, reducing unsupported claims from 25% to 10% of sampled responses.</li>
-      <li>Automated ingestion and monitoring workflows with Python, Playwright, Google Cloud, retry logic, and staleness handling.</li>
-    </ul>
+    <ul><li>Built and operated an LLM support system serving 5,000+ members across 10+ communities; a deterministic product-data verification layer cut unsupported claims from 25% to 10% of sampled responses.</li></ul>
   </div>
 
   <div class="item">
     <div class="head"><h3>System Engineer, Namu ICT — Samsung 5G cloud network platform</h3><span class="when">May 2023 – Nov 2023</span></div>
     <div class="sub">South Korea</div>
-    <ul>
-      <li>Diagnosed peak-hour dashboard slowdowns across carrier deployments by correlating Elasticsearch logs with MySQL slow-query reports, isolating unindexed queries and connection-pool saturation.</li>
-      <li>Automated log extraction, query-regression checks, and OpenStack health monitoring with Python and shell tooling; documented operational runbooks.</li>
-    </ul>
+    <ul><li>Diagnosed peak-hour dashboard slowdowns across carrier deployments (unindexed queries, connection-pool saturation); automated log extraction, query-regression checks, and OpenStack health monitoring.</li></ul>
   </div>
 </section>
 
