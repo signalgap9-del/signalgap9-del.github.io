@@ -1,6 +1,6 @@
 # Yunseop Im
 
-> Research engineer working on verifiable LLM agent systems, post-training infrastructure, operational ontologies, and industrial AI. Currently Lead AI Engineer at an AI startup building manufacturing design software. Semiconductor equipment operations are an independent research direction focused on agents, equipment context, verification, and synthetic/open artifacts.
+> AI Engineer (starting Jan 2027 at ingkle) working on physical AI for semiconductor equipment operations under Korean national government-funded R&D programs — fault detection and classification, predictive maintenance, and solver-verified parameter adjustments over multivariate sensor traces. Formerly AI Engineer (Nov–Dec 2026) at an AI startup building manufacturing design software. Independent research in LISA focuses on verification-first industrial agent systems, control-hierarchy boundaries, standards-first IIoT data planes (SECS/GEM, SEMI EDA, OPC UA), and post-training infrastructure.
 
 - Email: signalgap9@gmail.com
 - GitHub: https://github.com/signalgap9-del
@@ -17,14 +17,14 @@
 
 The program treats the model as one component inside a larger verification system, across four threads:
 
-1. Agent platforms and harnesses — durable execution, tool contracts, context management, trace capture, checkpointing, rollback.
-2. Verification and evaluation — independent oracles, solver checks, schema constraints, pass^k gates, replayable evidence.
-3. Post-training and data engines — verifier-filtered trajectories, SFT/QLoRA/DPO, correction pairs, promotion gates, controlled serving.
-4. Operational ontologies — typed objects, links, constraints, provenance, and equipment context for manufacturing operations.
+1. Control-hierarchy boundaries and harnesses — keeping probabilistic models out of fast inner loops; durable execution, tool contracts, context management, trace capture, checkpointing, rollback.
+2. Verification and evaluation — independent oracles, solver checks, hash-bound contracts, sealed evaluation splits, replayable evidence.
+3. Post-training and data engines — verifier-filtered trajectories, SFT/QLoRA/DPO, correction pairs, strict held-out promotion gates, air-gapped on-premise serving.
+4. Equipment data planes and operational ontologies — SECS/GEM, SEMI EDA, OPC UA, high-rate PLC/CNC telemetry, typed operational context, and measurable world-model surprise channels.
 
 ## Primary artifacts
 
-- [LISA — Laboratory for Industrial and Scientific Agents](https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents) — offline-first control plane for post-training agents on oracle-verified evidence: domain packs, independent oracles, replayable evidence bundles, verifier-filtered datasets, SFT/QLoRA/DPO training, vLLM serving, strict pass^k promotion gates, CAD geometric verification (OpenCASCADE kernel), MCP server for Claude Code/Codex integration.
+- [LISA — Laboratory for Industrial and Scientific Agents](https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents) — offline-first verification control plane and recursive improvement harness for domain agents: infrastructure verification contracts, OpenCASCADE CAD geometric oracle (`src/lisa/cad`), replayable hash-bound evidence bundles, verifier-filtered SFT/QLoRA/DPO post-training pipeline, MCP server, and 40+ literature-grounded working documents across semiconductor equipment operations, industrial connectivity, evaluation harnesses, and latent world models.
 - [awesome-applied-ai-agents](https://github.com/signalgap9-del/awesome-applied-ai-agents) — maintained evidence map of agent harnesses, MCP, post-training, RL/RLVR, evaluation, retrieval, inference serving, engineering oracles, and operational ontologies.
 - [devin-harness](https://github.com/signalgap9-del/devin-harness) — deterministic operating layer for agentic repositories: lifecycle hooks, guards, action ledger, typed review gates, and dispatch contracts.
 - vericad (absorbed into LISA as `lisa.cad`) — verification-oracle component for CAD-generating agents: geometric validity checks as structured feedback for repair and bounded RLVR experiments.

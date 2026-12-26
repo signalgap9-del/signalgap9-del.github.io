@@ -34,7 +34,7 @@ The site is written for skeptical AI engineers, researchers, and technical recru
 
 ## Author
 
-**Yunseop Im** — Research Engineer. Currently Lead AI Engineer at an AI startup building manufacturing design software.
+**Yunseop Im** — AI Engineer (starting Jan 2027 at ingkle, working on physical AI for semiconductor equipment operations under Korean national R&D programs). Independent research in LISA on verifiable industrial agent systems.
 
 - GitHub: [github.com/signalgap9-del](https://github.com/signalgap9-del)
 - LinkedIn: [linkedin.com/in/yunseop-im-207a7215a](https://linkedin.com/in/yunseop-im-207a7215a)

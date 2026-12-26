@@ -11,14 +11,14 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Research Program — Yunseop Im">
-<meta name="twitter:description" content="Research program on verifiable LLM agent platforms, operational ontologies, machine-checkable feedback, and post-training for industrial AI.">>
+  <meta name="twitter:description" content="Research program on verifiable LLM agent platforms, operational ontologies, machine-checkable feedback, and post-training for industrial AI.">
   <link rel="canonical" href="https://signalgap9-del.github.io/research/">
   <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
   <header class="site-top">
     <div class="nav-inner">
-      <a class="brand" href="../"><strong>yunseop.im</strong> / lead AI engineer</a>
+      <a class="brand" href="../"><strong>yunseop.im</strong> / AI engineer</a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="./" aria-current="page">Research</a>
         <a href="../writing/">Writing</a>
@@ -70,8 +70,8 @@
         <article class="card">
           <h3>Current evidence</h3>
           <ul>
-            <li>Production engineering-agent platform for CAD/PLM workflows in my current role.</li>
-            <li><a href="https://github.com/signalgap9-del/lisa">LISA</a>: isolated execution, provider adapters, independent verification, and replayable evidence.</li>
+            <li>Production engineering-agent platform for CAD/PLM workflows (former role, Nov–Dec 2026).</li>
+            <li><a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">LISA</a>: isolated execution, provider adapters, independent verification, and replayable evidence.</li>
             <li><a href="../writing/agent-harnesses-rlvr-engineering.html">Agent harnesses are the real RLVR environment</a>.</li>
             <li>LivePair: autonomous perception-to-action session architecture with production metering and isolation.</li>
           </ul>
@@ -93,15 +93,15 @@
           <ul>
             <li>What belongs in a hard oracle, a soft rubric, a regression test, or a human review gate?</li>
             <li>How should evidence bundles preserve enough state for replay without leaking private data?</li>
-            <li>Can pass^k and repair-loop metrics distinguish robust capability from lucky first-pass success?</li>
+            <li>Can strict held-out reliability gates and repair-loop metrics distinguish robust capability from lucky first-pass success?</li>
             <li>Where are verifier rewards gameable, and what metadata is needed to detect reward hacking?</li>
           </ul>
         </article>
         <article class="card">
           <h3>Current evidence</h3>
           <ul>
-            <li><a href="https://github.com/signalgap9-del/lisa">LISA</a>: independent oracles, replayable evidence, strict pass^k gates.</li>
-            <li><a href="https://github.com/signalgap9-del/lisa">vericad (now absorbed into LISA as the CAD domain pack)</a>: geometric validity checks as one oracle component, not the whole program.</li>
+            <li><a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">LISA</a>: independent oracles, hash-bound replayable evidence, strict held-out promotion gates, and contamination as a hard error.</li>
+            <li><a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">LISA CAD oracle (<code>src/lisa/cad</code>)</a>: OpenCASCADE geometric validity checks as one verification component.</li>
             <li><a href="../writing/vericad-oracle-design.html">Verification oracle design for CAD-generating agents</a>.</li>
             <li><a href="../writing/agent-architecture-evals.html">Agent architecture evaluation notes</a>.</li>
           </ul>
@@ -130,8 +130,8 @@
         <article class="card">
           <h3>Current evidence</h3>
           <ul>
-            <li>Production post-training infrastructure: verifier-filtered trajectories, TRL/PEFT SFT/QLoRA, DPO correction pairs, golden datasets, and pass^k gates.</li>
-            <li><a href="https://github.com/signalgap9-del/lisa">LISA</a>: evidence-to-dataset-to-promotion control-plane spine.</li>
+            <li>Production post-training infrastructure: verifier-filtered trajectories, TRL/PEFT SFT/QLoRA, DPO correction pairs, golden datasets, and strict held-out regression gates.</li>
+            <li><a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">LISA</a>: evidence-to-dataset-to-promotion control-plane spine and 40+ working research documents covering control boundaries, SECS/GEM/EDA &amp; OPC UA data planes, offline evaluation harnesses, and JEPA-family latent world models (evaluated as measurable surprise-score channels against SPC baselines).</li>
             <li><a href="../writing/rl-environments-data-engines.html">RL environments and data engines</a>.</li>
             <li><a href="../writing/onprem-llm.html">On-premise LLM serving notes</a>.</li>
           </ul>
