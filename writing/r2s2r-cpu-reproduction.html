@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Agents write control, they do not inhabit it: CPU-only reproduction of InSpatio-R2S2R and its latency-gate gap | Yunseop Im</title><meta name="description" content="Direct CPU-only reproduction of both public InSpatio-R2S2R MuJoCo suites (4/4 dual-arm PiPER and 2/2 6-DoF classical episodes passing safety and p95 gates), plus a code-level finding in gate.py where max_step_latency_ms checks only p95_step_ms and allows 1,399 ms single-step spikes to pass silently."><link rel="canonical" href="https://signalgap9-del.github.io/writing/r2s2r-cpu-reproduction.html"><link rel="alternate" hreflang="en" href="https://signalgap9-del.github.io/writing/r2s2r-cpu-reproduction.html"><link rel="alternate" hreflang="x-default" href="https://signalgap9-del.github.io/writing/r2s2r-cpu-reproduction.html"><link rel="stylesheet" href="/_astro/BaseLayout.ul0ARzHZ.css"><style>.article-shell{max-width:820px;margin:0 auto;padding:48px 24px 80px}.article-shell h1{letter-spacing:-.035em;margin:0;font-family:Georgia,Times New Roman,serif;font-size:clamp(2.1rem,5vw,3.5rem);font-weight:500;line-height:1.05}.article-meta{color:var(--muted);font-family:var(--mono);margin:14px 0 28px;font-size:12px}.abstract{border:1px solid var(--line);background:var(--white);margin:24px 0 34px;padding:20px 22px}.abstract .label,.article-block .label{color:var(--accent);font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;font-size:11px}.abstract p{color:#303b38;margin:0}.article-body{font-size:1rem}.article-body h2{letter-spacing:-.02em;margin:42px 0 14px;font-family:Georgia,Times New Roman,serif;font-size:1.65rem;line-height:1.15}.article-body h3{margin:26px 0 10px;font-size:1.12rem}.article-body p,.article-body li{color:#303b38}.article-body ul,.article-body ol{padding-left:24px}.article-body li{margin:7px 0}.article-body code{font-family:var(--mono);background:#11181612;border-radius:4px;padding:1px 5px;font-size:.86em}.article-body pre{color:#e7ece9;background:#111816;border-radius:0;padding:18px;font-size:.84rem;line-height:1.55;overflow-x:auto}.article-body pre code{color:inherit;background:0 0;padding:0}.article-body table{border-collapse:collapse;background:var(--white);width:100%;margin:20px 0;font-size:.9rem}.article-body th,.article-body td{border:1px solid var(--line);text-align:left;vertical-align:top;padding:9px 11px}.article-body blockquote{border-left:3px solid var(--accent);color:#34413e;background:#255f4d12;margin:20px 0;padding:8px 18px}.article-block{border-top:1px solid var(--line);margin-top:40px;padding-top:24px}.article-block h2{margin:0 0 14px;font-family:Georgia,Times New Roman,serif;font-size:1.35rem}.article-block li{color:#303b38;margin:8px 0}.backnav{color:var(--muted);font-size:.82rem;font-family:var(--mono);flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:28px;display:flex}.backnav a{color:var(--muted);text-decoration:none}.backnav a:hover{color:var(--ink);text-decoration:underline}
+</style></head><body><header class="site-top"><div class="nav-inner"><a class="brand" href="/"><strong>yunseop.im</strong> / AI engineer</a><nav class="nav-links" aria-label="Primary navigation"><a href="/research/">Research</a><a href="/writing/" aria-current="page">Writing</a><a href="/artifacts/">Artifacts</a><a href="/experience/">Experience</a><a href="/resume.html">Resume</a><a href="/about.html">About</a><a href="mailto:signalgap9@gmail.com">Contact</a><a href="https://github.com/signalgap9-del" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/yunseop-im-207a7215a/" target="_blank" rel="noopener">LinkedIn</a></nav></div></header><main class="article-shell"><div class="backnav"><a href="/">Home</a><span>/</span><a href="/writing/">Writing</a><span>·</span><a href="/research/">Research</a><span>·</span><a href="/artifacts/">Artifacts</a><span>·</span><a href="/experience/">Experience</a></div><article><h1>Agents write control, they do not inhabit it: CPU-only reproduction of InSpatio-R2S2R and its latency-gate gap</h1><p class="article-meta">Yunseop Im · AI Engineer · DEC 2026 · system-report</p><div class="abstract"><div class="label">Abstract</div><p>Reproduces the public InSpatio-R2S2R (arXiv:2612.21930v1) MuJoCo evaluation harness on commodity CPU-only compute across both public dev suites (2/2 6-DoF classical episodes and 4/4 dual-arm PiPER episodes, 0.0 N unwanted contact, 100% safety pass). Inspecting the raw scorecards alongside src/r2s2r/code_policy/gate.py surfaces a concrete evaluation gap: the acceptance key max_step_latency_ms checks only p95_step_ms (0.013 ms), allowing 1,399 ms single-step act() spikes (108,475x p95 and 140x a 100 Hz tick) to pass gating with zero warnings. Discusses why separating initialization from closed-loop worst-case latency gates is essential when transferring code-policy harnesses to industrial and semiconductor equipment.</p><p class="article-meta">Evidence: Direct headless MuJoCo execution on an 8-vCPU CPU-only GCP VM using OSMesa rendering; all SHA-256 contract hashes, per-episode latencies, and contact metrics come from the recorded sim2real_station_scorecard_v1 JSON artifacts. · Code-level inspection of inspatio/InSpatio-R2S2R (src/r2s2r/code_policy/gate.py, evaluate.py, commands.py) and arXiv:2612.21930v1.<br>Topics: Physical AI · Agent Verification · Robotics Evaluation · Control Boundaries · Industrial AI</p></div><div class="article-body"><p><strong>Contents</strong> <a href="#1-why-reproduce-an-evaluation-harness-on-cpu-only-compute">1. Why reproduce an evaluation harness on CPU-only compute</a> <a href="#2-measured-reproduction-results">2. Measured reproduction results</a> <a href="#3-the-gatepy-finding-1399-ms-spikes-passing-a-25-ms-latency-gate">3. The gate.py finding: 1,399 ms spikes passing a 25 ms latency gate</a> <a href="#4-why-this-transfers-directly-to-industrial-equipment-verification">4. Why this transfers directly to industrial equipment verification</a> <a href="#5-limitations">5. Limitations</a> <a href="#6-references">6. References</a></p>
+<h2 id="1-why-reproduce-an-evaluation-harness-on-cpu-only-compute">1. Why reproduce an evaluation harness on CPU-only compute</h2>
+<p>Most physical-AI commentary focuses on headline manipulation success rates while ignoring the harness that decides whether a policy is eligible to touch hardware. In industrial environments—semiconductor process tools, high-rate PLC/CNC machining cells, and continuous process lines—the evaluation gate <em>is</em> the safety boundary.</p>
+<p><a href="https://www.alphaxiv.org/abs/2612.21930">InSpatio-R2S2R (<code>arXiv:2612.21930v1</code>)</a> stood out because its open-source <code>r2s2r code-policy</code> harness encodes five engineering invariants that rarely appear together in public robotics repositories:</p>
+<ol>
+<li><strong>Cryptographic run binding:</strong> every scorecard records SHA-256 hashes of the task contract (<code>contract_sha256</code>), simulator backend (<code>backend_sha256</code>), and candidate controller (<code>policy_sha256</code>).</li>
+<li><strong>Static AST inspection:</strong> <code>ast_warnings</code> flags disallowed imports or privileged simulator access before execution.</li>
+<li><strong>Hard separation between task success and safety invariants:</strong> completing every subgoal while violating table, bin, self, or inter-arm contact limits still fails the gate (<code>safety_invariant_rate &gt;= 1.0</code>).</li>
+<li><strong>Per-regime gating:</strong> high performance on <code>public_left</code> cannot hide a regression on <code>public_right</code>.</li>
+<li><strong>Latency gating</strong> enforced alongside functional pass rates.</li>
+</ol>
+<p>I ran both public MuJoCo suites headless on an 8-vCPU CPU-only GCP instance (OSMesa software rendering, <code>workers=1</code>, no thresholds altered) to verify whether the loop reproduces cleanly without GPUs and to inspect the raw per-step scorecard metrics.</p>
+<h2 id="2-measured-reproduction-results">2. Measured reproduction results</h2>
+<p><img src="/assets/r2s2r_cpu_reproduction.png" alt="CPU-only reproduction results for InSpatio-R2S2R showing PiPER per-episode wall times and step latency distributions against gate budgets"></p>
+<h3 id="piper-dual-arm-mujoco-piper_public_pickbin-dev-split">PiPER Dual-Arm MuJoCo (<code>piper_public_pickbin</code>, <code>dev</code> split)</h3>
+<ul>
+<li><strong>Controller:</strong> <code>policies/qwen_pickbin.py</code> (<code>policy_sha256=ff679c95…cc46e3</code>)</li>
+<li><strong>Contract / backend:</strong> <code>contract_sha256=cbafa397…20970</code>, <code>backend_sha256=294537e2…1aea9</code></li>
+<li><strong>Gate verdict:</strong> <code>PASSED</code> (6/6 checks: <code>4/4</code> episodes, <code>12/12</code> subgoals, <code>4/4</code> safety, <code>0.0 N</code> across table/bin/self/inter-arm contacts, <code>p95_step_latency_ms = 0.013 ms &lt;= 25.0 ms</code>)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Seed</th>
+<th>Regime</th>
+<th>Object</th>
+<th>Steps</th>
+<th>Max Lift (mm)</th>
+<th>Bin Shift (mm)</th>
+<th><code>p95_step_ms</code></th>
+<th><code>mean_step_ms</code></th>
+<th><code>max_step_ms</code></th>
+<th>Wall (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>public_left</code></td>
+<td><code>obj_000022</code></td>
+<td>1,671</td>
+<td>160.65</td>
+<td>0.03</td>
+<td>0.0110</td>
+<td>0.8468</td>
+<td><strong>1,399.34</strong></td>
+<td>3.36</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>public_left</code></td>
+<td><code>obj_000010</code></td>
+<td>1,885</td>
+<td>194.35</td>
+<td>0.00</td>
+<td>0.0129</td>
+<td>0.7085</td>
+<td><strong>1,318.95</strong></td>
+<td>3.97</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>public_right</code></td>
+<td><code>obj_000022</code></td>
+<td>1,744</td>
+<td>181.06</td>
+<td>0.80</td>
+<td>0.0123</td>
+<td>0.2773</td>
+<td><strong>466.39</strong></td>
+<td>2.89</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>public_right</code></td>
+<td><code>obj_000010</code></td>
+<td>1,817</td>
+<td>192.71</td>
+<td>0.00</td>
+<td>0.0136</td>
+<td>0.2650</td>
+<td><strong>464.93</strong></td>
+<td>3.24</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-dof-classical-quickstart-articulated_6dof_pickbin_demo-dev-split-stage1">6-DoF Classical Quickstart (<code>articulated_6dof_pickbin_demo</code>, <code>dev</code> split, <code>stage1</code>)</h3>
+<ul>
+<li><strong>Controller:</strong> <code>policies/articulated_classical.py</code> (<code>policy_sha256=7772a322…3b9e8</code>)</li>
+<li><strong>Contract / backend:</strong> <code>contract_sha256=2e4ea752…044b7</code>, <code>backend_sha256=9bd8bc02…02841</code></li>
+<li><strong>Gate verdict:</strong> <code>PASSED</code> (5/5 checks: <code>2/2</code> episodes, <code>4/4</code> subgoals, <code>2/2</code> safety, <code>p95_step_latency_ms = 0.031 ms &lt;= 80.0 ms</code>)</li>
+<li><strong>Per-episode spikes:</strong> Seed 101 hit <code>max_step_ms = 422.37 ms</code> (835 steps, <code>p95 = 0.0325 ms</code>, <code>0.91 s</code> wall); Seed 102 hit <code>max_step_ms = 70.48 ms</code> (798 steps, <code>p95 = 0.0283 ms</code>, <code>0.52 s</code> wall).</li>
+</ul>
+<h2 id="3-the-gatepy-finding-1399-ms-spikes-passing-a-25-ms-latency-gate">3. The gate.py finding: 1,399 ms spikes passing a 25 ms latency gate</h2>
+<p>Inspecting the raw scorecards alongside <code>src/r2s2r/code_policy/gate.py</code> exposed a concrete gap between the contract key name and what the hard gate enforces:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#E1E4E8">max_lat </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> ac.get(</span><span style="color:#9ECBFF">"max_step_latency_ms"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">if</span><span style="color:#E1E4E8"> max_lat </span><span style="color:#F97583">is</span><span style="color:#F97583"> not</span><span style="color:#79B8FF"> None</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">    p95_ms </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> float</span><span style="color:#E1E4E8">(summary.get(</span><span style="color:#9ECBFF">"p95_step_ms"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">0.0</span><span style="color:#E1E4E8">))</span></span>
+<span class="line"><span style="color:#E1E4E8">    _record(</span></span>
+<span class="line"><span style="color:#9ECBFF">        "p95_step_latency_ms"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        round</span><span style="color:#E1E4E8">(p95_ms, </span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#F97583">        f</span><span style="color:#9ECBFF">"&lt;= </span><span style="color:#79B8FF">{</span><span style="color:#E1E4E8">max_lat</span><span style="color:#79B8FF">}</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">        p95_ms </span><span style="color:#F97583">&lt;=</span><span style="color:#79B8FF"> float</span><span style="color:#E1E4E8">(max_lat),</span></span>
+<span class="line"><span style="color:#E1E4E8">    )</span></span></code></pre>
+<p>Three consequences follow directly from that code path:</p>
+<ol>
+<li><strong><code>max_step_latency_ms</code> gates only <code>p95_step_ms</code>:</strong> on <code>piper_public_pickbin</code>, <code>p95_step_ms = 0.0129 ms</code> clears the <code>25.0 ms</code> limit by nearly 2,000×, while single-step <code>act()</code> latency spikes to <strong><code>1,399.3 ms</code></strong>—<strong>108,475× higher than <code>p95</code></strong>, <strong>56× above the 25 ms contract value</strong>, and <strong>140× above a 100 Hz control tick (10 ms)</strong>.</li>
+<li><strong>Non-blocking warning thresholds miss <code>1.4 s</code> stalls completely:</strong> <code>commands.py</code> prints <code>[LATENCY SPIKE WARN]</code> only above <code>3,000 ms</code>, and <code>evaluate.py</code> logs a diagnostic hint only above <code>2,000 ms</code>. Neither blocks the gate.</li>
+<li><strong>Why <code>p95</code> is insufficient for closed-loop hardware:</strong> across a 1,800-step episode, up to ~90 steps can stall for seconds without shifting <code>p95_step_ms</code> above <code>0.02 ms</code>. Any gate targeting physical hardware needs explicit separation between <strong><code>max_init_step_latency_ms</code></strong> (one-time planning before motion) and a hard <strong><code>max_closed_loop_step_latency_ms</code></strong> bound once actuators are active.</li>
+</ol>
+<p>I also posted this code-level finding with full reproduction hashes to <a href="https://www.alphaxiv.org/communities/ml-paper-audits/posts/inspatio-r2s2r-s-max-step-latency-ms-gate-checks-only-p95-step-ms-1-399-ms-act">alphaXiv’s <code>ml-paper-audits</code> community</a> so the authors can clarify step-0 vs. closed-loop phase timing and ROS 2 watchdog bounds.</p>
+<h2 id="4-why-this-transfers-directly-to-industrial-equipment-verification">4. Why this transfers directly to industrial equipment verification</h2>
+<p>During all 7,117 reproduced PiPER steps, the LLM (<code>qwen_pickbin.py</code>) generated <strong>zero</strong> tokens. Its role happened strictly offline: synthesizing a deterministic Python controller whose kinematics, lift clearance (<code>160–194 mm</code>), placement stability (<code>bin_shift_mm_max &lt;= 0.80 mm</code>), parking accuracy (<code>&lt;= 0.096 deg</code>), and zero-contact safety (<code>0.0 N</code>) could be checked before touching a robot.</p>
+<p>That is the same architectural principle I build around in <a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">LISA</a> for semiconductor equipment operations, high-rate PLC/CNC telemetry, and precision manufacturing processes:</p>
+<ul>
+<li><strong>Agents write and propose offline or at supervisory timescales</strong> (<code>0.1–1 Hz</code>); they do not inhabit fast deterministic control loops (<code>100 Hz–20 kHz</code>).</li>
+<li><strong>Independent deterministic verifiers</strong>—contract hashes, Z3 coupled-envelope checks, OpenCASCADE geometric oracles, statistical process control, and worst-case latency gates—decide what is allowed to execute.</li>
+</ul>
+<h2 id="5-limitations">5. Limitations</h2>
+<ul>
+<li><strong>Public <code>dev</code> split only:</strong> this reproduction covers the 4-episode PiPER dev split and 2-episode 6-DoF quickstart, not the full 22-object / 220-case benchmark, sealed splits, or real-robot trials reported in <code>arXiv:2612.21930v1</code>.</li>
+<li><strong>Deterministic code policies only:</strong> both reproduced controllers are deterministic scripts; this report evaluates the contract-bound MuJoCo gating harness, not learned VLA (<code>pi_0.5</code>) or world-model (<code>INTACT</code>) performance.</li>
+<li><strong>No physical PiPER watchdog test:</strong> whether the <code>1,399 ms</code> spike occurs strictly at step 0 before motion begins and how the physical SocketCAN/ROS 2 driver responds to a 1.4-second pause require per-step phase traces and hardware-in-the-loop verification.</li>
+</ul>
+<h2 id="6-references">6. References</h2>
+<ul>
+<li>InSpatio Team (2026). <em>InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation.</em> <a href="https://www.alphaxiv.org/abs/2612.21930">arXiv:2612.21930v1</a> · <a href="https://github.com/inspatio/InSpatio-R2S2R">GitHub</a>.</li>
+<li>alphaXiv <code>ml-paper-audits</code> thread (Dec 2026): <a href="https://www.alphaxiv.org/communities/ml-paper-audits/posts/inspatio-r2s2r-s-max-step-latency-ms-gate-checks-only-p95-step-ms-1-399-ms-act">InSpatio-R2S2R’s <code>max_step_latency_ms</code> gate checks only <code>p95_step_ms</code></a>.</li>
+<li>Ghosh, K. et al. (2026). <em>A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing.</em> Google &amp; Micron Technology. <a href="https://arxiv.org/abs/2612.19555">arXiv:2612.19555</a>.</li>
+<li>LISA — Laboratory for Industrial and Scientific Agents: <a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents</a>.</li>
+</ul>
+</div><section class="article-block" id="limitations"><h2>Limitations</h2><ul><li>This reproduction covers only the public dev splits (4 episodes across 2 objects for PiPER and 2 episodes for the 6-DoF quickstart), not the 22-object / 220-case benchmark, sealed evaluation splits, or physical PiPER hardware trials.</li><li>Both reproduced controllers are deterministic Python scripts (qwen_pickbin.py and articulated_classical.py); this experiment tests the contract-bound evaluation and gating harness rather than learned VLA or world-model generalization.</li><li>Per-step phase localization of the 1,399 ms spike (step-0 initialization versus mid-motion closed-loop replanning) and real SocketCAN/ROS 2 hardware watchdog behavior were not exercised on physical hardware.</li></ul></section><section class="article-block" id="references"><h2>References</h2><ul><li><a href="https://www.alphaxiv.org/abs/2612.21930">InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation (arXiv:2612.21930v1)</a></li><li><a href="https://github.com/inspatio/InSpatio-R2S2R">InSpatio-R2S2R GitHub repository</a></li><li><a href="https://www.alphaxiv.org/communities/ml-paper-audits/posts/inspatio-r2s2r-s-max-step-latency-ms-gate-checks-only-p95-step-ms-1-399-ms-act">alphaXiv ML Paper Audits discussion thread (lisa-verify)</a></li><li><a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">LISA — Laboratory for Industrial and Scientific Agents</a></li><li><a href="https://arxiv.org/abs/2612.19555">A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing (Google &amp; Micron, arXiv:2612.19555)</a></li></ul></section></article></main><footer><span>© 2026 Yunseop Im</span><span><a href="/">Home</a> · <a href="/research/">Research</a> · <a href="mailto:signalgap9@gmail.com">Contact</a></span></footer></body></html>

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://signalgap9-del.github.io/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/writing/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
@@ -106,6 +106,11 @@
     <priority>0.90</priority>
   </url>
   <url>
+    <loc>https://signalgap9-del.github.io/writing/r2s2r-cpu-reproduction.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://signalgap9-del.github.io/writing/rl-environments-data-engines.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.90</priority>
@@ -172,7 +177,7 @@
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/about.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -192,7 +197,7 @@
   </url>
   <url>
     <loc>https://signalgap9-del.github.io/resume.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.80</priority>
   </url>
 </urlset>
