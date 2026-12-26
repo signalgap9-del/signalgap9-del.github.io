@@ -34,6 +34,12 @@ for path in TEXT_FILES:
     rel = path.relative_to(ROOT).as_posix()
     text = path.read_text(encoding="utf-8")
     for pattern, reason in FORBIDDEN:
+        # User directive 2026-12-27: resume-print.html is the job-application PDF
+        # template (a private-style document recruiters carry), not public web copy —
+        # the real employer name is required there. Blog posts and public pages
+        # remain covered by the employer-name rule.
+        if rel == "resume-print.html" and "employer name" in reason:
+            continue
         match = pattern.search(text)
         if match:
             line = text[: match.start()].count("\n") + 1

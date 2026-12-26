@@ -41,3 +41,7 @@ Sitemap freshness: after any content change, run `python tools/update_sitemap.py
 ## Writing bar
 
 All public copy follows the professional-writing-gate: established terminology only, measured claims, limitations stated, evidence linked, no keyword stuffing or coined buzzword compounds. Resume content must be derived from polished public writing and verified project artifacts, not invented ad hoc.
+
+## Resume PDF naming exception (user directive 2026-12-27)
+
+The downloadable PDF resume is a job-application document recruiters carry, not public web copy. It MUST use the real former-employer name (AinX) — matching the private print-resume rule. The anonymization rule applies to blog posts, articles, and public web prose.  is the PDF build template and is exempted in ;  and all other public pages stay anonymized.
