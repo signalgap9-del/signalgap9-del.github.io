@@ -44,4 +44,4 @@ All public copy follows the professional-writing-gate: established terminology o
 
 ## Resume PDF naming exception (user directive 2026-12-27)
 
-The downloadable PDF resume is a job-application document recruiters carry, not public web copy. It MUST use the real former-employer name (AinX) — matching the private print-resume rule. The anonymization rule applies to blog posts, articles, and public web prose.  is the PDF build template and is exempted in ;  and all other public pages stay anonymized.
+The downloadable PDF resume is a job-application document recruiters carry, not public web copy. It MUST use the real former-employer name (AinX) — matching the private print-resume rule. The anonymization rule applies to blog posts, articles, and public web prose. resume-print.html is the PDF build template and is exempted in tools/validate_site.py; resume.html and all other public pages stay anonymized.
