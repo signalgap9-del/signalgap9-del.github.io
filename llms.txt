@@ -11,6 +11,7 @@
 - Experience: https://signalgap9-del.github.io/experience/
 - Resume: https://signalgap9-del.github.io/resume.html
 - About: https://signalgap9-del.github.io/about.html
+- alphaXiv audit post: https://www.alphaxiv.org/communities/ml-paper-audits/posts/inspatio-r2s2r-s-max-step-latency-ms-gate-checks-only-p95-step-ms-1-399-ms-act
 - US patent application: https://patents.google.com/patent/US20260212314A1
 
 ## Research program
@@ -28,7 +29,7 @@ The program treats the model as one component inside a larger verification syste
 - [awesome-applied-ai-agents](https://github.com/signalgap9-del/awesome-applied-ai-agents) — maintained evidence map of agent harnesses, MCP, post-training, RL/RLVR, evaluation, retrieval, inference serving, engineering oracles, and operational ontologies.
 - [devin-harness](https://github.com/signalgap9-del/devin-harness) — deterministic operating layer for agentic repositories: lifecycle hooks, guards, action ledger, typed review gates, and dispatch contracts.
 - vericad (absorbed into LISA as `lisa.cad`) — verification-oracle component for CAD-generating agents: geometric validity checks as structured feedback for repair and bounded RLVR experiments.
-- [LivePair](https://signalgap9-del.github.io/projects/ai-copilot-saas.html) — independent autonomous video-input agent system with tenant-isolated knowledge access, MCP tools, metering, payment reconciliation, and production deployment gates.
+- [LivePair](https://livepairai.com) — live independent autonomous agent product: continuous video-input agent sessions, media generation studio, and an agent-native API with a public MCP server (https://livepairai.com/mcp) and x402 USDC payment rails letting external agents pay per call without accounts. Architecture writeup: https://signalgap9-del.github.io/writing/multimodal-agent-architecture.html
 - [FreightScaler](https://github.com/signalgap9-del/peachtree-dispatch) — independent freight-risk intelligence system with serverless operations, OR-Tools optimization, Terraform, and architecture decision records.
 - [graphrag-lab](https://github.com/signalgap9-del/graphrag-lab) — dependency-light GraphRAG experiment in Python and SQLite.
 - [production-starter](https://github.com/signalgap9-del/production-starter) — supply-chain-hardened repository scaffolding.
