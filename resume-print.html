@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="description" content="Compact print resume of Yunseop Im, AI engineer — verifiable agent systems, post-training, physical and industrial AI."><meta name="robots" content="noindex"><title>Yunseop Im — Resume</title><style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:Georgia,'Times New Roman',serif; color:#111; font-size:8.6pt; line-height:1.38; }
+  .wrap { max-width:720px; margin:0 auto; }
+  h1 { font-size:15pt; font-weight:400; letter-spacing:-.01em; }
+  .role { font-size:9pt; color:#333; margin-top:2px; }
+  .contact { font-family:Arial,sans-serif; font-size:7.4pt; color:#555; margin-top:5px; }
+  .contact a { color:#555; text-decoration:none; }
+  header { padding-bottom:8px; border-bottom:1.5px solid #111; margin-bottom:10px; }
+  h2 { font-family:Arial,sans-serif; font-size:7.2pt; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:#555; margin:11px 0 6px; border-bottom:.5px solid #ddd; padding-bottom:2px; }
+  .item { margin-bottom:7px; }
+  .item .head { display:flex; justify-content:space-between; gap:14px; align-items:baseline; }
+  .item h3 { font-size:8.8pt; font-weight:700; }
+  .when { font-family:Arial,sans-serif; font-size:6.8pt; color:#666; white-space:nowrap; }
+  .sub { font-family:Arial,sans-serif; font-size:7.2pt; color:#666; margin-top:1px; }
+  .sub a { color:#1a44c8; text-decoration:none; }
+  p.d, ul li { font-size:8.4pt; color:#222; }
+  p.d { margin-top:2px; }
+  ul { margin:2px 0 0 14px; }
+  .summary { font-size:8.6pt; color:#222; }
+</style></head>
+<body><div class="wrap">
+<header>
+  <h1>Yunseop Im</h1>
+  <p class="role">AI Engineer — verifiable agent systems, post-training, physical &amp; industrial AI</p>
+  <p class="contact"><a href="mailto:signalgap9@gmail.com">signalgap9@gmail.com</a> · <a href="https://signalgap9-del.github.io">signalgap9-del.github.io</a> · <a href="https://github.com/signalgap9-del">github.com/signalgap9-del</a> · <a href="https://www.linkedin.com/in/yunseop-im-207a7215a/">linkedin.com/in/yunseop-im-207a7215a</a> · South Korea · open to EU/UK/US — Dutch Orientation Year visa expected early 2027, no NL sponsorship needed</p>
+</header>
+<section><h2>Research interests</h2><p class="summary">Verifiable agent systems for physical and industrial AI: proof-gated execution, post-training, and solver-backed verification over real equipment and engineering data.</p></section>
+<section><h2>Selected artifacts &amp; publications</h2>
+  <div class="item">
+    <div class="head"><h3>CPU-Only Reproduction of InSpatio-R2S2R &amp; Latency-Gate Analysis</h3><span class="when">Dec 2026</span></div>
+    <div class="sub">alphaXiv ml-paper-audits + system report · <a href="https://www.alphaxiv.org/communities/ml-paper-audits/posts/inspatio-r2s2r-s-max-step-latency-ms-gate-checks-only-p95-step-ms-1-399-ms-act">Post</a> · <a href="https://signalgap9-del.github.io/writing/r2s2r-cpu-reproduction.html">Write-up</a></div>
+    <p class="d">Reproduced both public MuJoCo suites CPU-only — 4/4 dual-arm PiPER episodes (p95 step 0.013 ms, 0.0 N unwanted contact) — and showed the published gate passes 1,399 ms single-step spikes (108,475&times; p95) with zero warnings.</p>
+  </div>
+  <div class="item">
+    <div class="head"><h3>LISA — Laboratory for Industrial and Scientific Agents</h3><span class="when">Open source</span></div>
+    <div class="sub">Verification control plane + post-training harness · <a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">Code</a> · <a href="https://signalgap9-del.github.io/writing/vericad-oracle-design.html">Oracle</a> · <a href="https://signalgap9-del.github.io/writing/z3-solver-agent-verification.html">Z3 guide</a></div>
+    <p class="d">OpenCASCADE geometric oracle (6 checkers, 9/9 deterministic unit tests), Z3 SMT coupled-envelope gates, hash-chained replayable evidence, MCP server, verifier-filtered SFT/QLoRA/DPO pipeline.</p>
+  </div>
+  <div class="item">
+    <div class="head"><h3>LivePair — Autonomous video-input agent system</h3><span class="when">2026 – Present</span></div>
+    <div class="sub">Independent product, solo-built · <a href="https://signalgap9-del.github.io/projects/ai-copilot-saas.html">Case study</a> · <a href="https://signalgap9-del.github.io/writing/multimodal-agent-architecture.html">Architecture</a></div>
+    <p class="d">Real-time perception-to-action agent on Cloudflare Workers + Durable Objects: split perception/tool-action lanes, per-tenant RAG isolation, 12-tool MCP server, lock-free micro-USD billing — cost cut $12 &rarr; $8/hour.</p>
+  </div>
+  <div class="item">
+    <div class="head"><h3>NVIDIA/NVSentinel — GPU fault-detection fixes</h3><span class="when">2026</span></div>
+    <div class="sub">Upstream open source, Go/Kubernetes · <a href="https://github.com/NVIDIA/NVSentinel/pull/1533">PR #1533</a> · <a href="https://github.com/NVIDIA/NVSentinel/pull/1535">PR #1535</a></div>
+    <p class="d">Two merged PRs: syslog monitor now seeks boot start rather than journal tail after reboots (preserving pre-startup GPU XID events); authored the consolidated HealthEvent data-model reference.</p>
+  </div>
+  <div class="item">
+    <div class="head"><h3>FreightScaler — weather-aware freight routing SaaS</h3><span class="when">Jun 2026</span></div>
+    <div class="sub">Independent project · <a href="https://github.com/signalgap9-del/peachtree-dispatch">Code</a> · <a href="https://signalgap9-del.github.io/projects/freightscaler.html">Case study</a></div>
+    <p class="d">Multi-tenant AWS serverless SaaS: NL2Opt 3-agent pipeline (NL &rarr; VRP constraints &rarr; OR-Tools &rarr; explanation), pgvector hybrid RAG, ML delay model behind four fail-closed promotion gates, 24 ADRs.</p>
+  </div>
+  <div class="item">
+    <div class="head"><h3>Bounded-Time Deterministic Simulation — US 2026/0212314 A1</h3><span class="when">Published 2026</span></div>
+    <div class="sub">US patent application · <a href="https://signalgap9-del.github.io/writing/bounded-deterministic-simulation-patent.html">Note</a></div>
+    <p class="d">Deterministic bounded-time simulation execution with verifiable state-transition guarantees under strict step-latency constraints.</p>
+  </div>
+</section>
+<section><h2>Experience</h2>
+  <div class="item">
+    <div class="head"><h3>AI Engineer, ingkle</h3><span class="when">Jan 2027 –</span></div>
+    <div class="sub">Full-time · South Korea · manufacturing data/AI software</div>
+    <p class="d">Incoming mandate under Korean national government-funded R&amp;D programs: physical AI for semiconductor equipment operations — fault detection, predictive maintenance, RUL estimation over multivariate equipment sensor traces; solver- and envelope-verified execution gating agent-proposed parameter adjustments before commit.</p>
+  </div>
+  <div class="item">
+    <div class="head"><h3>AI Engineer, AI startup (manufacturing design software)</h3><span class="when">Nov – Dec 2026</span></div>
+    <div class="sub">Full-time · South Korea</div>
+    <p class="d">Co-developed a Temporal-orchestrated multi-agent platform for mechanical design — engineering changes across 3D CAD, 2D drawings, and CAE configurations over MCP tools, geometric interference/clearance checks gating every mutation on network-isolated customer infrastructure.</p>
+  </div>
+  <div class="item">
+    <div class="head"><h3>Software Engineer, AI Systems — independent contractor</h3><span class="when">2025 – 2026</span></div>
+    <div class="sub">Contract · South Korea</div>
+    <p class="d">Built and operated an LLM support system serving 5,000+ members across 10+ communities; deterministic verification layer cut unsupported claims from 25% to 10% of sampled responses.</p>
+  </div>
+  <div class="item">
+    <div class="head"><h3>System Engineer, Namu ICT — Samsung 5G cloud platform</h3><span class="when">May – Nov 2023</span></div>
+    <div class="sub">South Korea</div>
+    <p class="d">Diagnosed peak-hour slowdowns across carrier deployments (unindexed queries, pool saturation); automated log extraction, query-regression checks, and OpenStack monitoring.</p>
+  </div>
+</section>
+<section>
+  <h2>Education</h2>
+  <div class="item">
+    <div class="head"><h3>Georgia Institute of Technology, M.S. Computer Science, AI specialization</h3><span class="when">Aug 2023 – Expected Mar 2027</span></div>
+    <ul><li>Graduate coursework includes machine learning, operating systems, computer networks, software architecture, and distributed systems.</li></ul>
+  </div>
+  <div class="item">
+    <div class="head"><h3>Tech University of Korea, B.S. Mechanical Engineering</h3><span class="when">2015 – 2022</span></div>
+  </div>
+</section>
+
+</div></body></html>
