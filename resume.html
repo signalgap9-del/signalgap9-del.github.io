@@ -97,19 +97,19 @@
 
 <header>
   <h1>Yunseop Im</h1>
-  <p class="role">AI Engineer, LLM agent systems, post-training, verification, industrial AI</p>
+  <p class="role">AI Engineer — verifiable agent systems, post-training, physical &amp; industrial AI</p>
   <p class="contact">
     <a href="mailto:signalgap9@gmail.com">signalgap9@gmail.com</a> ·
     <a href="https://github.com/signalgap9-del">github.com/signalgap9-del</a> ·
     <a href="https://www.linkedin.com/in/yunseop-im-207a7215a/">linkedin.com/in/yunseop-im-207a7215a</a> ·
     <a href="https://signalgap9-del.github.io">signalgap9-del.github.io</a><br>
-    South Korea · open to EU, UK, and US roles · Netherlands orientation-year visa: no sponsorship required in the Netherlands
+    South Korea · open to EU, UK, and US roles · Dutch Orientation Year visa (expected early 2027); no NL sponsorship needed
   </p>
 </header>
 
 <section>
   <h2>Summary</h2>
-  <p class="summary">AI engineer working on agent systems whose outputs can be independently checked. The question that organizes my work: when an agent modifies an industrial system — a design, a configuration, a process parameter — what decides whether the modification is correct? My answer is verification infrastructure: solver- and simulation-backed oracles, replayable evidence, evaluation gates, and post-training data filtered by what verifiers accept. I currently apply this to semiconductor equipment operations under Korean national government-funded R&amp;D programs, and develop the underlying methods as open source.</p>
+  <p class="summary">AI engineer building verification-first agent systems for physical and industrial engineering environments. When an agent proposes a change to an industrial system — a design, a configuration, or an equipment parameter — an independent proof gate, not model confidence, decides whether the change is valid. Joining ingkle in January 2027 to work on physical AI for semiconductor equipment operations under Korean national government-funded R&amp;D programs, and developing the underlying verification and post-training infrastructure openly in LISA.</p>
 </section>
 
 <section>
@@ -117,11 +117,10 @@
 
   <div class="item">
     <div class="head"><h3>AI Engineer, ingkle</h3><span class="when">Starting Jan 2027</span></div>
-    <div class="sub">Full-time · South Korea</div>
+    <div class="sub">Full-time · South Korea · manufacturing data/AI software</div>
     <ul>
-      <li>Develop physical AI for semiconductor equipment operations under Korean national government-funded R&amp;D programs: fault detection and classification, predictive maintenance, and remaining-useful-life estimation over multivariate equipment sensor traces — chamber pressure, RF power, temperature, gas flow.</li>
-      <li>Build solver-verified execution for equipment automation: agent-proposed recipe and parameter adjustments are checked against operating-envelope constraints, interlock rules, and equipment-state models before commit — control actions safe by construction, not by model confidence.</li>
-      <li>Build evaluation infrastructure on frozen equipment-trace fixtures: regression gates over labeled fault and maintenance events, measured alarm precision and recall against production baselines, and replayable evidence for every promoted model.</li>
+      <li>Incoming mandate under Korean national government-funded R&amp;D programs: physical AI for semiconductor equipment operations over multivariate equipment sensor traces and high-rate PLC/CNC telemetry — fault detection and classification, predictive maintenance, and remaining-useful-life estimation.</li>
+      <li>Build solver- and envelope-verified execution: agent-proposed recipe and parameter adjustments checked against operating envelopes, safety interlocks, and equipment-state models before commit, paired with regression gates on frozen equipment-trace fixtures.</li>
     </ul>
   </div>
 
@@ -172,7 +171,7 @@
     <div class="sub"><a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents</a></div>
     <p style="font-size:.92rem; color:#333; margin-top:9px; max-width:720px;">LISA starts from a premise about self-improving agents: orchestration is a commodity, and the missing layer is proof — a gate that a self-modifying system cannot argue with. The control plane implements that gate. Independent verifiers, never the solver, decide whether work is correct; every decision leaves hash-chained evidence that replays offline; and a recursive improvement loop promotes a model only when measured performance strictly improves on tasks the training data never touched. Train/eval contamination is a hard error; regression ends the recursion.</p>
     <p style="font-size:.92rem; color:#333; margin-top:9px; max-width:720px;">What exists today: verification contracts for infrastructure configuration (Dockerfile, Kubernetes, OpenTofu, GitHub Actions), a geometric oracle on the OpenCASCADE CAD kernel returning machine-checkable interference, clearance, and dimension verdicts to agent self-repair loops, dataset construction and training pipelines for verifier-filtered post-training (SFT/QLoRA/DPO on TRL/PEFT, vLLM serving), and an MCP server exposing verification to Claude Code and Codex as a native tool.</p>
-    <p style="font-size:.92rem; color:#333; margin-top:9px; max-width:720px;">The research program — 36 working documents built from primary sources — asks what this gate must look like for semiconductor equipment. Three questions organize it. Where may learned control enter equipment hierarchies: the process-control literature supports endpoint detection, run-to-run correction, and supervisory tuning, not the fast interlocked loops beneath them. What a standards-first data plane requires, where SECS/GEM and SEMI EDA shape the answer. And whether latent world-model architectures of the JEPA family can model multivariate equipment sensor traces — a question the program treats as measurable rather than settled, now that failure modes of predictive self-supervised objectives are formally documented. Related analysis: <a href="/writing/physical-ai-control-boundaries.html">control boundaries in physical AI</a>.</p>
+    <p style="font-size:.92rem; color:#333; margin-top:9px; max-width:720px;">The research and reproduction program — 48+ working documents built from primary sources — investigates what this gate must look like for physical and semiconductor-equipment systems. Direct reproduction includes running the InSpatio-R2S2R offline evaluation and gate harness on CPU-only compute (passing both public desktop and dual-arm PiPER MuJoCo dev gates). Architectural documents unify ultrasonic hard-to-cut machining, dual-timescale PLC/CNC telemetry, and continuous process lines under a single 6-layer stack (L0 physics through L5 audit and G0–G4 deployment gates), covering standards-first data planes (SECS/GEM, SEMI EDA, OPC UA, MTConnect), control-hierarchy boundaries keeping LLMs outside real-time loops, and JEPA-family latent world models evaluated strictly as measurable surprise-score channels against SPC baselines. Related analysis: <a href="/writing/physical-ai-control-boundaries.html">control boundaries in physical AI</a>.</p>
   </div>
 
   <div class="item">
@@ -182,7 +181,7 @@
       <li><a href="https://github.com/signalgap9-del/devin-harness">devin-harness</a>, deterministic operating layer for agentic repositories: lifecycle hooks, guards, action ledger, and typed review gates.</li>
       <li><a href="https://github.com/signalgap9-del/graphrag-lab">graphrag-lab</a>, dependency-free GraphRAG experiment in Python and SQLite with explicit verification boundaries.</li>
       <li><a href="https://github.com/signalgap9-del/production-starter">production-starter</a>, supply-chain-hardened service template with pinned CI, SLSA provenance, security scanning, E2E, and ADR workflows.</li>
-      <li>NVIDIA/NVSentinel, two merged pull requests: syslog health-monitor reboot lookback fix (#1533) and HealthEvent data-model reference (#1535).</li>
+      <li>NVIDIA/NVSentinel, two merged pull requests: post-reboot journald lookback fix preserving early GPU XID fault events (<a href="https://github.com/NVIDIA/NVSentinel/pull/1533">#1533</a>) and consolidated HealthEvent data-model reference (<a href="https://github.com/NVIDIA/NVSentinel/pull/1535">#1535</a>).</li>
     </ul>
   </div>
 </section>
@@ -219,10 +218,10 @@
 
 <section class="skills">
   <h2>Technical skills</h2>
-  <p><b>Agent systems:</b> multi-step harnesses, MCP, context compaction, guardrails, checkpoint/rollback, trajectory capture, verifier-guided repair, agent evaluation, stateful property-based testing (Hypothesis), invariant verification with SMT solvers (Z3).</p>
-  <p><b>ML, DL, RL, and inference:</b> reinforcement learning/RLVR, world models, verifier-filtered datasets, SFT/QLoRA, DPO, TRL/PEFT, vLLM, SGLang, quantization, structured outputs.</p>
-  <p><b>Industrial AI:</b> fault detection, predictive maintenance, and health estimation over semiconductor equipment sensor traces; SECS/GEM and SEMI EDA standards; CAD/PLM automation; manufacturing ontologies (ISA-95-aligned).</p>
-  <p><b>Software:</b> Python, TypeScript, Java, SQL, FastAPI, React, Spring Boot, PostgreSQL, Redis, Kafka, AWS, Google Cloud, Cloudflare Workers, Docker, Terraform, CI/CD.</p>
+  <p><b>Agent systems &amp; verification:</b> multi-step harnesses, MCP tool orchestration, Temporal durable execution, independent solver/geometry oracles (OpenCASCADE, Z3, Hypothesis), safety kernels, replayable evidence, offline evaluation gates.</p>
+  <p><b>Post-training &amp; inference:</b> verifier-filtered SFT/QLoRA/DPO (TRL/PEFT), RLVR reward design, latent world models (JEPA family), vLLM, quantization, structured outputs, PyTorch.</p>
+  <p><b>Industrial &amp; physical AI:</b> semiconductor equipment FDC/PdM/RUL over multivariate sensor traces; SECS/GEM, SEMI EDA, OPC UA, MTConnect, PLC/CNC telemetry; ISA-95/SHACL operational ontologies; CAD/PLM automation.</p>
+  <p><b>Systems &amp; languages:</b> Python, TypeScript, Go, Java, C/C++, SQL; PostgreSQL, Kafka, Docker, k3s, Terraform, AWS/GCP/Cloudflare, air-gapped on-premise deployment.</p>
 </section>
 
 <footer>
