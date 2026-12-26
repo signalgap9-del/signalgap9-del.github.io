@@ -167,6 +167,22 @@
         </article>
 
         <article class="work-row">
+          <a class="work-thumb" href="projects/freightscaler.html">
+            <img src="assets/thumbs/freightscaler-map.png" alt="FreightScaler routing interface showing a Seattle to Miami Beach route over a live weather-risk heatmap with per-checkpoint risk scores">
+          </a>
+          <div class="work-body">
+            <div class="work-meta">Independent Project · Full-Stack SaaS / Optimization · Jun 2026</div>
+            <h3>FreightScaler — Weather-Aware Freight Routing SaaS</h3>
+            <div class="work-links">
+              <a href="projects/freightscaler.html">Case Study</a>
+              <a href="https://github.com/signalgap9-del/peachtree-dispatch" target="_blank" rel="noopener">Code</a>
+              <a href="writing/freightscaler.html">Deep Write-up</a>
+            </div>
+            <p>Multi-tenant SaaS ranking freight routes by live NWS/NOAA weather risk rather than travel time alone. React 19/TypeScript SPA behind CloudFront and private S3; a Spring Boot tenant/quota service plus a FastAPI risk engine on AWS serverless infrastructure managed with Terraform. Ships an <strong>NL2Opt three-agent pipeline</strong> (natural language → structured VRP constraints → OR-Tools solve → explanation), pgvector hybrid RAG with cross-encoder reranking, and an ML delay model gated behind <strong>four fail-closed promotion checks</strong>. Scaling evolution documented across four phases in <strong>24 architecture decision records</strong>.</p>
+          </div>
+        </article>
+
+        <article class="work-row">
           <a class="work-thumb" href="writing/bounded-deterministic-simulation-patent.html">
             <img src="assets/thumbs/patent-sim.png" alt="Bounded-time deterministic simulation envelope plot for US 2026/0212314 A1">
           </a>
