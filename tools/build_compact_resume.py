@@ -65,7 +65,7 @@ spine = ''.join([
 exp = ''.join([
   item('AI Engineer, ingkle', 'Jan 2027 –',
     'Full-time · South Korea · manufacturing data/AI software',
-    'Incoming mandate under Korean national government-funded AI manufacturing programs: build the agent layer for semiconductor wet-process/cleaning equipment operations — diagnosis over multivariate sensor traces and PLC telemetry, process-knowledge ontology reasoning, human-approved parameter adjustments verified against operating envelopes and interlocks.'),
+    'Build the agent layer for semiconductor wet-process/cleaning equipment operations under Korean government R&amp;D programs — diagnosis over multivariate sensor traces and PLC telemetry, process-knowledge ontology reasoning, human-approved parameter adjustments verified against operating envelopes and interlocks.'),
   item('AI Engineer, AinX', 'Nov – Dec 2026',
     'Full-time · South Korea',
     'Co-developed a Temporal-orchestrated multi-agent platform for mechanical design — engineering changes across 3D CAD, 2D drawings, and CAE configurations over MCP tools, geometric interference/clearance checks gating every mutation on network-isolated customer infrastructure.'),
