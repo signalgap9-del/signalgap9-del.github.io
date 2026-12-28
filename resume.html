@@ -127,7 +127,7 @@
 
 <section>
   <h2>Research interests</h2>
-  <p class="summary">Verifiable agent systems for physical and industrial AI: proof-gated execution, post-training, and solver-backed verification over real equipment and engineering data.</p>
+  <p class="summary">Verifiable agent systems for physical and industrial AI: proof-gated execution, post-training, and solver-backed verification over real equipment and engineering data. Operating principles: verify agent output before trusting it, measure before claiming improvement, and preserve enough evidence to replay results.</p>
 </section>
 
 <section>
@@ -142,7 +142,7 @@
   <div class="item">
     <div class="head"><h3>LISA — Laboratory for Industrial and Scientific Agents</h3><span class="when">Open source</span></div>
     <div class="sub">Verification control plane + post-training harness &nbsp;·&nbsp; <a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">Code</a> <a href="https://signalgap9-del.github.io/writing/vericad-oracle-design.html">Oracle</a> <a href="https://signalgap9-del.github.io/writing/z3-solver-agent-verification.html">Z3 guide</a></div>
-    <p style="font-size:.92rem; color:#333; margin-top:6px;">OpenCASCADE geometric oracle (6 constraint checkers, 9/9 deterministic unit tests), equipment-operations agent loop with action-envelope validation, hash-chained replayable evidence, MCP server, verifier-filtered SFT/QLoRA/DPO pipeline.</p>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">OpenCASCADE geometric oracle (6 constraint checkers, 9/9 deterministic unit tests), equipment-operations agent loop with action-envelope validation, hash-chained replayable evidence, MCP server, and an SFT/QLoRA/DPO pipeline with training data selected by verifier results.</p>
   </div>
 
   <div class="item">
@@ -160,7 +160,7 @@
   <div class="item">
     <div class="head"><h3>FreightScaler — weather-aware freight routing SaaS</h3><span class="when">Jun 2026</span></div>
     <div class="sub">Independent project, full-stack / optimization &nbsp;·&nbsp; <a href="https://github.com/signalgap9-del/peachtree-dispatch">Code</a> <a href="https://signalgap9-del.github.io/projects/freightscaler.html">Case study</a></div>
-    <p style="font-size:.92rem; color:#333; margin-top:6px;">Multi-tenant AWS serverless SaaS: NL2Opt 3-agent pipeline (natural language &rarr; VRP constraints &rarr; OR-Tools &rarr; explanation), pgvector hybrid RAG + cross-encoder reranking, ML delay model behind four fail-closed promotion gates, 24 ADRs.</p>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Multi-tenant AWS serverless SaaS: NL2Opt 3-agent pipeline (natural language &rarr; VRP constraints &rarr; OR-Tools &rarr; explanation), pgvector hybrid RAG + cross-encoder reranking, ML delay model behind four fail-closed promotion gates so offline evaluation precedes online authority, 24 ADRs preserving decision rationale.</p>
   </div>
 
   <div class="item">
@@ -207,7 +207,7 @@
     <ul>
       <li>Built a real-time perception-to-action agent system: continuous screen/audio input is interpreted by a video-perception lane while a separate agent session owns tools, memory, and user-facing actions.</li>
       <li>Implemented a multi-tenant production architecture on Cloudflare Workers and Durable Objects with session leases, per-tenant RAG isolation, a public 12-tool MCP server, usage metering, and payment reconciliation.</li>
-      <li>Cut measured inference cost from $12 to $8 per session-hour through provider routing and segment tuning; enforce a 12-stage predeploy verification gate before production deployment.</li>
+      <li>Measure cost changes and gate rollouts: cut measured inference cost from $12 to $8 per session-hour through provider routing and segment tuning; require a 12-stage predeploy verification gate before production deployment.</li>
     </ul>
   </div>
 
@@ -237,7 +237,7 @@
   <div class="item">
     <div class="head"><h3>FreightScaler, freight risk intelligence system</h3><span class="when">Independent project</span></div>
     <ul>
-      <li>Built a multi-tenant freight-risk platform with React/TypeScript, AWS serverless services, OR-Tools route optimization, weather-risk explanations, idempotency boundaries, Terraform, and 24 architecture decision records.</li>
+      <li>Built a multi-tenant freight-risk platform with React/TypeScript, AWS serverless services, OR-Tools route optimization, weather-risk explanations, idempotency boundaries, Terraform, and 24 architecture decision records that preserve the reasoning behind scaling tradeoffs.</li>
       <li>Used the system as an architecture artifact for serverless evolution, operational documentation, and deterministic validation around optimization output.</li>
     </ul>
   </div>

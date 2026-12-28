@@ -26,7 +26,7 @@
   <p class="role">AI Engineer: verifiable agent systems, post-training, physical &amp; industrial AI</p>
   <p class="contact"><a href="mailto:signalgap9@gmail.com">signalgap9@gmail.com</a> · <a href="https://signalgap9-del.github.io">signalgap9-del.github.io</a> · <a href="https://github.com/signalgap9-del">github.com/signalgap9-del</a> · <a href="https://www.linkedin.com/in/yunseop-im-207a7215a/">linkedin.com/in/yunseop-im-207a7215a</a> · South Korea · open to EU/UK/US; Dutch Orientation Year visa expected early 2027, no NL sponsorship needed</p>
 </header>
-<section><h2>Research interests</h2><p class="summary">Verifiable agent systems for physical and industrial AI: proof-gated execution, post-training, and solver-backed verification over real equipment and engineering data.</p></section>
+<section><h2>Research interests</h2><p class="summary">Verifiable agent systems for physical and industrial AI: proof-gated execution, post-training, and solver-backed verification over real equipment and engineering data. Operating principles: verify agent output before trusting it, measure before claiming improvement, and preserve enough evidence to replay results.</p></section>
 <section><h2>Selected artifacts &amp; publications</h2>
   <div class="item">
     <div class="head"><h3>CPU-Only Reproduction of InSpatio-R2S2R &amp; Latency-Gate Analysis</h3><span class="when">Dec 2026</span></div>
@@ -36,12 +36,12 @@
   <div class="item">
     <div class="head"><h3>LISA — Laboratory for Industrial and Scientific Agents</h3><span class="when">Open source</span></div>
     <div class="sub">Verification control plane + post-training harness · <a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">Code</a> · <a href="https://signalgap9-del.github.io/writing/vericad-oracle-design.html">Oracle</a> · <a href="https://signalgap9-del.github.io/writing/z3-solver-agent-verification.html">Z3 guide</a></div>
-    <p class="d">OpenCASCADE geometric oracle (6 checkers, 9/9 deterministic unit tests), equipment-operations agent loop with action-envelope validation, hash-chained replayable evidence, MCP server, verifier-filtered SFT/QLoRA/DPO pipeline; devin-harness deterministic operating layer for agentic repos (hooks, guards, ledger, review gates).</p>
+    <p class="d">OpenCASCADE geometric oracle (6 checkers, 9/9 deterministic unit tests), equipment-operations agent loop with action-envelope validation, hash-chained replayable evidence, MCP server, SFT/QLoRA/DPO pipeline with training data selected by verifier results; devin-harness deterministic operating layer for agentic repos (hooks, guards, ledger, review gates).</p>
   </div>
   <div class="item">
     <div class="head"><h3>LivePair — Autonomous video-input agent system</h3><span class="when">2026 – Present</span></div>
     <div class="sub">Independent product, solo-built · <a href="https://livepairai.com">livepairai.com</a> · <a href="https://signalgap9-del.github.io/writing/multimodal-agent-architecture.html">Architecture</a></div>
-    <p class="d">Real-time multimodal agent (screen/camera/mic in, proactive actions out) on Cloudflare Workers + Durable Objects: split perception/tool-action lanes, per-session lease authorities, persistent structured cognition, per-tenant RAG, lock-free micro-USD billing, public MCP server; cost cut $12 &rarr; $8/hour.</p>
+    <p class="d">Real-time multimodal agent (screen/camera/mic in, proactive actions out) on Cloudflare Workers + Durable Objects: split perception/tool-action lanes, per-session lease authorities, persistent structured cognition, per-tenant RAG, lock-free micro-USD billing, public MCP server; measured cost cut $12 &rarr; $8/hour; production changes pass a 12-stage predeploy verification gate before rollout.</p>
   </div>
   <div class="item">
     <div class="head"><h3>NVIDIA/NVSentinel — GPU fault-detection fixes</h3><span class="when">2026</span></div>
@@ -51,7 +51,7 @@
   <div class="item">
     <div class="head"><h3>FreightScaler — weather-aware freight routing SaaS</h3><span class="when">Jun 2026</span></div>
     <div class="sub">Independent project · <a href="https://github.com/signalgap9-del/peachtree-dispatch">Code</a> · <a href="https://signalgap9-del.github.io/projects/freightscaler.html">Case study</a></div>
-    <p class="d">Multi-tenant AWS serverless SaaS: NL2Opt 3-agent pipeline (NL &rarr; VRP constraints &rarr; OR-Tools &rarr; explanation), pgvector hybrid RAG, ML delay model behind four fail-closed promotion gates, 24 ADRs.</p>
+    <p class="d">Multi-tenant AWS serverless SaaS: NL2Opt 3-agent pipeline (NL &rarr; VRP constraints &rarr; OR-Tools &rarr; explanation), pgvector hybrid RAG, ML delay model behind four fail-closed promotion gates so offline evaluation precedes online authority, 24 ADRs preserving decision rationale.</p>
   </div>
   <div class="item">
     <div class="head"><h3>Bounded-Time Deterministic Simulation — US 2026/0212314 A1</h3><span class="when">Published 2026</span></div>
