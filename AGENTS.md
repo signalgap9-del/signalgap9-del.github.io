@@ -40,7 +40,7 @@ Sitemap freshness: after any content change, run `python tools/update_sitemap.py
 
 ## Writing bar
 
-All public copy follows the professional-writing-gate: established terminology only, measured claims, limitations stated, evidence linked, no keyword stuffing or coined buzzword compounds. Resume content must be derived from polished public writing and verified project artifacts, not invented ad hoc.
+All public copy follows the professional-writing-gate: established terminology only, measured claims, limitations stated, evidence linked, no keyword stuffing or coined buzzword compounds. No em-dashes as clause connectors in prose (user directive 2026-12-29) — restructure with colons, commas, parentheses, or periods; project/role title separators are exempt. Em-dash overuse reads as AI-generated slop. Resume content must be derived from polished public writing and verified project artifacts, not invented ad hoc.
 
 ## Resume PDF naming exception (user directive 2026-12-27)
 
