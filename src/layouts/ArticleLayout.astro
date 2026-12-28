@@ -8,8 +8,29 @@ const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', '
 const formatDate = (d: Date) => `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 const date = formatDate(pubDate);
 const selfUrl = new URL(Astro.url.pathname, 'https://signalgap9-del.github.io').toString();
+const author = {
+  '@id': 'https://signalgap9-del.github.io/#person',
+  '@type': 'Person',
+  name: 'Yunseop Im',
+  url: 'https://signalgap9-del.github.io/',
+};
+const articleJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  url: selfUrl,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': selfUrl },
+  author,
+  articleSection: kind,
+  about: topics,
+  inLanguage: lang,
+}).replace(/</g, '\\u003c');
 ---
 <BaseLayout title={`${title} | Yunseop Im`} description={description} current="Writing" lang={lang}>
+  <script slot="head" type="application/ld+json" set:html={articleJsonLd}></script>
   <link slot="head" rel="alternate" hreflang={lang} href={selfUrl} />
   <link slot="head" rel="alternate" hreflang="x-default" href={lang === 'en' ? selfUrl : selfUrl.replace('/de/writing/', '/writing/')} />
   {alternateUrl && <link slot="head" rel="alternate" hreflang={lang === 'en' ? 'de' : 'en'} href={alternateUrl} />}
