@@ -41,7 +41,7 @@ The program treats the model as one component inside a larger verification syste
 
 ## Writing
 
-Build-in-public technical writing for applied AI and research-engineering teams. Posts are expected to separate implemented behavior, observed public evidence, inference, and plans; limitations and sources are part of the article.
+Build-in-public technical writing for applied AI and agent-systems engineering teams. Posts are expected to separate implemented behavior, observed public evidence, inference, and plans; limitations and sources are part of the article.
 
 - [Manufacturing doesn't need smarter AI. It needs AI that can be checked](https://signalgap9-del.github.io/writing/manufacturing-ai-agents-verification.html): industrial AI analysis on verification, operational context, and ontology-grounded agents.
 - [Why frontier AI companies are hiring RL environment engineers](https://signalgap9-del.github.io/writing/rl-environments-data-engines.html): public-evidence analysis of RL environments, verifiers, data engines, and post-training infrastructure.

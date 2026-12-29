@@ -1,7 +1,7 @@
 {
   "name": "signalgap9-del.github.io",
   "version": "1.0.0",
-  "description": "Public research-engineering portfolio for **Yunseop Im**: verifiable LLM agent systems, post-training infrastructure, operational ontologies, and industrial AI.",
+  "description": "Public engineering portfolio for Yunseop Im: verifiable LLM agent systems, post-training infrastructure, operational ontologies, and industrial AI.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",

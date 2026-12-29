@@ -1,6 +1,6 @@
 # signalgap9-del.github.io
 
-Public research-engineering portfolio for **Yunseop Im**: verifiable LLM agent systems, post-training infrastructure, operational ontologies, and industrial AI.
+Public engineering portfolio for **Yunseop Im**: verifiable LLM agent systems, post-training infrastructure, operational ontologies, and industrial AI.
 
 Live: https://signalgap9-del.github.io
 
@@ -10,7 +10,7 @@ Static site served by GitHub Pages. Shell pages are hand-written HTML/CSS; writi
 
 | Path | Content |
 |---|---|
-| `/` | Research-engineering home: position, contact, current platform work, selected evidence |
+| `/` | Applied AI engineering home: position, contact, current platform work, selected evidence |
 | `/research/` | Research program: agent platforms, verification, post-training, operational ontologies |
 | `/artifacts/` | Canonical artifact inventory: LISA, research commons, production systems, upstream contributions |
 | `/experience/` | Career narrative and evidence-backed experience record |
@@ -41,7 +41,7 @@ The site is written for skeptical AI engineers, researchers, and technical recru
 - Writing: [signalgap9-del.github.io/writing](https://signalgap9-del.github.io/writing/)
 - Resume: [signalgap9-del.github.io/resume.html](https://signalgap9-del.github.io/resume.html)
 
-Open to EU, UK, and US research-engineering roles. Netherlands orientation-year visa holder; no sponsorship required in the Netherlands.
+Open to EU, UK, and US AI engineering roles. Netherlands orientation-year visa holder; no sponsorship required in the Netherlands.
 
 ## Validation
 

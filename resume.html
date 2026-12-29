@@ -136,15 +136,9 @@
   <h2>Selected artifacts &amp; publications</h2>
 
   <div class="item">
-    <div class="head"><h3>CPU-Only Reproduction of InSpatio-R2S2R &amp; Latency-Gate Analysis</h3><span class="when">Dec 2026</span></div>
-    <div class="sub">alphaXiv ml-paper-audits community post + system report &nbsp;·&nbsp; <a href="https://www.alphaxiv.org/communities/ml-paper-audits/posts/inspatio-r2s2r-s-max-step-latency-ms-gate-checks-only-p95-step-ms-1-399-ms-act">Post</a> <a href="https://signalgap9-del.github.io/writing/r2s2r-cpu-reproduction.html">Write-up</a></div>
-    <p style="font-size:.92rem; color:#333; margin-top:6px;">Reproduced both public headless MuJoCo suites on 8-vCPU CPU-only compute (4/4 dual-arm PiPER episodes at p95 step 0.013 ms with 0.0 N unwanted contact, 2/2 6-DoF episodes) and showed the published gate passes 1,399 ms single-step spikes (108,475&times; p95) with zero warnings.</p>
-  </div>
-
-  <div class="item">
     <div class="head"><h3>LISA — Laboratory for Industrial and Scientific Agents</h3><span class="when">Open source</span></div>
     <div class="sub">Verification control plane + post-training harness &nbsp;·&nbsp; <a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">Code</a> <a href="https://signalgap9-del.github.io/writing/vericad-oracle-design.html">Oracle</a> <a href="https://signalgap9-del.github.io/writing/z3-solver-agent-verification.html">Z3 guide</a></div>
-    <p style="font-size:.92rem; color:#333; margin-top:6px;">OpenCASCADE geometric oracle (6 constraint checkers, 9/9 deterministic unit tests), equipment-operations agent loop with solver-checked coupled envelope validation (z3 unsat-core rejection evidence), hash-chained replayable evidence, MCP server, and an SFT/QLoRA/DPO pipeline with training data selected by verifier results.</p>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Open-source verification control plane and recursive-improvement harness: independent verifiers, never the solver, decide correctness; hash-chained evidence replays offline. Components include an equipment-operations gate in which the z3 SMT solver validates action proposals against coupled, state-dependent, and temporal process-envelope constraints, producing machine-readable verdicts, constraint provenance, and unsat-core rejection evidence; an OpenCASCADE geometric oracle (6 constraint checkers, 9/9 deterministic unit tests); verifier-filtered SFT/QLoRA/DPO pipelines; and an MCP server exposing verification to coding agents.</p>
   </div>
 
   <div class="item">
@@ -170,6 +164,12 @@
     <div class="sub">US patent application &nbsp;·&nbsp; <a href="https://signalgap9-del.github.io/writing/bounded-deterministic-simulation-patent.html">Note</a></div>
     <p style="font-size:.92rem; color:#333; margin-top:6px;">Deterministic bounded-time simulation execution with verifiable state-transition guarantees under strict step-latency constraints.</p>
   </div>
+
+  <div class="item">
+    <div class="head"><h3>CPU-Only Reproduction of InSpatio-R2S2R &amp; Latency-Gate Analysis</h3><span class="when">Dec 2026</span></div>
+    <div class="sub">alphaXiv ml-paper-audits community post + system report &nbsp;·&nbsp; <a href="https://www.alphaxiv.org/communities/ml-paper-audits/posts/inspatio-r2s2r-s-max-step-latency-ms-gate-checks-only-p95-step-ms-1-399-ms-act">Post</a> <a href="https://signalgap9-del.github.io/writing/r2s2r-cpu-reproduction.html">Write-up</a></div>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Reproduced both public headless MuJoCo suites on 8-vCPU CPU-only compute (4/4 dual-arm PiPER episodes at p95 step 0.013 ms with 0.0 N unwanted contact, 2/2 6-DoF episodes) and showed the published gate passes 1,399 ms single-step spikes (108,475&times; p95) with zero warnings.</p>
+  </div>
 </section>
 
 <section>
@@ -188,19 +188,30 @@
   <div class="item">
     <div class="head"><h3>AI Engineer, AI startup (manufacturing design software)</h3><span class="when">Nov 2026 – Dec 2026</span></div>
     <div class="sub">Full-time · South Korea</div>
-    <ul><li>Co-developed a Temporal-orchestrated multi-agent platform for mechanical design, with agents executing engineering changes across 3D CAD assemblies, 2D drawings, and CAE configurations over MCP tools, with geometric interference/clearance checks gating every mutation on customer-controlled, network-isolated infrastructure.</li></ul>
+    <ul>
+      <li>Built and owned the applied AI layer of a multi-agent platform for mechanical design, using Temporal durable execution to orchestrate engineering changes across 3D CAD assemblies, 2D drawings, and CAE configurations over MCP tools.</li>
+      <li>Built a vision-language drawing-recognition pipeline extracting dimensions, tolerances, and geometric callouts from legacy 2D engineering drawings.</li>
+      <li>Designed a typed operational ontology of revision states and BOM structures, with geometric interference, clearance, and constraint checks gating every mutation before commit.</li>
+      <li>Implemented the customer-controlled network-isolated (air-gapped) deployment architecture: a centralized MCP tool-serving broker, k3s-orchestrated services, on-premise vLLM serving on NVIDIA GPUs, permission policies, and checkpoint/rollback on mutations.</li>
+    </ul>
   </div>
 
   <div class="item">
     <div class="head"><h3>Software Engineer, AI Systems — independent contractor</h3><span class="when">2025 – 2026</span></div>
     <div class="sub">Contract · South Korea</div>
-    <ul><li>Built and operated an LLM support system serving 5,000+ members across 10+ communities; a deterministic product-data verification layer cut unsupported claims from 25% to 10% of sampled responses.</li></ul>
+    <ul>
+      <li>Owned production retrieval, evaluation sampling, Playwright ingestion pipelines, and cost controls end to end as the sole engineer for an LLM support system operating on live customer traffic across 10+ communities and 5,000+ members.</li>
+      <li>Built a deterministic product-data verification layer that cut unsupported claims from 25% to 10% of sampled responses.</li>
+    </ul>
   </div>
 
   <div class="item">
     <div class="head"><h3>System Engineer, Namu ICT — Samsung 5G cloud network platform</h3><span class="when">May 2023 – Nov 2023</span></div>
     <div class="sub">South Korea</div>
-    <ul><li>Diagnosed peak-hour dashboard slowdowns across carrier deployments (unindexed queries, connection-pool saturation); automated log extraction, query-regression checks, and OpenStack health monitoring.</li></ul>
+    <ul>
+      <li>Diagnosed peak-hour dashboard slowdowns for carrier customers including Verizon, Telus, and Orange by correlating Elasticsearch logs with MySQL slow-query traces, isolating unindexed queries and connection-pool saturation.</li>
+      <li>Automated log extraction, query-regression checks, and OpenStack health monitoring with Python and Bash.</li>
+    </ul>
   </div>
 </section>
 
@@ -221,7 +232,7 @@
     <div class="head"><h3>LISA — Laboratory for Industrial and Scientific Agents</h3><span class="when">Open source · creator &amp; maintainer</span></div>
     <div class="sub"><a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents</a></div>
     <p style="font-size:.92rem; color:#333; margin-top:9px; max-width:720px;">LISA starts from a premise about self-improving agents: orchestration is a commodity, and the missing layer is proof: a gate that a self-modifying system cannot argue with. The control plane implements that gate. Independent verifiers, never the solver, decide whether work is correct; every decision leaves hash-chained evidence that replays offline; and a recursive improvement loop promotes a model only when measured performance strictly improves on tasks the training data never touched. Train/eval contamination is a hard error; regression ends the recursion.</p>
-    <p style="font-size:.92rem; color:#333; margin-top:9px; max-width:720px;">What exists today: verification contracts for infrastructure configuration (Dockerfile, Kubernetes, OpenTofu, GitHub Actions), a geometric oracle on the OpenCASCADE CAD kernel returning machine-checkable interference, clearance, and dimension verdicts to agent self-repair loops, an equipment-operations agent demo whose action proposals are validated by an SMT solver against coupled, state-dependent, and temporal process-envelope constraints with machine-readable verdicts and constraint provenance, dataset construction and training pipelines for verifier-filtered post-training (SFT/QLoRA/DPO on TRL/PEFT, vLLM serving), and an MCP server exposing verification to Claude Code and Codex as a native tool.</p>
+    <p style="font-size:.92rem; color:#333; margin-top:9px; max-width:720px;">What exists today is a verification stack with several distinct components: verification contracts for infrastructure configuration (Dockerfile, Kubernetes, OpenTofu, GitHub Actions); an equipment-operations agent demo whose action proposals are validated by the z3 SMT solver against coupled, state-dependent, and temporal process-envelope constraints with machine-readable verdicts, constraint provenance, and unsat-core rejection evidence; dataset construction and training pipelines for verifier-filtered post-training (SFT/QLoRA/DPO on TRL/PEFT, vLLM serving); and an MCP server exposing verification to Claude Code and Codex as a native tool. Within that stack, the OpenCASCADE geometric oracle is one component, returning machine-checkable interference, clearance, and dimension verdicts to agent self-repair loops.</p>
     <p style="font-size:.92rem; color:#333; margin-top:9px; max-width:720px;">The research and reproduction program, 48+ working documents built from primary sources, investigates what this gate must look like for physical and semiconductor-equipment systems. Direct reproduction includes running the InSpatio-R2S2R offline evaluation and gate harness on CPU-only compute (passing both public desktop and dual-arm PiPER MuJoCo dev gates). Architectural documents unify ultrasonic hard-to-cut machining, dual-timescale PLC/CNC telemetry, and continuous process lines under a single 6-layer stack (L0 physics through L5 audit and G0–G4 deployment gates), covering standards-first data planes (SECS/GEM, SEMI EDA, OPC UA, MTConnect), control-hierarchy boundaries keeping LLMs outside real-time loops, and JEPA-family latent world models evaluated strictly as measurable surprise-score channels against SPC baselines. Related analysis: <a href="/writing/physical-ai-control-boundaries.html">control boundaries in physical AI</a>.</p>
   </div>
 
@@ -272,7 +283,7 @@
   <p><b>Agent systems &amp; verification:</b> multi-step harnesses, MCP tool orchestration, Temporal durable execution, independent solver/geometry oracles (OpenCASCADE, Z3, Hypothesis), safety kernels, replayable evidence, offline evaluation gates.</p>
   <p><b>Agent-orchestrated development:</b> coding agents (Devin, Claude Code, Codex) as the primary build workflow. The systems on this page were designed, implemented, and operated solo at a scope typically built by small teams; machine-checked verification governs what may be delegated to agents, operating layer open-sourced as <a href="https://github.com/signalgap9-del/devin-harness">devin-harness</a>.</p>
   <p><b>Post-training &amp; inference:</b> verifier-filtered SFT/QLoRA/DPO (TRL/PEFT), RLVR reward design, latent world models (JEPA family), vLLM, quantization, structured outputs, PyTorch.</p>
-  <p><b>Industrial &amp; physical AI:</b> semiconductor equipment FDC/PdM/RUL over multivariate sensor traces; SECS/GEM, SEMI EDA, OPC UA, MTConnect, PLC/CNC telemetry; ISA-95/SHACL operational ontologies; CAD/PLM automation.</p>
+  <p><b>Industrial &amp; physical AI:</b> precision-machining process operation for hard-to-cut semiconductor equipment parts; high-rate CNC/PLC telemetry (spindle power, vibration, acoustic emission); SECS/GEM, SEMI EDA, OPC UA, MTConnect; ISA-95/SHACL operational ontologies; CAD/PLM automation.</p>
   <p><b>Systems &amp; languages:</b> Python, TypeScript, Go, Java, C/C++, SQL; PostgreSQL, Kafka, Docker, k3s, Terraform, AWS/GCP/Cloudflare, air-gapped on-premise deployment.</p>
 </section>
 

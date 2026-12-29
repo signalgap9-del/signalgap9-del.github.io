@@ -56,19 +56,20 @@
           <span class="tag">National R&amp;D programs</span>
           <h3>AI agents for semiconductor equipment operations</h3>
           <ul>
-            <li>Develop agent systems for semiconductor equipment operations under Korean national government-funded R&amp;D programs, on top of ingkle's manufacturing data platform.</li>
-            <li>Physical AI at the equipment layer itself: fault detection and classification, predictive maintenance, and remaining-useful-life estimation over multivariate sensor traces — recipe and parameter adjustments verified against operating envelopes and interlock constraints before commit.</li>
-            <li>Research focus: verification-first agent execution in equipment operations contexts — operational ontologies over equipment data, checked actions rather than plausible text, and evaluation infrastructure that survives contact with production systems.</li>
+            <li>Develop agent systems for autonomous process operation of precision machining lines producing hard-to-cut semiconductor equipment parts in SiC, alumina ceramics, and quartz, including ultrasonic-assisted machining, under Korean national government-funded R&amp;D programs on ingkle's manufacturing data platform.</li>
+            <li>Diagnose process state from high-rate CNC/PLC telemetry such as spindle power, vibration, and acoustic emission; reason over process-knowledge ontologies; and prepare parameter adjustments for execution under human approval, with solver-backed verification against operating envelopes and interlock constraints before commit.</li>
+            <li>Build the pilot-validation path toward production operation: evaluation infrastructure over equipment traces, provenance for every proposed adjustment, and rollback and audit controls that can survive contact with production systems.</li>
           </ul>
         </article>
         <article class="card">
           <span class="tag">Previously · Nov 2026 – Dec 2026</span>
           <h3>AI Engineer, AI startup (manufacturing design software) — engineering-agent platform</h3>
           <ul>
-            <li>Owned the applied AI layer for agents operating 2D/3D CAD and PLM workflows directly.</li>
-            <li>Built coding-agent-class execution loops adapted from software engineering into engineering-design work: durable multi-step execution, MCP tool orchestration, context compaction, guardrails, checkpoint/rollback, and trace logging.</li>
-            <li>Integrated the agent platform with proprietary PLM workflows so actions remain connected to parts, revisions, BOM structures, and change propagation.</li>
-            <li>Designed verification gates around solver-backed checks and structured failure diagnostics rather than model self-assessment.</li>
+            <li>Built and owned the applied AI layer for an engineering-agent platform operating across proprietary PLM workflows, keeping every action connected to parts, revisions, BOM structures, and change propagation.</li>
+            <li>Implemented Temporal durable execution for multi-agent orchestration over MCP tools across 3D CAD assemblies, 2D drawings, and CAE configurations, adapting coding-agent execution loops to engineering-design work with context compaction, guardrails, checkpoint/rollback, and trace logging.</li>
+            <li>Built a vision-language drawing-recognition pipeline extracting dimensions, tolerances, and geometric callouts from legacy 2D engineering drawings.</li>
+            <li>Designed a typed operational ontology of revision states and BOM structures, with geometric interference, clearance, and constraint checks gating every mutation before commit and structured failure diagnostics replacing model self-assessment.</li>
+            <li>Supported customer-controlled network-isolated (air-gapped) deployment with a centralized MCP tool-serving broker, k3s-orchestrated services, on-premise vLLM serving on NVIDIA GPUs, permission policies, and rollback on mutations.</li>
           </ul>
         </article>
         <article class="card">
@@ -77,7 +78,7 @@
           <ul>
             <li>Built verifier-filtered trajectory datasets, SFT/QLoRA with TRL/PEFT on open-weight MoE models, DPO correction pairs, golden datasets, and strict held-out regression gates.</li>
             <li>Implemented hybrid retrieval with knowledge-graph grounding over engineering document corpora.</li>
-            <li>Supported customer-controlled deployment constraints with on-premise serving on NVIDIA GPUs, quantization, structured output enforcement, and release evaluation gates.</li>
+            <li>Supported customer-controlled deployment constraints with on-premise vLLM serving on NVIDIA GPUs, quantization, structured output enforcement, and release evaluation gates.</li>
           </ul>
         </article>
       </div>
@@ -163,8 +164,8 @@
       <div class="section-head">
         <div class="index">05 / Technical range</div>
         <div>
-          <h2>Research-engineering range, stated plainly.</h2>
-          <p>The core range is LLM systems and agent infrastructure, supported by machine learning, reinforcement-style post-training, retrieval, inference systems, distributed systems, and industrial software. Each area feeds the same verification-first agent pipeline.</p>
+          <h2>Engineering range, stated plainly.</h2>
+          <p>I am an AI engineer and software engineer. The center of gravity is building agent systems and the harnesses that make them operable: execution loops, tool contracts, verification gates, replayable evidence, and deployment controls. Machine learning, post-training, retrieval, inference systems, distributed systems, and industrial software are instrumental capabilities in service of that engineering work, not a separate research identity.</p>
         </div>
       </div>
       <div class="grid-4">
@@ -180,7 +181,7 @@
         <div class="index">06 / Education and location</div>
         <div>
           <h2>Georgia Tech ML training, based in South Korea.</h2>
-          <p>MS-level machine learning training through Georgia Tech's online program, with continuing depth in optimization, inverse problems, ontology engineering, and agent post-training. Based in South Korea; open to EU, UK, and US research-engineering roles. Netherlands orientation-year visa means no sponsorship is required in the Netherlands.</p>
+          <p>MS-level machine learning training through Georgia Tech's online program, with continuing depth in optimization, inverse problems, ontology engineering, and agent post-training. Based in South Korea; open to EU, UK, and US AI engineering roles. Netherlands orientation-year visa means no sponsorship is required in the Netherlands.</p>
           <div class="link-strip"><a class="buttonlike" href="../resume.html">Resume</a><a class="buttonlike" href="../research/">Research program</a><a class="buttonlike" href="mailto:signalgap9@gmail.com">Contact</a></div>
         </div>
       </div>
