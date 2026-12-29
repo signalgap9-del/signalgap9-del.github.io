@@ -156,13 +156,13 @@
   <div class="item">
     <div class="head"><h3>NVIDIA/NVSentinel — GPU fault-detection fixes (2 merged PRs)</h3><span class="when">2026</span></div>
     <div class="sub">Upstream open source, Go/Kubernetes &nbsp;·&nbsp; <a href="https://github.com/NVIDIA/NVSentinel/pull/1533">PR #1533</a> <a href="https://github.com/NVIDIA/NVSentinel/pull/1535">PR #1535</a></div>
-    <p style="font-size:.92rem; color:#333; margin-top:6px;">Fixed syslog health monitor to seek boot start rather than journal tail after node reboots (preserving GPU XID events emitted before monitor startup); authored the consolidated HealthEvent data-model reference.</p>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Fixed syslog health monitor to seek boot start rather than journal tail after node reboots, a gap that silently dropped GPU XID fault events emitted before monitor startup across rebooting fleet nodes; authored the consolidated HealthEvent data-model reference.</p>
   </div>
 
   <div class="item">
     <div class="head"><h3>FreightScaler — weather-aware freight routing SaaS</h3><span class="when">Jun 2026</span></div>
     <div class="sub">Independent project, full-stack / optimization &nbsp;·&nbsp; <a href="https://github.com/signalgap9-del/peachtree-dispatch">Code</a> <a href="https://signalgap9-del.github.io/projects/freightscaler.html">Case study</a></div>
-    <p style="font-size:.92rem; color:#333; margin-top:6px;">Multi-tenant AWS serverless SaaS: NL2Opt 3-agent pipeline (natural language &rarr; VRP constraints &rarr; OR-Tools &rarr; explanation), pgvector hybrid RAG + cross-encoder reranking, ML delay model behind four fail-closed promotion gates so offline evaluation precedes online authority, 24 ADRs preserving decision rationale.</p>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Multi-tenant AWS serverless SaaS built around the actual risk in natural-language-to-optimization: not the solver but mistranslation, a constraint the user never meant. The NL2Opt pipeline therefore separates extraction from solving (natural language &rarr; explicit VRP constraints &rarr; OR-Tools &rarr; explanation the user can audit), and the ML delay model sits behind four fail-closed promotion gates so offline evaluation precedes online authority. pgvector hybrid RAG with cross-encoder reranking, 24 ADRs preserving decision rationale.</p>
   </div>
 
   <div class="item">
@@ -178,7 +178,11 @@
   <div class="item">
     <div class="head"><h3>AI Engineer, ingkle</h3><span class="when">Starting Jan 2027</span></div>
     <div class="sub">Full-time · South Korea · manufacturing data/AI software</div>
-    <ul><li>Own the agent layer end to end for autonomous process operation of precision machining lines producing hard-to-cut semiconductor equipment parts (SiC/ceramic, ultrasonic-assisted machining), under Korean government R&amp;D programs: agents diagnosing process state from high-rate CNC/PLC telemetry, reasoning over process-knowledge ontologies, and executing human-approved parameter adjustments verified against operating envelopes and interlocks before commit.</li></ul>
+    <ul>
+      <li>Own the agent layer end to end for autonomous process operation of precision machining lines producing hard-to-cut semiconductor equipment parts (SiC, alumina ceramics, quartz; ultrasonic-assisted machining), under Korean national R&amp;D programs taking the system from pilot validation toward production operation.</li>
+      <li>Agents diagnose process state from high-rate CNC/PLC telemetry (spindle power, vibration, acoustic emission), the channels where diamond-tool wear and incipient cracking in brittle hard-to-cut materials physically surface, reasoning over process-knowledge ontologies rather than raw signal alone.</li>
+      <li>Agent-proposed parameter adjustments are solver-verified against operating envelopes and interlock constraints before commit and execute under human approval, keeping the learning system outside the real-time servo loop where it cannot hold timing guarantees.</li>
+    </ul>
   </div>
 
   <div class="item">
