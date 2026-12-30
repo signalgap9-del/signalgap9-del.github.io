@@ -189,7 +189,7 @@
   <div class="item">
     <div class="head"><h3>LivePair — Autonomous video-input agent system</h3><span class="when">Aug 2026 – Present</span></div>
     <div class="sub">Independent product, solo-built and operated &nbsp;·&nbsp; <a href="https://signalgap9-del.github.io/projects/ai-copilot-saas.html">Case study</a> <a href="https://signalgap9-del.github.io/writing/multimodal-agent-architecture.html">Architecture</a></div>
-    <p style="font-size:.92rem; color:#333; margin-top:6px;">Continuous-perception agent operated since Aug 2026: screen and audio stream in as rolling video segments rather than per-turn screenshots, the input paradigm OpenAI shipped as Skydive (Dec 2026) four months later. Split 2 fps perception / tool-action lanes on Cloudflare Workers + Durable Objects, per-tenant RAG isolation, 12-tool MCP server, lock-free micro-USD billing ledgers; measured session cost cut $12 &rarr; $8/hour, 12-stage predeploy verification gate.</p>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Continuous-perception agent operated since Aug 2026: screen and audio stream in as rolling video segments rather than per-turn screenshots, the input paradigm OpenAI shipped as Skydive (Dec 2026) four months later. Split 2 fps perception / tool-action lanes on Cloudflare Workers + Durable Objects, per-tenant RAG isolation, 12-tool MCP server, lock-free micro-USD billing ledgers designed so concurrent usage events cannot double-bill; measured session cost cut $12 &rarr; $8/hour, 12-stage predeploy verification gate.</p>
   </div>
 
   <div class="item">
@@ -225,7 +225,7 @@
     <div class="sub">Independent product · designed, built, and operated solo</div>
     <ul>
       <li>Designed the architecture around the two hard problems of continuous-perception agents. First, input economics: unbounded video against a bounded inference budget, solved by streaming screen and audio as segmented rolling windows at 2 fps into a video-native perception lane instead of requesting screenshots per turn. Second, action authority: a separate agent session owns tools, memory, and user-facing actions, so continuous interpretation never entangles itself with actuation. Continuous streaming input is the interaction paradigm OpenAI shipped as Skydive in Dec 2026; this system entered operation in Aug 2026, four months earlier.</li>
-      <li>Implemented multi-tenant production operation on Cloudflare Workers and Durable Objects: per-session lease authorities, persistent structured cognition across sessions, tenant-isolated RAG, a public 12-tool MCP server, and lock-free micro-USD billing ledgers with payment reconciliation.</li>
+      <li>Implemented multi-tenant production operation on Cloudflare’s distributed edge runtime (Workers + Durable Objects): per-session lease authorities enforcing mutual exclusion on concurrent writes to session state, persistent structured cognition across sessions, tenant-isolated RAG, a public 12-tool MCP server, and lock-free micro-USD billing ledgers with payment reconciliation.</li>
       <li>Measure cost changes and gate rollouts: cut measured inference cost from $12 to $8 per session-hour through provider routing and segment-length tuning; require a 12-stage predeploy verification gate before production deployment.</li>
     </ul>
   </div>

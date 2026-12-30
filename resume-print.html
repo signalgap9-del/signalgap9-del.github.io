@@ -105,7 +105,7 @@
     <div class="sub">Independent product, solo-built · <a href="https://livepairai.com">livepairai.com</a> · <a href="https://signalgap9-del.github.io/writing/multimodal-agent-architecture.html">Architecture</a></div>
     <ul>
       <li>Continuous-perception agent operated since Aug 2026: screen and audio stream in as rolling video segments rather than per-turn screenshots, the input paradigm OpenAI shipped as Skydive in Dec 2026, four months later. The design explicitly manages input economics (unbounded video against a bounded inference budget) and action authority (split perception/action lanes).</li>
-      <li>Multi-tenant production on Cloudflare Workers and Durable Objects: per-session lease authorities, persistent structured cognition, per-tenant isolated RAG, lock-free micro-USD billing, public 12-tool MCP server, and a 12-stage predeploy verification gate. Measured inference cost fell from <b>$12 to $8 per session-hour</b>.</li>
+      <li>Multi-tenant production on Cloudflare’s distributed edge runtime (Workers + Durable Objects): per-session lease authorities enforcing mutual exclusion on concurrent writes to session state, lock-free micro-USD metering designed so concurrent usage events cannot double-bill, payment reconciliation, per-tenant isolated RAG, public 12-tool MCP server, 12-stage predeploy verification gate. Measured inference cost fell from <b>$12 to $8 per session-hour</b>.</li>
     </ul>
   </div>
 
