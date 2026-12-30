@@ -130,46 +130,7 @@
 <section>
   <h2>Research interests</h2>
   <p class="summary">Verifiable agent systems for physical and industrial AI: proof-gated execution, post-training, and solver-backed verification over real equipment and engineering data. Operating principles: verify agent output before trusting it, measure before claiming improvement, and preserve enough evidence to replay results.</p>
-</section>
-
-<section>
-  <h2>Selected artifacts &amp; publications</h2>
-
-  <div class="item">
-    <div class="head"><h3>LISA — Laboratory for Industrial and Scientific Agents</h3><span class="when">Open source</span></div>
-    <div class="sub">Verification control plane + post-training harness &nbsp;·&nbsp; <a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">Code</a> <a href="https://signalgap9-del.github.io/writing/vericad-oracle-design.html">Oracle</a> <a href="https://signalgap9-del.github.io/writing/z3-solver-agent-verification.html">Z3 guide</a></div>
-    <p style="font-size:.92rem; color:#333; margin-top:6px;">Open-source verification control plane and recursive-improvement harness: independent verifiers, never the solver, decide correctness; hash-chained evidence replays offline. Components include an equipment-operations gate in which the z3 SMT solver validates action proposals against coupled, state-dependent, and temporal process-envelope constraints, producing machine-readable verdicts, constraint provenance, and unsat-core rejection evidence; an OpenCASCADE geometric oracle (6 constraint checkers, 9/9 deterministic unit tests); verifier-filtered SFT/QLoRA/DPO pipelines; and an MCP server exposing verification to coding agents.</p>
-  </div>
-
-  <div class="item">
-    <div class="head"><h3>LivePair — Autonomous video-input agent system</h3><span class="when">Aug 2026 – Present</span></div>
-    <div class="sub">Independent product, solo-built and operated &nbsp;·&nbsp; <a href="https://signalgap9-del.github.io/projects/ai-copilot-saas.html">Case study</a> <a href="https://signalgap9-del.github.io/writing/multimodal-agent-architecture.html">Architecture</a></div>
-    <p style="font-size:.92rem; color:#333; margin-top:6px;">Continuous-perception agent operated since Aug 2026: screen and audio stream in as rolling video segments rather than per-turn screenshots, the input paradigm OpenAI shipped as Skydive (Dec 2026) four months later. Split 2 fps perception / tool-action lanes on Cloudflare Workers + Durable Objects, per-tenant RAG isolation, 12-tool MCP server, lock-free micro-USD billing ledgers; measured session cost cut $12 &rarr; $8/hour, 12-stage predeploy verification gate.</p>
-  </div>
-
-  <div class="item">
-    <div class="head"><h3>NVIDIA/NVSentinel — GPU fault-detection fixes (2 merged PRs)</h3><span class="when">2026</span></div>
-    <div class="sub">Upstream open source, Go/Kubernetes &nbsp;·&nbsp; <a href="https://github.com/NVIDIA/NVSentinel/pull/1533">PR #1533</a> <a href="https://github.com/NVIDIA/NVSentinel/pull/1535">PR #1535</a></div>
-    <p style="font-size:.92rem; color:#333; margin-top:6px;">Fixed syslog health monitor to seek boot start rather than journal tail after node reboots, a gap that silently dropped GPU XID fault events emitted before monitor startup across rebooting fleet nodes; authored the consolidated HealthEvent data-model reference.</p>
-  </div>
-
-  <div class="item">
-    <div class="head"><h3>FreightScaler — weather-aware freight routing SaaS</h3><span class="when">Jun 2026</span></div>
-    <div class="sub">Independent project, full-stack / optimization &nbsp;·&nbsp; <a href="https://github.com/signalgap9-del/peachtree-dispatch">Code</a> <a href="https://signalgap9-del.github.io/projects/freightscaler.html">Case study</a></div>
-    <p style="font-size:.92rem; color:#333; margin-top:6px;">Multi-tenant AWS serverless SaaS built around the actual risk in natural-language-to-optimization: not the solver but mistranslation, a constraint the user never meant. The NL2Opt pipeline therefore separates extraction from solving (natural language &rarr; explicit VRP constraints &rarr; OR-Tools &rarr; explanation the user can audit), and the ML delay model sits behind four fail-closed promotion gates so offline evaluation precedes online authority. pgvector hybrid RAG with cross-encoder reranking, 24 ADRs preserving decision rationale.</p>
-  </div>
-
-  <div class="item">
-    <div class="head"><h3>Bounded-Time Deterministic Simulation — US 2026/0212314 A1</h3><span class="when">Published 2026</span></div>
-    <div class="sub">US patent application &nbsp;·&nbsp; <a href="https://signalgap9-del.github.io/writing/bounded-deterministic-simulation-patent.html">Note</a></div>
-    <p style="font-size:.92rem; color:#333; margin-top:6px;">Deterministic bounded-time simulation execution with verifiable state-transition guarantees under strict step-latency constraints.</p>
-  </div>
-
-  <div class="item">
-    <div class="head"><h3>CPU-Only Reproduction of InSpatio-R2S2R &amp; Latency-Gate Analysis</h3><span class="when">Dec 2026</span></div>
-    <div class="sub">alphaXiv ml-paper-audits community post + system report &nbsp;·&nbsp; <a href="https://www.alphaxiv.org/communities/ml-paper-audits/posts/inspatio-r2s2r-s-max-step-latency-ms-gate-checks-only-p95-step-ms-1-399-ms-act">Post</a> <a href="https://signalgap9-del.github.io/writing/r2s2r-cpu-reproduction.html">Write-up</a></div>
-    <p style="font-size:.92rem; color:#333; margin-top:6px;">Reproduced both public headless MuJoCo suites on 8-vCPU CPU-only compute (4/4 dual-arm PiPER episodes at p95 step 0.013 ms with 0.0 N unwanted contact, 2/2 6-DoF episodes) and showed the published gate passes 1,399 ms single-step spikes (108,475&times; p95) with zero warnings.</p>
-  </div>
+  <p class="summary" style="margin-top:7px;">How I work: coding agents (Devin, Claude Code, Codex) are the primary implementation surface, governed by self-built machine-checked gates — deterministic guards, typed LLM diff review with persistent state, a hash-chained evidence ledger — open-sourced as <a href="https://github.com/signalgap9-del/devin-harness">devin-harness</a>. The systems on this page were designed, built, and operated solo at a scope typically built by small teams.</p>
 </section>
 
 <section>
@@ -213,6 +174,46 @@
       <li>Diagnosed peak-hour dashboard slowdowns for carrier customers including Verizon, Telus, and Orange by correlating Elasticsearch logs with MySQL slow-query traces, isolating unindexed queries and connection-pool saturation.</li>
       <li>Automated log extraction, query-regression checks, and OpenStack health monitoring with Python and Bash.</li>
     </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Selected artifacts &amp; publications</h2>
+
+  <div class="item">
+    <div class="head"><h3>LISA — Laboratory for Industrial and Scientific Agents</h3><span class="when">Open source</span></div>
+    <div class="sub">Verification control plane + post-training harness &nbsp;·&nbsp; <a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">Code</a> <a href="https://signalgap9-del.github.io/writing/vericad-oracle-design.html">Oracle</a> <a href="https://signalgap9-del.github.io/writing/z3-solver-agent-verification.html">Z3 guide</a></div>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Open-source verification control plane and recursive-improvement harness: independent verifiers, never the solver, decide correctness; hash-chained evidence replays offline. Components include an equipment-operations gate in which the z3 SMT solver validates action proposals against coupled, state-dependent, and temporal process-envelope constraints, producing machine-readable verdicts, constraint provenance, and unsat-core rejection evidence; an OpenCASCADE geometric oracle (6 constraint checkers, 9/9 deterministic unit tests); verifier-filtered SFT/QLoRA/DPO pipelines; and an MCP server exposing verification to coding agents.</p>
+  </div>
+
+  <div class="item">
+    <div class="head"><h3>LivePair — Autonomous video-input agent system</h3><span class="when">Aug 2026 – Present</span></div>
+    <div class="sub">Independent product, solo-built and operated &nbsp;·&nbsp; <a href="https://signalgap9-del.github.io/projects/ai-copilot-saas.html">Case study</a> <a href="https://signalgap9-del.github.io/writing/multimodal-agent-architecture.html">Architecture</a></div>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Continuous-perception agent operated since Aug 2026: screen and audio stream in as rolling video segments rather than per-turn screenshots, the input paradigm OpenAI shipped as Skydive (Dec 2026) four months later. Split 2 fps perception / tool-action lanes on Cloudflare Workers + Durable Objects, per-tenant RAG isolation, 12-tool MCP server, lock-free micro-USD billing ledgers; measured session cost cut $12 &rarr; $8/hour, 12-stage predeploy verification gate.</p>
+  </div>
+
+  <div class="item">
+    <div class="head"><h3>NVIDIA/NVSentinel — GPU fault-detection fixes (2 merged PRs)</h3><span class="when">2026</span></div>
+    <div class="sub">Upstream open source, Go/Kubernetes &nbsp;·&nbsp; <a href="https://github.com/NVIDIA/NVSentinel/pull/1533">PR #1533</a> <a href="https://github.com/NVIDIA/NVSentinel/pull/1535">PR #1535</a></div>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Fixed syslog health monitor to seek boot start rather than journal tail after node reboots, a gap that silently dropped GPU XID fault events emitted before monitor startup across rebooting fleet nodes; authored the consolidated HealthEvent data-model reference.</p>
+  </div>
+
+  <div class="item">
+    <div class="head"><h3>FreightScaler — weather-aware freight routing SaaS</h3><span class="when">Jun 2026</span></div>
+    <div class="sub">Independent project, full-stack / optimization &nbsp;·&nbsp; <a href="https://github.com/signalgap9-del/peachtree-dispatch">Code</a> <a href="https://signalgap9-del.github.io/projects/freightscaler.html">Case study</a></div>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Multi-tenant AWS serverless SaaS built around the actual risk in natural-language-to-optimization: not the solver but mistranslation, a constraint the user never meant. The NL2Opt pipeline therefore separates extraction from solving (natural language &rarr; explicit VRP constraints &rarr; OR-Tools &rarr; explanation the user can audit), and the ML delay model sits behind four fail-closed promotion gates so offline evaluation precedes online authority. pgvector hybrid RAG with cross-encoder reranking, 24 ADRs preserving decision rationale.</p>
+  </div>
+
+  <div class="item">
+    <div class="head"><h3>Bounded-Time Deterministic Simulation — US 2026/0212314 A1</h3><span class="when">Published 2026</span></div>
+    <div class="sub">US patent application &nbsp;·&nbsp; <a href="https://signalgap9-del.github.io/writing/bounded-deterministic-simulation-patent.html">Note</a></div>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Deterministic bounded-time simulation execution with verifiable state-transition guarantees under strict step-latency constraints.</p>
+  </div>
+
+  <div class="item">
+    <div class="head"><h3>CPU-Only Reproduction of InSpatio-R2S2R &amp; Latency-Gate Analysis</h3><span class="when">Dec 2026</span></div>
+    <div class="sub">alphaXiv ml-paper-audits community post + system report &nbsp;·&nbsp; <a href="https://www.alphaxiv.org/communities/ml-paper-audits/posts/inspatio-r2s2r-s-max-step-latency-ms-gate-checks-only-p95-step-ms-1-399-ms-act">Post</a> <a href="https://signalgap9-del.github.io/writing/r2s2r-cpu-reproduction.html">Write-up</a></div>
+    <p style="font-size:.92rem; color:#333; margin-top:6px;">Reproduced both public headless MuJoCo suites on 8-vCPU CPU-only compute (4/4 dual-arm PiPER episodes at p95 step 0.013 ms with 0.0 N unwanted contact, 2/2 6-DoF episodes) and showed the published gate passes 1,399 ms single-step spikes (108,475&times; p95) with zero warnings.</p>
   </div>
 </section>
 

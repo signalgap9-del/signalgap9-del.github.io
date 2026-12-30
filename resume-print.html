@@ -8,7 +8,7 @@
 <style>
   @page { size: A4; margin: 0.42in 0.48in 0.40in; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:Georgia,'Times New Roman',serif; color:#111; font-size:8.45pt; line-height:1.25; }
+  body { font-family:Georgia,'Times New Roman',serif; color:#111; font-size:8.45pt; line-height:1.2; }
   .wrap { max-width:720px; margin:0 auto; }
   header { text-align:center; padding-bottom:7px; border-bottom:1.4px solid #111; margin-bottom:7px; }
   h1 { font-size:15pt; font-weight:700; letter-spacing:.015em; text-transform:uppercase; }
@@ -17,14 +17,14 @@
   .contact a { color:#555; text-decoration:none; }
   h2 { font-family:Arial,sans-serif; font-size:7pt; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:#555; margin:7px 0 4px; border-bottom:.5px solid #d5d5d5; padding-bottom:2px; break-after:avoid; }
   .summary { font-size:8.45pt; color:#1e1e1e; }
-  .item { margin-bottom:5px; break-inside:avoid; }
+  .item { margin-bottom:4px; break-inside:avoid; }
   .item .head { display:flex; justify-content:space-between; gap:14px; align-items:baseline; }
   .item h3 { font-size:8.55pt; font-weight:700; }
   .when { font-family:Arial,sans-serif; font-size:6.55pt; color:#666; white-space:nowrap; }
   .sub { font-family:Arial,sans-serif; font-size:6.9pt; color:#666; margin-top:1px; }
   .sub a, a.plain { color:#1a44c8; text-decoration:none; }
   ul { margin:2px 0 0 13px; }
-  li { font-size:8.3pt; color:#202020; padding-left:1px; margin-top:1px; }
+  li { font-size:8.3pt; color:#202020; padding-left:1px; margin-top:0; }
   li::marker { font-size:.82em; color:#555; }
   p.d { font-size:8.3pt; color:#202020; margin-top:2px; }
   .skills { margin-top:1px; }
@@ -45,7 +45,7 @@
 </header>
 
 <section class="keep"><h2>Summary</h2>
-<p class="summary"><b>AI engineer</b> building verification-first agent systems for physical and industrial engineering environments. Joining <b>ingkle</b> in January 2027 to build autonomous process-operation AI for precision machining lines producing hard-to-cut semiconductor equipment parts under Korean national government-funded R&amp;D programs. Previously at <b>AinX Co., Ltd.</b>, built and owned the applied AI layer for mechanical-design agents across 3D CAD assemblies, 2D drawings, and CAE configurations on customer-controlled air-gapped GPU infrastructure. Creator of <b>LISA</b>, an open-source verification control plane and post-training harness. B.S. Mechanical Engineering; M.S. Computer Science (AI), Georgia Institute of Technology, Aug 2023 – Mar 2027.</p>
+<p class="summary"><b>AI engineer</b> building verification-first agent systems for physical and industrial engineering environments. Works solo at small-team scope with coding agents as the primary implementation surface, governed by self-built machine-checked gates (operating layer open-sourced as devin-harness). Joining <b>ingkle</b> in January 2027 to build autonomous process-operation AI for precision machining lines producing hard-to-cut semiconductor equipment parts under Korean national government-funded R&amp;D programs. Previously at <b>AinX Co., Ltd.</b>, built and owned the applied AI layer for mechanical-design agents across 3D CAD assemblies, 2D drawings, and CAE configurations on customer-controlled air-gapped GPU infrastructure. Creator of <b>LISA</b>, an open-source verification control plane and post-training harness. B.S. Mechanical Engineering; M.S. Computer Science (AI), Georgia Institute of Technology, Aug 2023 – Mar 2027.</p>
 </section>
 
 <section><h2>Experience</h2>
@@ -54,8 +54,8 @@
     <div class="sub">Full-time · Suwon R&amp;D lab, South Korea · <a href="https://ingkle.com">ingkle.com</a> · manufacturing data/AI software (NAZARE/NAVIS platform)</div>
     <ul>
       <li>Incoming mandate under <b>Korean national government-funded R&amp;D programs</b>: autonomous process operation of precision machining lines producing hard-to-cut semiconductor equipment parts (SiC, alumina ceramics, quartz), including ultrasonic-assisted machining contexts.</li>
-      <li>Build equipment-facing agent capabilities over high-rate CNC/PLC telemetry such as spindle power, vibration, and acoustic emission; represent machine, tooling, material, and process knowledge in operational ontologies rather than free-text prompts.</li>
-      <li>Verify agent-proposed parameter adjustments against operating envelopes, interlocks, and machine-state models before human-approved execution; pilot validation proceeds toward production operation with regression evidence on frozen telemetry and process fixtures.</li>
+      <li>Build equipment-facing agent capabilities over high-rate CNC/PLC telemetry such as spindle power, vibration, and acoustic emission — process-state diagnosis plus tool-wear and machine-health prediction; represent machine, tooling, material, and process knowledge in operational ontologies rather than free-text prompts.</li>
+      <li>Close the loop: agent-proposed parameter adjustments are verified against operating envelopes, interlocks, and machine-state models, then human-approved actions execute through PLCs — pilot validation proceeds toward production operation with regression evidence on frozen telemetry and process fixtures.</li>
     </ul>
   </div>
 
@@ -94,9 +94,9 @@
     <div class="head"><h3>LISA: Laboratory for Industrial and Scientific Agents</h3><span class="when">Open source | creator &amp; maintainer</span></div>
     <div class="sub">Verification control plane and recursive-improvement harness · <a href="https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents">Code</a> · <a href="https://signalgap9-del.github.io/writing/vericad-oracle-design.html">Oracle design</a> · <a href="https://signalgap9-del.github.io/writing/z3-solver-agent-verification.html">Z3 verification guide</a></div>
     <ul>
-      <li>Correctness is decided by independent verifiers, never the solver; SHA-256 hash-chained evidence bundles replay offline without provider, network, or original fixture access; strict held-out promotion gates hard-fail on train/eval contamination and terminate recursion on regression.</li>
+      <li>Verification control plane closing a recursive self-improvement loop: agents propose, independent verifiers (never the solver) decide, and adjudicated outcomes become training signal — verified trajectories feed verifier-filtered SFT/QLoRA/DPO post-training, with strict held-out promotion gates hard-failing on train/eval contamination and terminating recursion on regression.</li>
       <li>SMT-solver validation with z3 checks agent action proposals against coupled, state-dependent, and temporal process-envelope constraints with provenance; the OpenCASCADE geometric oracle supplies machine-checkable interference, clearance, and dimension verdicts as one verifier among many. Ships executable verification contracts for Dockerfile, Kubernetes, OpenTofu, and GitHub Actions targets.</li>
-      <li>Verifier-filtered SFT/QLoRA/DPO post-training pipelines (TRL/PEFT, vLLM serving) turn adjudicated task outcomes into training data; a native MCP server exposes verification to Claude Code and Codex; 48+ primary-source working documents anchor the design and reproduction program.</li>
+      <li>SHA-256 hash-chained evidence bundles replay offline without provider, network, or original fixture access; a native MCP server exposes verification to Claude Code and Codex; 48+ primary-source working documents anchor the research program — equipment control-hierarchy boundaries, standards-first data planes, latent world models as verifiers — including direct reproduction of published robotics evaluation gates on CPU-only compute.</li>
     </ul>
   </div>
 
