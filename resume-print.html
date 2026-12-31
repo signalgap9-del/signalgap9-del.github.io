@@ -53,9 +53,9 @@
     <div class="head"><h3>ingkle Inc. | AI Engineer</h3><span class="when">Starting Jan 2027</span></div>
     <div class="sub">Full-time · Suwon R&amp;D lab, South Korea · <a href="https://ingkle.com">ingkle.com</a> · manufacturing data/AI software (NAZARE/NAVIS platform)</div>
     <ul>
-      <li>Incoming mandate under <b>Korean national R&amp;D programs</b> on ingkle's on-premise telemetry/agent platforms (<b>NAZARE / NAVIS</b>): own the agent layer for autonomous precision machining of brittle semiconductor equipment parts (SiC, alumina ceramics, quartz; ultrasonic-assisted machining), where bad actions cause irreversible tool fracture or scrap.</li>
-      <li>Diagnose process state and predict diamond-tool wear and machine health from high-rate CNC/PLC time-series telemetry (spindle power, vibration, AE), combining signal-level state estimation, cutting-regime models, and traceable data/document provenance in closed-network Kubernetes factory deployments.</li>
-      <li>Enforce a strict boundary between learned reasoning and deterministic control: agent-proposed parameter and recovery actions are solver-verified against operating envelopes and safety interlocks before human-approved execution via OPC UA / PLCs, validated on frozen telemetry fixtures.</li>
+      <li>Incoming mandate under <b>Korean national R&amp;D programs</b> (<b>NAZARE / NAVIS</b> on-premise platform): own the ML and agent layer for autonomous process operation of ultrasonic-assisted CNC machining lines producing brittle semiconductor equipment parts (SiC, alumina ceramics, quartz), where bad actions cause tool fracture or scrap.</li>
+      <li>Build <b>multivariate time-series FDC / PHM</b> pipelines over coupled CNC/PLC and high-rate telemetry (spindle load, vibration, acoustic emission): <b>spectral filtering, air-cut segmentation, change-point detection, and diamond-tool wear / Remaining Useful Life (RUL) estimation</b> in closed-network Kubernetes deployments.</li>
+      <li>Design <b>constrained supervisory control</b> separating learned diagnosis from deterministic actuation: <b>run-to-run (R2R) parameter adjustments and recovery actions</b> are <b>solver-verified against operating envelopes and safety interlocks</b> before <b>HITL</b> execution via <b>OPC UA / PLCs</b>, gated by offline frozen-trace replay evaluation.</li>
     </ul>
   </div>
 
