@@ -53,9 +53,9 @@
     <div class="head"><h3>ingkle Inc. | AI Engineer</h3><span class="when">Starting Jan 2027</span></div>
     <div class="sub">Full-time · Suwon R&amp;D lab, South Korea · <a href="https://ingkle.com">ingkle.com</a> · manufacturing data/AI software (NAZARE/NAVIS platform)</div>
     <ul>
-      <li>Incoming mandate under <b>Korean national R&amp;D programs</b> (<b>NAZARE / NAVIS</b> on-premise platform): own the ML and agent layer for autonomous process operation of ultrasonic-assisted CNC machining lines producing brittle semiconductor equipment parts (SiC, alumina ceramics, quartz), where bad actions cause tool fracture or scrap.</li>
-      <li>Build <b>multivariate time-series FDC / PHM</b> pipelines over coupled CNC/PLC and high-rate telemetry (spindle load, vibration, acoustic emission): <b>spectral filtering, air-cut segmentation, change-point detection, and diamond-tool wear / Remaining Useful Life (RUL) estimation</b> in closed-network Kubernetes deployments.</li>
-      <li>Design <b>constrained supervisory control</b> separating learned diagnosis from deterministic actuation: <b>run-to-run (R2R) parameter adjustments and recovery actions</b> are <b>solver-verified against operating envelopes and safety interlocks</b> before <b>HITL</b> execution via <b>OPC UA / PLCs</b>, gated by offline frozen-trace replay evaluation.</li>
+      <li>Incoming mandate under <b>Korean national R&amp;D programs</b> on ingkle's on-premise platforms (<b>NAZARE / NAVIS</b>): own the <b>LLM agent</b> and <b>ML systems</b> layer for autonomous process operation of ultrasonic-assisted CNC machining lines producing brittle semiconductor equipment parts (SiC, ceramics, quartz).</li>
+      <li>Build <b>Python / PyTorch multivariate time-series ML</b> and <b>anomaly detection / RUL</b> pipelines over high-rate CNC/PLC telemetry (spindle load, vibration, acoustic emission) alongside <b>tool-calling diagnostic agents (MCP, RAG over telemetry &amp; technical docs)</b> deployed on closed-network <b>Kubernetes</b>.</li>
+      <li>Design <b>evaluation harnesses, offline replay gates, and formal guardrails</b> separating learned reasoning from actuation: agent-proposed parameter and recovery actions are <b>SMT/solver-verified</b> against operating envelopes and safety interlocks before <b>HITL</b> execution via <b>OPC UA / PLCs</b>.</li>
     </ul>
   </div>
 
@@ -156,11 +156,11 @@
 
 <section class="keep"><h2>Technical Skills</h2>
   <div class="skills">
-    <div class="skill-row"><b>Agent systems &amp; verification</b><span>multi-step harnesses, MCP tool orchestration, Temporal durable execution, independent solver/geometry oracles (OpenCASCADE, z3, Hypothesis), safety kernels, replayable evidence, offline evaluation gates</span></div>
-    <div class="skill-row"><b>Post-training &amp; inference</b><span>verifier-filtered SFT/QLoRA/DPO (TRL/PEFT), RLVR reward design, latent world models (JEPA family), vLLM, quantization, structured outputs, PyTorch</span></div>
-    <div class="skill-row"><b>Industrial &amp; physical AI</b><span>precision machining process operation, ultrasonic-assisted machining context, high-rate CNC/PLC telemetry (spindle power, vibration, acoustic emission), OPC UA, MTConnect, ISA-95/SHACL operational ontologies, CAD/PLM automation</span></div>
-    <div class="skill-row"><b>Agent-orchestrated development</b><span>coding agents (Devin, Claude Code, Codex) as primary build workflow at small-team scope; machine-checked verification governs delegation — operating layer open-sourced as devin-harness (deterministic guards, evidence ledger, review gates)</span></div>
-    <div class="skill-row"><b>Systems &amp; languages</b><span>Python, TypeScript, Go, Java, C/C++, SQL | PostgreSQL, Kafka, Docker, Kubernetes/k3s, Terraform, AWS, GCP, Cloudflare, air-gapped on-premise deployment | <b>Spoken:</b> Korean (native), English (professional)</span></div>
+    <div class="skill-row"><b>Agent systems &amp; evals</b><span>LLM agents, tool calling, MCP orchestration, RAG / hybrid retrieval, Temporal durable execution, guardrails, SMT/geometry oracles (Z3, OpenCASCADE, Hypothesis), evaluation harnesses, offline replay, HITL workflows</span></div>
+    <div class="skill-row"><b>ML, post-training &amp; inference</b><span>PyTorch, multivariate time-series ML, anomaly detection / RUL, computer vision (YOLO, VLM), verifier-filtered SFT/QLoRA/DPO (TRL/PEFT), RLVR reward design, JEPA world models, vLLM, quantization, structured outputs</span></div>
+    <div class="skill-row"><b>Industrial &amp; physical AI</b><span>ultrasonic CNC precision machining, high-rate CNC/PLC telemetry (spindle power, vibration, AE), FDC/PHM, constrained R2R control, OPC UA, MTConnect, ISA-95/SHACL operational ontologies, CAD/PLM automation</span></div>
+    <div class="skill-row"><b>Agent-orchestrated development</b><span>coding agents (Devin, Claude Code, Codex) governed by machine-checked gates, deterministic guards, and evidence ledger (devin-harness); solo full-stack ownership from design through deployment</span></div>
+    <div class="skill-row"><b>Systems &amp; languages</b><span>Python, FastAPI, TypeScript, Go, Java, C/C++, SQL | PostgreSQL, Kafka, Docker, Kubernetes/k3s, GitHub Actions CI/CD, Terraform, AWS, GCP, Cloudflare, air-gapped GPU deployment | <b>Spoken:</b> Korean, English</span></div>
   </div>
 </section>
 
