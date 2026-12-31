@@ -53,9 +53,9 @@
     <div class="head"><h3>ingkle Inc. | AI Engineer</h3><span class="when">Starting Jan 2027</span></div>
     <div class="sub">Full-time · Suwon R&amp;D lab, South Korea · <a href="https://ingkle.com">ingkle.com</a> · manufacturing data/AI software (NAZARE/NAVIS platform)</div>
     <ul>
-      <li>Incoming mandate under <b>Korean national government-funded R&amp;D programs</b>: autonomous process operation of precision machining lines producing hard-to-cut semiconductor equipment parts (SiC, alumina ceramics, quartz), including ultrasonic-assisted machining contexts.</li>
-      <li>Build equipment-facing agent capabilities over high-rate CNC/PLC telemetry such as spindle power, vibration, and acoustic emission — process-state diagnosis plus tool-wear and machine-health prediction; represent machine, tooling, material, and process knowledge in operational ontologies rather than free-text prompts.</li>
-      <li>Close the loop: agent-proposed parameter adjustments are verified against operating envelopes, interlocks, and machine-state models, then human-approved actions execute through PLCs — pilot validation proceeds toward production operation with regression evidence on frozen telemetry and process fixtures.</li>
+      <li>Incoming mandate under <b>Korean national government-funded R&amp;D programs</b>: own the agent layer for autonomous process operation of precision machining lines producing brittle, hard-to-cut semiconductor equipment parts (SiC, alumina ceramics, quartz; ultrasonic-assisted machining), where mis-specified actions cause irreversible tool fracture or part scrap.</li>
+      <li>Diagnose process state and predict diamond-tool wear and machine health from high-rate CNC/PLC telemetry (spindle power, vibration, acoustic emission), grounding agent reasoning in typed process-knowledge ontologies across machine, tooling, material, and cutting regimes rather than unstructured prompts.</li>
+      <li>Enforce a clean boundary between learned reasoning and deterministic control: agent-proposed parameter adjustments are solver-verified against operating envelopes, interlocks, and equipment-state models before human-approved execution through PLCs, validated on frozen telemetry fixtures from pilot toward production.</li>
     </ul>
   </div>
 
@@ -65,7 +65,7 @@
     <ul>
       <li>Built and owned the applied AI layer of an interactive multi-agent platform for CAD/PLM: tool-calling agents orchestrated on <b>Temporal durable execution</b>, executing engineering changes across 3D CAD assemblies, 2D drawings, and CAE configurations through MCP tools.</li>
       <li>Owned the surface full stack and solo (agent runtime, MCP tool-serving backend, operator-facing frontend) and the ontology-backed operational data platform underneath: Kafka event streams, Dagster orchestration, dbt transformations, and DuckDB analytics, taken from design review to running customer deployments.</li>
-      <li>Built a vision-language drawing-recognition pipeline extracting structured dimensions, tolerances, and geometric callouts from legacy 2D engineering drawings, converting unstructured manufacturing documentation into inputs for downstream agent reasoning.</li>
+      <li>Built a <b>YOLO + vision-language</b> pipeline parsing P&amp;IDs and legacy 2D engineering drawings (dimensions, tolerances, symbols, geometric callouts), and automated English owner technical-comment resolution and PCF engineering-review workflows behind human-approval verification gates.</li>
       <li>Designed a typed operational ontology of <b>PLM revision states and BOM structures</b>; every agent-proposed mutation was gated by geometric interference, clearance, and constraint checks plus Cedar policy-engine authorization before commit, keeping generated changes inside engineering-valid state transitions.</li>
       <li>Architected customer-controlled, network-isolated deployment on NVIDIA GPUs: centralized MCP tool-serving broker, k3s-orchestrated services with Headlamp cluster operations, on-premise vLLM serving, permission policies, and checkpoint/rollback on mutations, running production agent workloads (including Codex on engineering tasks) inside air-gapped enterprise environments.</li>
     </ul>

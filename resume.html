@@ -128,9 +128,9 @@
 </header>
 
 <section>
-  <h2>Research interests</h2>
-  <p class="summary">Verifiable agent systems for physical and industrial AI: proof-gated execution, post-training, and solver-backed verification over real equipment and engineering data. Operating principles: verify agent output before trusting it, measure before claiming improvement, and preserve enough evidence to replay results.</p>
-  <p class="summary" style="margin-top:7px;">How I work: coding agents (Devin, Claude Code, Codex) are the primary implementation surface, governed by self-built machine-checked gates — deterministic guards, typed LLM diff review with persistent state, a hash-chained evidence ledger — open-sourced as <a href="https://github.com/signalgap9-del/devin-harness">devin-harness</a>. The systems on this page were designed, built, and operated solo at a scope typically built by small teams.</p>
+  <h2>Focus &amp; working style</h2>
+  <p class="summary">Verifiable agent systems, operational harnesses, and RLVR post-training infrastructure for physical and industrial AI: solver-checked action envelopes, execution-validated data curation, and replayable evidence over real equipment and engineering data.</p>
+  <p class="summary" style="margin-top:7px;">How I work: coding agents (Devin, Claude Code, Codex) are the primary implementation surface, governed by self-built machine-checked gates (deterministic guards, typed LLM diff review with persistent state, hash-chained evidence ledger) open-sourced as <a href="https://github.com/signalgap9-del/devin-harness">devin-harness</a>. The systems on this page were designed, built, and operated solo at a scope typically built by small teams.</p>
 </section>
 
 <section>
@@ -140,9 +140,9 @@
     <div class="head"><h3>AI Engineer, ingkle</h3><span class="when">Starting Jan 2027</span></div>
     <div class="sub">Full-time · South Korea · manufacturing data/AI software</div>
     <ul>
-      <li>Own the agent layer end to end for autonomous process operation of precision machining lines producing hard-to-cut semiconductor equipment parts (SiC, alumina ceramics, quartz; ultrasonic-assisted machining), under Korean national R&amp;D programs taking the system from pilot validation toward production operation.</li>
-      <li>Agents diagnose process state from high-rate CNC/PLC telemetry (spindle power, vibration, acoustic emission), the channels where diamond-tool wear and incipient cracking in brittle hard-to-cut materials physically surface, reasoning over process-knowledge ontologies rather than raw signal alone.</li>
-      <li>Agent-proposed parameter adjustments are solver-verified against operating envelopes and interlock constraints before commit and execute under human approval, keeping the learning system outside the real-time servo loop where it cannot hold timing guarantees.</li>
+      <li>Own the agent layer end to end under Korean national R&amp;D programs for autonomous process operation of precision machining lines producing brittle, hard-to-cut semiconductor equipment parts (SiC, alumina ceramics, quartz; ultrasonic-assisted machining), where mis-specified actions cause irreversible tool fracture or part scrap.</li>
+      <li>Diagnose process state and predict diamond-tool wear and machine health from high-rate CNC/PLC telemetry (spindle power, vibration, acoustic emission), grounding agent reasoning in typed process-knowledge ontologies across machine, tooling, material, and cutting regimes rather than unstructured prompts.</li>
+      <li>Enforce a clean boundary between learned reasoning and deterministic control: agent-proposed parameter adjustments are solver-verified against operating envelopes, safety interlocks, and equipment-state models before human-approved execution through PLCs, validated on frozen telemetry fixtures from pilot toward production.</li>
     </ul>
   </div>
 
@@ -152,7 +152,7 @@
     <ul>
       <li>Built and owned the applied AI layer of an interactive multi-agent platform for CAD/PLM: tool-calling agents orchestrated on Temporal durable execution, executing engineering changes across 3D CAD assemblies, 2D drawings, and CAE configurations over MCP tools.</li>
       <li>Owned the surface full stack and solo (agent runtime, MCP tool-serving backend, operator-facing frontend) and the ontology-backed operational data platform underneath: Kafka event streams, Dagster orchestration, dbt transformations, and DuckDB analytics, taken from design review to running customer deployments.</li>
-      <li>Built a vision-language drawing-recognition pipeline extracting dimensions, tolerances, and geometric callouts from legacy 2D engineering drawings.</li>
+      <li>Built a YOLO + vision-language pipeline parsing P&amp;IDs and legacy 2D engineering drawings (dimensions, tolerances, symbols, geometric callouts), and automated English owner technical-comment resolution and PCF engineering-review workflows behind human-approval verification gates.</li>
       <li>Designed a typed operational ontology of PLM revision states and BOM structures, with geometric interference, clearance, and constraint checks plus Cedar policy-engine authorization gating every mutation before commit.</li>
       <li>Implemented the customer-controlled network-isolated (air-gapped) deployment architecture: a centralized MCP tool-serving broker, k3s-orchestrated services with Headlamp cluster operations, on-premise vLLM serving on NVIDIA GPUs, permission policies, and checkpoint/rollback on mutations, running production agent workloads (including Codex on engineering tasks).</li>
     </ul>
