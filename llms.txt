@@ -2,6 +2,7 @@
 
 > AI Engineer (starting Jan 2027 at ingkle) working on physical AI for semiconductor equipment operations under Korean national government-funded R&D programs — fault detection and classification, predictive maintenance, and solver-verified parameter adjustments over multivariate sensor traces. Formerly AI Engineer (Nov–Dec 2026) at an AI startup building manufacturing design software. Independent research in LISA focuses on verification-first industrial agent systems, control-hierarchy boundaries, standards-first IIoT data planes (SECS/GEM, SEMI EDA, OPC UA), and post-training infrastructure.
 
+- Location & work authorization: Based in South Korea; open to Netherlands, EU, UK, and US AI engineering roles. Eligible for the Dutch Orientation Year (Zoekjaar) visa upon Mar 2027 Georgia Tech M.S. CS graduation (no NL sponsorship needed; IND reduced HSM salary criterion eligible).
 - Email: signalgap9@gmail.com
 - GitHub: https://github.com/signalgap9-del
 - LinkedIn: https://www.linkedin.com/in/yunseop-im-207a7215a/

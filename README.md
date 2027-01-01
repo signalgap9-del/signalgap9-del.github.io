@@ -41,7 +41,7 @@ The site is written for skeptical AI engineers, researchers, and technical recru
 - Writing: [signalgap9-del.github.io/writing](https://signalgap9-del.github.io/writing/)
 - Resume: [signalgap9-del.github.io/resume.html](https://signalgap9-del.github.io/resume.html)
 
-Open to EU, UK, and US AI engineering roles. Netherlands orientation-year visa holder; no sponsorship required in the Netherlands.
+Open to Netherlands, EU, UK, and US AI engineering roles. Eligible for the Dutch Orientation Year (Zoekjaar) visa upon Mar 2027 Georgia Tech M.S. CS graduation; no NL sponsorship needed (IND reduced HSM salary criterion eligible).
 
 ## Validation
 
